@@ -85,9 +85,17 @@ html[dir="rtl"] .animate-slide-in-right { animation-name: slide-in-left; }
   .animate-scan-line, .animate-slide-up, .animate-slide-in-right { animation: none; }
 }
 
+@page { size: A5 portrait; margin: 8mm; }
+
 @media print {
+  html, body { background: #fff !important; height: 100% !important; overflow: hidden !important; }
   body * { visibility: hidden; }
   .print-area, .print-area * { visibility: visible; }
-  .print-area { position: fixed; inset: 0; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .print-area {
+    position: fixed; inset: 0; padding: 0; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .print-area .booth-card { width: 132mm; max-height: 194mm; }
   .no-print { display: none !important; }
 }

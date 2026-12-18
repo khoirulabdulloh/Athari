@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Database, ShieldCheck } from 'lucide-react'
+import { Database, QrCode, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../../auth'
 import { repoErrorKey } from '../../data/errors'
 import { setMakerStatus, setMakerVerified, useMakers, useOrders } from '../../data/repository'
@@ -12,7 +12,8 @@ import ConfirmDialog from '../../components/ConfirmDialog'
 import DataList from '../../components/DataList'
 import { MakerStatusBadge, OrderStatusBadge } from '../../components/StatusBadge'
 import Tabs from '../../components/Tabs'
-import { btnDanger } from '../../components/forms'
+import QrModal from '../../components/QrModal'
+import { btnDanger, btnOutline } from '../../components/forms'
 
 type Tab = 'overview' | 'makers' | 'users' | 'orders' | 'data'
 
@@ -31,6 +32,7 @@ export default function AdminDashboard() {
   const orders = useOrders()
   const [tab, setTab] = useState<Tab>('overview')
   const [pending, setPending] = useState<Pending | null>(null)
+  const [landingQr, setLandingQr] = useState(false)
   if (!user) return null
   const actor: Actor = { id: user.id, role: user.role }
   const count = (s: MakerStatus) => all.filter((m) => m.status === s).length
@@ -113,6 +115,15 @@ export default function AdminDashboard() {
           <div className="col-span-2 rounded-2xl border border-line bg-white p-4">
             <p className="text-3xl font-bold text-palm-700">{formatPrice(ordersTotal)}</p>
             <p className="text-sm text-ink-soft">{t('dash.admin.stat.value')}</p>
+          </div>
+          <div className="col-span-2 flex flex-col justify-between gap-2 rounded-2xl border border-line bg-white p-4 md:col-span-4 md:flex-row md:items-center">
+            <div>
+              <h2 className="font-semibold">{t('dash.admin.landingQr.title')}</h2>
+              <p className="text-sm text-ink-soft">{t('dash.admin.landingQr.lead')}</p>
+            </div>
+            <button type="button" className={btnOutline} onClick={() => setLandingQr(true)}>
+              <QrCode size={18} aria-hidden="true" /> {t('dash.admin.landingQr.show')}
+            </button>
           </div>
         </section>
       )}
@@ -198,6 +209,7 @@ export default function AdminDashboard() {
         </section>
       )}
 
+      {landingQr && <QrModal onClose={() => setLandingQr(false)} />}
       {pending && confirm && (
         <ConfirmDialog
           title={confirm.title}

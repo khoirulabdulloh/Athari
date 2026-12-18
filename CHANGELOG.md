@@ -5,6 +5,9 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 ## [Unreleased]
 
 ### Added
+- Athari Signature QR: a branded, real QR code (error correction H, 4-module quiet zone, rounded joined modules, rounded finder frames with terracotta centres, Athari mark in the centre) drawn by our own SVG renderer (`src/components/AthariQr.tsx`, `src/lib/qrPath.ts`), generated per maker from the actual maker id.
+- Booth QR card (`src/components/BoothQrCard.tsx`): printable A5 portrait card in English and Arabic with the maker name, area, category, link and a "save to My Pass" line; Download QR as PNG or SVG.
+- Landing page QR for organisers in the admin dashboard (overview), with the same card, print and download actions.
 - English and Arabic interface with full right-to-left layout, a language switch in the header, and a small dependency-free i18n layer (`src/i18n`). All data content (makers, products, trails, categories) is bilingual.
 - New `/makers` directory page with search, category filter (`?category=`), sorting, a live result count and an empty state. "Explore Makers", "View all makers" and the category cards now open it. "Makers" added to the top and bottom navigation.
 - Illustrative portrait and cover photos for three sample makers, with fallback to the illustration or initial if a file fails to load.
@@ -29,6 +32,8 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 - Order status lookups use `Object.hasOwn`.
 
 ### Changed
+- The QR dialog now shows the booth card instead of a plain black-and-white code. Printing outputs only the card, centred on one A5 page. `makerUrl` moved to `src/lib/urls.ts`.
+- Dependencies: `qrcode` (encoding) added, `qrcode.react` removed.
 - Only buyer accounts can send order requests; guests are sent to log in with the bag kept, and maker and admin accounts see a clear message.
 - `/onboarding` keeps the readiness checklist but now links to `/register?role=maker` instead of a preview form (checklist progress is tied to the maker account).
 - Mezaira'a Khalas Farm now has a male owner (Hamad) so the story matches the sample photo.

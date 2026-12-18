@@ -1,21 +1,25 @@
-import { useState } from 'react'
-import { QRCodeSVG } from 'qrcode.react'
-import { Copy, Printer } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Copy, Download, FileImage, Printer } from 'lucide-react'
 import type { Maker } from '../types'
 import Dialog from './Dialog'
+import BoothQrCard from './BoothQrCard'
 import { useStore } from '../store'
 import { useI18n } from '../i18n'
-import { assetUrl } from '../config'
+import { downloadQrPng, downloadQrSvg } from '../lib/qrExport'
+import { landingUrl, makerUrl } from '../lib/urls'
 
-export function makerUrl(id: string): string {
-  return `${window.location.origin}${window.location.pathname}#/maker/${id}`
-}
+const act = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold'
+const primary = `${act} bg-palm-700 text-white hover:bg-palm-800`
+const outline = `${act} border-2 border-palm-700 text-palm-700 hover:bg-soft`
 
-export default function QrModal({ maker, onClose }: { maker: Maker; onClose: () => void }) {
-  const url = makerUrl(maker.id)
+/** Booth QR card dialog. Pass a maker for its profile QR, or omit it for the general Athari landing QR. */
+export default function QrModal({ maker, onClose }: { maker?: Maker; onClose: () => void }) {
+  const url = maker ? makerUrl(maker.id) : landingUrl()
+  const fileName = maker ? `athari-${maker.id}` : 'athari-landing'
   const { notify } = useStore()
-  const { t, tr } = useI18n()
+  const { t } = useI18n()
   const [copied, setCopied] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
 
   async function copy() {
     try {
@@ -27,31 +31,31 @@ export default function QrModal({ maker, onClose }: { maker: Maker; onClose: () 
     }
   }
 
+  async function save(kind: 'png' | 'svg') {
+    const svg = box.current?.querySelector<SVGSVGElement>('svg[data-athari-qr]')
+    if (!svg) return
+    try {
+      if (kind === 'png') await downloadQrPng(svg, fileName)
+      else await downloadQrSvg(svg, fileName)
+    } catch {
+      notify(t('qr.dlFailed'))
+    }
+  }
+
   return (
-    <Dialog title={t('qr.title')} onClose={onClose}>
-      <div className="print-area p-5 text-center">
-        <img src={assetUrl('logo-mark.png')} alt="" width={36} height={40} className="mx-auto mb-2 h-10 w-auto" />
-        <p className="font-display text-xl font-bold">{tr(maker.name)}</p>
-        <p className="mb-4 text-sm text-ink-soft">{t('qr.scan')}</p>
-        <div dir="ltr" className="mx-auto w-fit rounded-xl border border-line bg-white p-3">
-          <QRCodeSVG value={url} size={208} level="M" marginSize={1} title={t('qr.alt', { name: tr(maker.name) })} />
-        </div>
-        <p dir="ltr" className="mt-3 break-all text-xs text-ink-soft">{url}</p>
-        <p className="mt-2 text-sm font-semibold text-palm-700"><span dir="ltr">Athari</span> | <span lang="ar" dir="rtl">أثري</span></p>
-      </div>
-      <div className="no-print flex gap-2 border-t border-line p-4">
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-palm-700 px-3 text-sm font-semibold text-white hover:bg-palm-800"
-        >
+    <Dialog title={maker ? t('qr.title') : t('qr.landingTitle')} onClose={onClose}>
+      <div ref={box}>{maker ? <BoothQrCard kind="maker" maker={maker} url={url} /> : <BoothQrCard kind="landing" url={url} />}</div>
+      <div className="no-print grid grid-cols-2 gap-2 border-t border-line p-4">
+        <button type="button" onClick={() => window.print()} className={`${primary} col-span-2`}>
           <Printer size={16} aria-hidden="true" /> {t('qr.print')}
         </button>
-        <button
-          type="button"
-          onClick={copy}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-palm-700 px-3 text-sm font-semibold text-palm-700 hover:bg-soft"
-        >
+        <button type="button" onClick={() => save('png')} className={outline}>
+          <FileImage size={16} aria-hidden="true" /> {t('qr.dlPng')}
+        </button>
+        <button type="button" onClick={() => save('svg')} className={outline}>
+          <Download size={16} aria-hidden="true" /> {t('qr.dlSvg')}
+        </button>
+        <button type="button" onClick={copy} className={`${outline} col-span-2`}>
           <Copy size={16} aria-hidden="true" /> {copied ? t('qr.copied') : t('qr.copy')}
         </button>
       </div>
