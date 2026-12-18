@@ -2,14 +2,21 @@ import type { LocalizedText } from '../types'
 
 export const LIMITS = { name: 80, short: 120, long: 1200, phone: 20, email: 120, password: 128 } as const
 
+// Control characters (except tab and line feed), zero-width and invisible characters, and bidi overrides and isolates.
+// eslint-disable-next-line no-control-regex
+const INVISIBLE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028\u2029\u202a-\u202e\u2060-\u2064\u2066-\u2069\u3164\ufeff]/g
+
+/** Removes control, zero-width and bidi-control characters. */
+export const stripInvisible = (value: string): string => value.replace(INVISIBLE, '')
+
 /** Collapses whitespace and cuts to a maximum length. Output is only ever rendered as text, never as HTML. */
 export function clean(value: string, max: number): string {
-  return value.replace(/\s+/g, ' ').trim().slice(0, max)
+  return stripInvisible(value).replace(/\s+/g, ' ').trim().slice(0, max)
 }
 
 /** Keeps line breaks (for stories) but trims and limits length. */
 export function cleanMultiline(value: string, max: number): string {
-  return value.replace(/\r/g, '').replace(/[ \t]+/g, ' ').trim().slice(0, max)
+  return stripInvisible(value).replace(/\r/g, '').replace(/[ \t]+/g, ' ').trim().slice(0, max)
 }
 
 export function normaliseEmail(email: string): string {

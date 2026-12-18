@@ -5,6 +5,7 @@ import { useMakers, useOrders } from '../../data/repository'
 import { useI18n, usePageTitle } from '../../i18n'
 import { useStore } from '../../store'
 import MakerCard from '../../components/MakerCard'
+import { MyReviews } from '../../components/Reviews'
 import OrderHistory from '../../components/OrderHistory'
 
 export default function CustomerDashboard() {
@@ -40,6 +41,11 @@ export default function CustomerDashboard() {
         ) : (
           <OrderHistory orders={orders} />
         )}
+      </section>
+
+      <section aria-labelledby="my-reviews-h" className="space-y-3">
+        <h2 id="my-reviews-h" className="font-display text-2xl font-bold">{t('dash.customer.reviews')}</h2>
+        {user && <MyReviews actor={{ id: user.id, role: user.role }} />}
       </section>
 
       <section aria-labelledby="my-saved-h" className="space-y-3">

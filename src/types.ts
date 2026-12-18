@@ -53,11 +53,48 @@ export interface Maker {
   /** Landscape cover: file name in public/images/makers/, or a data: URL uploaded by the maker. Falls back to the illustration. */
   cover?: string
   products: Product[]
+  /** Map location. Seeded makers have an approximate town-level point; real makers add their own. */
+  location?: MakerLocation
+  /** Optional link to the maker's own Google Maps listing (validated: https and a Google Maps host). */
+  googleMapsUrl?: string
+}
+
+export interface MakerLocation {
+  lat: number
+  lng: number
+  address: LocalizedText
+  /** True when the point is only a town centre, not the exact premises. */
+  approximate: boolean
+}
+
+export type ReviewStatus = 'visible' | 'hidden'
+
+export interface Review {
+  id: string
+  makerId: string
+  /** Account id of the buyer, or 'seed' for the fictional sample reviews. */
+  authorId: string
+  authorName: string
+  /** Arabic display name, set for the fictional sample reviewers so Arabic pages show no English names. */
+  authorNameAr?: string
+  /** Integer 1 to 5. */
+  rating: number
+  text: string
+  /** Only set for the bilingual sample reviews. */
+  translations?: Partial<Record<Lang, string>>
+  createdAt: string
+  updatedAt?: string
+  /** True when the author changed the review after the maker had replied. */
+  editedAfterReply?: boolean
+  /** Set at post time when the author had a confirmed or fulfilled order with this maker; checked again on render. */
+  verifiedOrder: boolean
+  status: ReviewStatus
+  reply?: { text: string; createdAt: string; translations?: Partial<Record<Lang, string>> }
 }
 
 export type TrailStop =
   | { kind: 'maker'; makerId: string; note: LocalizedText }
-  | { kind: 'place'; name: LocalizedText; note: LocalizedText }
+  | { kind: 'place'; name: LocalizedText; note: LocalizedText; /** Public Google Maps link (validated when rendered). */ mapsUrl?: string }
 
 export interface Trail {
   id: string

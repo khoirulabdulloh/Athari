@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import { seedMakers } from './makers'
 import { isArray, isFiniteNumber, isObject, loadJson, saveJson } from '../lib/storage'
+import { isLat, isLng, safeGoogleMapsUrl } from '../lib/maps'
 import { LIMITS, clean, cleanMultiline, fillBoth } from '../lib/validate'
-import type { Category, Emirate, LocalizedText, Maker, MakerStatus, OrderStatus, PlacedOrder, Product, Role } from '../types'
+import type { Category, Emirate, LocalizedText, Maker, MakerLocation, MakerStatus, OrderStatus, PlacedOrder, Product, Role } from '../types'
 
 // Data access layer. Today it reads and writes localStorage; a real backend (for example Supabase with row-level
 // security) would replace the bodies of these functions. Permission checks live HERE, not only in the UI.
@@ -21,11 +22,11 @@ export interface Actor {
 export type RepoError = 'forbidden' | 'notFound' | 'invalid' | 'duplicate' | 'storage'
 export type RepoResult<T = void> = { ok: true; value: T } | { ok: false; error: RepoError }
 
-const ok = <T,>(value: T): RepoResult<T> => ({ ok: true, value })
-const fail = (error: RepoError): RepoResult<never> => ({ ok: false, error })
+export const ok = <T,>(value: T): RepoResult<T> => ({ ok: true, value })
+export const fail = (error: RepoError): RepoResult<never> => ({ ok: false, error })
 
 const listeners = new Set<() => void>()
-const emit = () => listeners.forEach((l) => l())
+export const emit = () => listeners.forEach((l) => l())
 export const subscribe = (fn: () => void) => {
   listeners.add(fn)
   return () => listeners.delete(fn)
@@ -39,15 +40,20 @@ const optionalString = (v: unknown) => v === undefined || typeof v === 'string'
 const isProduct = (v: unknown): v is Product =>
   isObject(v) && typeof v.id === 'string' && isLocalized(v.name) && isLocalized(v.unit) && isLocalized(v.description) && isFiniteNumber(v.priceAed)
 
+const isLocalizedMax = (v: unknown, max: number): v is LocalizedText => isLocalized(v) && v.en.length <= max && v.ar.length <= max
+
+const isLocation = (v: unknown): v is MakerLocation =>
+  isObject(v) && isLat(v.lat) && isLng(v.lng) && isLocalizedMax(v.address, LIMITS.short * 2) && typeof v.approximate === 'boolean'
+
 /** Strict shape check for one stored maker. Anything that does not match is dropped, so the seed data is used instead. */
 function isMaker(v: unknown): v is Maker {
   return (
     isObject(v) &&
     typeof v.id === 'string' &&
-    isLocalized(v.name) &&
-    isLocalized(v.owner) &&
-    isLocalized(v.area) &&
-    isLocalized(v.tagline) &&
+    isLocalizedMax(v.name, LIMITS.name * 2) &&
+    isLocalizedMax(v.owner, LIMITS.name * 2) &&
+    isLocalizedMax(v.area, LIMITS.name * 2) &&
+    isLocalizedMax(v.tagline, LIMITS.short * 2) &&
     CATEGORIES.includes(v.category as Category) &&
     MAKER_STATUSES.includes(v.status as MakerStatus) &&
     typeof v.verified === 'boolean' &&
@@ -56,6 +62,8 @@ function isMaker(v: unknown): v is Maker {
     optionalString(v.phone) &&
     optionalString(v.portrait) &&
     optionalString(v.cover) &&
+    (v.googleMapsUrl === undefined || (typeof v.googleMapsUrl === 'string' && safeGoogleMapsUrl(v.googleMapsUrl) !== null)) &&
+    (v.location === undefined || isLocation(v.location)) &&
     isArray(v.story) &&
     v.story.every(isLocalized) &&
     isArray(v.timeline) &&
@@ -166,6 +174,36 @@ export function updateMakerProfile(actor: Actor | null, makerId: string, patch: 
   const ar = paras(patch.story.ar)
   const story = Array.from({ length: Math.max(en.length, ar.length) }, (_, i) => ({ en: en[i] ?? ar[i] ?? '', ar: ar[i] ?? en[i] ?? '' }))
   return update(makerId, (m) => ({ ...m, name, area, category: patch.category, tagline: fillBoth(patch.tagline, LIMITS.short), story }))
+}
+
+export interface LocationPatch {
+  /** Empty strings for both coordinates remove the location. */
+  lat: number | null
+  lng: number | null
+  address: LocalizedText
+  approximate: boolean
+  googleMapsUrl: string
+}
+
+/** Owner or admin sets the map location. Coordinates must be finite numbers in range; the listing link must be an allowed Google Maps URL. */
+export function updateMakerLocation(actor: Actor | null, makerId: string, patch: LocationPatch): RepoResult {
+  const maker = getMakerById(makerId)
+  if (!maker) return fail('notFound')
+  if (!canEditMaker(actor, maker)) return fail('forbidden')
+  const link = patch.googleMapsUrl.trim()
+  const safeLink = link === '' ? undefined : safeGoogleMapsUrl(link)
+  if (link !== '' && !safeLink) return fail('invalid')
+  let location: MakerLocation | undefined
+  if (patch.lat !== null || patch.lng !== null) {
+    if (!isLat(patch.lat) || !isLng(patch.lng)) return fail('invalid')
+    location = {
+      lat: Math.round(patch.lat * 1e6) / 1e6,
+      lng: Math.round(patch.lng * 1e6) / 1e6,
+      address: fillBoth(patch.address, LIMITS.short),
+      approximate: patch.approximate,
+    }
+  }
+  return update(makerId, (m) => ({ ...m, location, googleMapsUrl: safeLink ?? undefined }))
 }
 
 export function setMakerPhoto(actor: Actor | null, makerId: string, kind: 'portrait' | 'cover', dataUrl: string | undefined): RepoResult {

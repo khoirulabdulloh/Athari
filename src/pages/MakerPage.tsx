@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Bookmark, CheckCircle2, BookmarkCheck, MapPin, QrCode, ShoppingBag, User } from 'lucide-react'
 import { getCategory } from '../data/makers'
-import { canViewMaker, useMakers } from '../data/repository'
+import { canEditMaker, canViewMaker, useMakers } from '../data/repository'
 import { useAuth } from '../auth'
 import { MakerStatusBadge } from '../components/StatusBadge'
 import { trails } from '../data/trails'
@@ -12,6 +12,8 @@ import { useI18n, usePageTitle } from '../i18n'
 import MakerAvatar from '../components/MakerAvatar'
 import MakerCover from '../components/MakerCover'
 import { Pill, VerifiedBadge } from '../components/Badge'
+import { LocationCard } from '../components/MakerLocation'
+import { RatingSummary, ReviewsSection } from '../components/Reviews'
 import QrModal from '../components/QrModal'
 import QtyStepper from '../components/QtyStepper'
 import Timeline from '../components/Timeline'
@@ -119,6 +121,7 @@ export default function MakerPage() {
             <MakerAvatar maker={maker} describe className="size-16 text-3xl" />
             <h1 className="font-display text-3xl font-bold leading-tight">{tr(maker.name)}</h1>
           </div>
+          <RatingSummary makerId={maker.id} />
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
             <span className="inline-flex items-center gap-1"><MapPin size={14} aria-hidden="true" /> {t('maker.areaLine', { area: tr(maker.area) })}</span>
             <span className="inline-flex items-center gap-1"><User size={14} aria-hidden="true" /> {tr(maker.owner)}</span>
@@ -168,6 +171,10 @@ export default function MakerPage() {
           ))}
         </ul>
       </section>
+
+      <LocationCard maker={maker} isOwner={canEditMaker(user, maker)} />
+
+      <ReviewsSection maker={maker} />
 
       {onTrails.length > 0 && (
         <section aria-labelledby="visit-h" className="rounded-2xl bg-soft p-4">

@@ -16,9 +16,10 @@ import QrModal from '../../components/QrModal'
 import { MakerStatusBadge, OrderStatusBadge } from '../../components/StatusBadge'
 import Tabs from '../../components/Tabs'
 import { btnDanger, btnOutline, btnPrimary } from '../../components/forms'
-import { ProductsEditor, ProfileEditor } from './MakerEditors'
+import { MakerReviews } from '../../components/Reviews'
+import { LocationEditor, ProductsEditor, ProfileEditor } from './MakerEditors'
 
-type Tab = 'orders' | 'profile' | 'products' | 'photos'
+type Tab = 'orders' | 'profile' | 'location' | 'products' | 'photos' | 'reviews'
 
 function StatusBanner({ maker }: { maker: Maker }) {
   const { t } = useI18n()
@@ -63,7 +64,7 @@ function IncomingOrders({ maker, actor }: { maker: Maker; actor: Actor }) {
                 <OrderStatusBadge status={status} />
               </div>
               <p className="mt-2">
-                <span className="font-semibold">{o.customer}</span> · <bdi dir="ltr">{o.phone}</bdi> · {t(`emirate.${o.emirate}`)}
+                <span className="font-semibold"><bdi>{o.customer}</bdi></span> · <bdi dir="ltr">{o.phone}</bdi> · {t(`emirate.${o.emirate}`)}
               </p>
               <ul className="mt-2 text-ink-soft">
                 {lines.map((l) => (
@@ -201,12 +202,16 @@ export default function MakerDashboard() {
         items={[
           { id: 'orders', label: t('dash.maker.tab.orders'), count: newOrders },
           { id: 'profile', label: t('dash.maker.tab.profile') },
+          { id: 'location', label: t('dash.maker.tab.location') },
           { id: 'products', label: t('dash.maker.tab.products') },
           { id: 'photos', label: t('dash.maker.tab.photos') },
+          { id: 'reviews', label: t('dash.maker.tab.reviews') },
         ]}
       />
       {tab === 'orders' && <IncomingOrders maker={maker} actor={actor} />}
       {tab === 'profile' && <ProfileEditor key={maker.id} maker={maker} actor={actor} />}
+      {tab === 'location' && <LocationEditor key={maker.id} maker={maker} actor={actor} />}
+      {tab === 'reviews' && <MakerReviews maker={maker} actor={actor} />}
       {tab === 'products' && <ProductsEditor maker={maker} actor={actor} />}
       {tab === 'photos' && <PhotosAndQr maker={maker} actor={actor} />}
     </div>

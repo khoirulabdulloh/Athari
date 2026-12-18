@@ -7,6 +7,7 @@ import type { Maker } from '../types'
 import { useStore } from '../store'
 import { useI18n, usePageTitle } from '../i18n'
 import HeroScene from '../components/HeroScene'
+import { RatingSummary } from '../components/Reviews'
 import MakerArt from '../components/MakerArt'
 import MakerAvatar from '../components/MakerAvatar'
 import MakerCover from '../components/MakerCover'
@@ -36,7 +37,8 @@ function TrendingCard({ maker, featured }: { maker: Maker; featured: boolean }) 
           <p className="text-[13px] text-ink-soft">
             {tr(getCategory(maker.category).label)} · {tr(maker.area)}
           </p>
-          <span className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-palm-700 underline underline-offset-4">
+          <div className="mt-1"><RatingSummary makerId={maker.id} /></div>
+          <span className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-palm-700 underline underline-offset-4">
             {t('trending.viewProfile')} <ArrowRight size={16} className="rtl:-scale-x-100" aria-hidden="true" />
           </span>
         </div>

@@ -12,10 +12,11 @@ import ConfirmDialog from '../../components/ConfirmDialog'
 import DataList from '../../components/DataList'
 import { MakerStatusBadge, OrderStatusBadge } from '../../components/StatusBadge'
 import Tabs from '../../components/Tabs'
+import { AdminReviews } from '../../components/Reviews'
 import QrModal from '../../components/QrModal'
 import { btnDanger, btnOutline } from '../../components/forms'
 
-type Tab = 'overview' | 'makers' | 'users' | 'orders' | 'data'
+type Tab = 'overview' | 'makers' | 'users' | 'orders' | 'reviews' | 'data'
 
 type Pending =
   | { kind: 'status'; maker: Maker; status: MakerStatus }
@@ -100,6 +101,7 @@ export default function AdminDashboard() {
           { id: 'makers', label: t('dash.admin.tab.makers'), count: count('pending') },
           { id: 'users', label: t('dash.admin.tab.users') },
           { id: 'orders', label: t('dash.admin.tab.orders') },
+          { id: 'reviews', label: t('dash.admin.tab.reviews') },
           { id: 'data', label: t('dash.admin.tab.data') },
         ]}
       />
@@ -152,7 +154,7 @@ export default function AdminDashboard() {
           rowKey={(u) => u.id}
           empty={t('dash.admin.none')}
           columns={[
-            { header: t('auth.name'), primary: true, cell: (u) => displayName(u) },
+            { header: t('auth.name'), primary: true, cell: (u) => <bdi>{displayName(u)}</bdi> },
             { header: t('auth.email'), cell: (u) => <bdi dir="ltr">{u.email}</bdi> },
             { header: t('account.role'), cell: (u) => t(`role.${u.role}`) },
             { header: t('account.created'), cell: (u) => formatDateTime(u.createdAt) },
@@ -181,7 +183,7 @@ export default function AdminDashboard() {
           columns={[
             { header: t('dash.admin.col.ref'), primary: true, cell: (o) => <bdi dir="ltr" className="font-mono">{o.ref}</bdi> },
             { header: t('dash.admin.col.date'), cell: (o) => formatDateTime(o.placedAt) },
-            { header: t('dash.admin.col.customer'), cell: (o) => `${o.customer} · ${t(`emirate.${o.emirate}`)}` },
+            { header: t('dash.admin.col.customer'), cell: (o) => <><bdi>{o.customer}</bdi> · {t(`emirate.${o.emirate}`)}</> },
             { header: t('dash.admin.col.total'), cell: (o) => formatPrice(o.totalAed) },
             {
               header: t('dash.admin.col.status'),
@@ -199,6 +201,8 @@ export default function AdminDashboard() {
           ]}
         />
       )}
+
+      {tab === 'reviews' && <AdminReviews actor={actor} />}
 
       {tab === 'data' && (
         <section aria-labelledby="reset-h" className="space-y-3 rounded-2xl border-2 border-terra-700 bg-white p-4">

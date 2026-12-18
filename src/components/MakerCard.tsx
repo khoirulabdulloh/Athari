@@ -6,6 +6,7 @@ import { useI18n } from '../i18n'
 import MakerAvatar from './MakerAvatar'
 import MakerCover from './MakerCover'
 import { VerifiedBadge } from './Badge'
+import { RatingSummary } from './Reviews'
 
 export default function MakerCard({ maker }: { maker: Maker }) {
   const { t, tr } = useI18n()
@@ -20,6 +21,7 @@ export default function MakerCard({ maker }: { maker: Maker }) {
             <span className="text-xs font-medium text-ink-soft">{tr(getCategory(maker.category).label)}</span>
           </div>
           <h3 className="font-display text-lg font-bold leading-snug">{tr(maker.name)}</h3>
+          <RatingSummary makerId={maker.id} />
           <p className="text-sm text-ink-soft">{tr(maker.tagline)}</p>
           <div className="flex items-center justify-between pt-1 text-sm">
             <span className="inline-flex items-center gap-1 text-ink-soft">

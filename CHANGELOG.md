@@ -5,6 +5,9 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 ## [Unreleased]
 
 ### Added
+- "Local outlets on Google Maps" on `/makers` (Rouie and Redel Cafe), linked only to their public Google Maps pages with a bilingual disclaimer, a click-to-load text-query map and a "Join Athari as a maker" link; Rouie is also a place stop on the Heritage Crafts Trail. Data in `src/data/outlets.ts`, links validated by the same allowlist as maker listing links.
+- Maker reviews and ratings: 1 to 5 stars with text (10 to 600 characters), one review per buyer per maker, "Verified order" badge, one maker reply per review, admin hide/show/delete, average and breakdown on the maker page, rating summary on maker cards and Home, a "Top rated" sort, "My reviews" for buyers, and Reviews tabs for makers and admins. Bilingual fictional sample reviews are labelled as samples. Stored in `athari.reviews.v1` with a strict validator.
+- Google Maps: Location card on maker pages (Open in Google Maps, Get directions, click-to-load embedded map with no request to Google before the click), "Map" links on the trails, and a Location tab in the maker dashboard with validated coordinates and an optional Google Maps listing link. Sample makers have approximate town-level coordinates. CSP gains `frame-src https://maps.google.com https://www.google.com`.
 - Athari Signature QR: a branded, real QR code (error correction H, 4-module quiet zone, rounded joined modules, rounded finder frames with terracotta centres, Athari mark in the centre) drawn by our own SVG renderer (`src/components/AthariQr.tsx`, `src/lib/qrPath.ts`), generated per maker from the actual maker id.
 - Booth QR card (`src/components/BoothQrCard.tsx`): printable A5 portrait card in English and Arabic with the maker name, area, category, link and a "save to My Pass" line; Download QR as PNG or SVG.
 - Landing page QR for organisers in the admin dashboard (overview), with the same card, print and download actions.
@@ -22,6 +25,11 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 - Screenshots: login, register, orders, maker and admin dashboards, and an Arabic dashboard.
 
 ### Fixed
+- Google Maps link validation tightened: only `google.com`, `www.google.com` and `maps.google.com` under `/maps` (no My Maps, no `/url?q=` redirectors, no encoded slashes or dot segments, no `http` values in query parameters), `goo.gl/maps`, and a single `maps.app.goo.gl/<code>`; `g.page` removed; tracking parameters and fragments are dropped.
+- Review author names, review text, replies and location addresses are stripped of control, zero-width and bidi-control characters; the minimum length is measured after cleaning, and author names are wrapped in `<bdi>`.
+- Review moderation integrity: an author cannot delete or re-post over a review an admin hid; editing after a maker reply keeps the reply with an "edited after this reply" note; replies need a visible review and an approved maker; duplicate review ids are dropped on load; location and maker name fields have length caps in the storage validator.
+- "Verified order" is computed from the author's current orders on every render, not only when the review is saved.
+- Local outlets no longer embed a text-search map (it could show a different place than the share link); the disclaimer no longer says "yet"; Arabic outlet cards show the Latin address on its own line.
 - Corrupt saved data no longer causes a permanent white screen: stored makers, users, orders and bag are validated item by item and fall back to the sample data, and an error screen offers "Reset demo data and reload" in English and Arabic.
 - Logging in or registering straight after the first load no longer fails: both wait for the demo accounts to be seeded, and the buttons stay disabled until accounts are ready.
 - Production Content-Security-Policy is now `connect-src 'self'` only. Dev-only sources (websocket and localhost for hot reload) are added by a Vite plugin while serving.

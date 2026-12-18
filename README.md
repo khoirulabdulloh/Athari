@@ -155,6 +155,9 @@ Athari is a hackathon **prototype**.
 - Everything the visitor does is saved only in their own browser (local storage). There is no server or database.
 - Accounts, roles and the admin approval flow are a **demo** stored in the browser. They can be edited with developer tools and are not real security.
 - The "Verified maker" badge is a placeholder for a future verification flow.
+- Reviews, ratings and replies are stored in the browser too, so they are **not shared between visitors**. The seeded reviews are fictional, and locations of the sample makers are approximate.
+- GitHub Pages cannot send a `frame-ancestors` header, so other sites can frame this demo page. The risk is low because the demo has no sensitive actions and stores nothing on a server.
+- The embedded Google map could not be loaded in the test sandbox, so its loaded state was checked with a stub; the URL and attributes are verified.
 
 ## Roadmap
 
@@ -179,6 +182,18 @@ Every maker booth gets its own branded QR code, drawn as flat SVG from a real, s
 - **Print size:** decoding worked from renders about 80 to 120 px wide, so print the QR itself at least 3 cm wide, ideally 4 cm or more for booth posters and laminated surfaces (the A5 card prints it at about 7 cm).
 - **Accepted trade-off:** the logo plate can cover the central alignment pattern (seen in versions 7 and 8). Error correction H and the other alignment patterns remain, and every tested code still decoded.
 - **Not tested on phones:** Android and iOS camera apps were not tested here. Test a printed card with both before the event.
+
+## Reviews and maps
+
+![Maker reviews](docs/screenshots/maker-reviews-mobile.png) ![Arabic reviews](docs/screenshots/reviews-ar.png) ![Maker location card](docs/screenshots/maker-map-before-click-mobile.png) ![Admin reviews](docs/screenshots/admin-reviews-desktop.png)
+
+- **Reviews:** buyers rate a maker from 1 to 5 stars and write 10 to 600 characters. One review per buyer per maker (posting again edits it). The "Verified order" badge is computed every time the review is shown, from the author's current orders: it appears while the maker has confirmed or fulfilled that buyer's order, with no need to re-save the review. Sample reviews never get it. Makers can reply once to each review, and admins can hide, show again or delete any review. Makers cannot review themselves. Average rating, a 5-bar breakdown and a "Top rated" sort are shown. These rules are enforced in `src/data/reviews.ts`, not only in the UI.
+- **Sample reviews are fictional:** the seeded reviews and reviewers are invented, labelled "Sample review", and are not real customers or real opinions. No ratings markup (schema.org) is published.
+- **Maps:** each maker page has a Location card with "Open in Google Maps", "Get directions" and a **click-to-load** embedded map. Nothing is requested from Google until the visitor presses "Show map". No API key is needed. The sample makers use approximate town-level points, marked as such.
+- **Real outlets:** real businesses are not copied into Athari. They register themselves, upload their own photos, set their exact location in the dashboard and may paste their own Google Maps listing link, so customers read the genuine Google reviews there.
+- **Local outlets listed from Google Maps:** two real places (Rouie in Madinat Zayed and Redel Cafe) appear under "Local outlets on Google Maps" on `/makers`, and Rouie is also a stop on the Heritage Crafts Trail. They are only **linked** to their public Google Maps page ("View photos and reviews on Google", opens Google Maps). They are not Athari makers: no cart, no orders, no Verified badge, no Athari reviews, no photos, and nothing about them (menus, hours, categories, ratings, review texts, photos) is copied. The reason: photos and reviews belong to Google and to the owners. A real maker registers, uploads their own content and can add their Google Maps listing link. No map is embedded for these outlets because a text search could show a different place than the share link. Screenshots: `docs/screenshots/outlets-mobile.png` and `outlets-ar-mobile.png`.
+- **Moderation rules:** an author cannot delete or re-post a review that an admin hid (editing keeps it hidden, and the author is told it is hidden by moderation). If the author edits a review after the maker replied, the reply stays and a small note says so. Makers can reply only to visible reviews while their own profile is approved. Author names, review text and replies are stripped of control, zero-width and bidi-control characters, and the 10-character minimum is measured after cleaning.
+- **Safe links:** map URLs are built only from validated coordinates. A listing link must be https and is accepted only as `google.com`, `www.google.com` or `maps.google.com` under `/maps` (My Maps `/maps/d/`, redirectors such as `/url?q=`, encoded slashes, dot segments and `http` values in query parameters are rejected), `goo.gl/maps`, or a single `maps.app.goo.gl/<code>`. Tracking parameters and fragments are dropped when it is stored. The Content-Security-Policy allows framing only `maps.google.com` and `www.google.com`.
 
 ## Brand
 

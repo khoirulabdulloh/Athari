@@ -3,9 +3,10 @@ import type { FormEvent } from 'react'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { categories } from '../../data/makers'
 import { repoErrorKey } from '../../data/errors'
-import { deleteProduct, saveProduct, updateMakerProfile } from '../../data/repository'
+import { deleteProduct, saveProduct, updateMakerLocation, updateMakerProfile } from '../../data/repository'
 import type { Actor } from '../../data/repository'
 import { useI18n } from '../../i18n'
+import { parseCoord, isLat, isLng, safeGoogleMapsUrl } from '../../lib/maps'
 import { LIMITS } from '../../lib/validate'
 import { useStore } from '../../store'
 import type { Category, LocalizedText, Maker, Product } from '../../types'
@@ -151,5 +152,53 @@ export function ProductsEditor({ maker, actor }: { maker: Maker; actor: Actor })
         />
       )}
     </div>
+  )
+}
+
+export function LocationEditor({ maker, actor }: { maker: Maker; actor: Actor }) {
+  const { t } = useI18n()
+  const { notify } = useStore()
+  const loc = maker.location
+  const [address, setAddress] = useState<LocalizedText>(loc?.address ?? { en: '', ar: '' })
+  const [lat, setLat] = useState(loc ? String(loc.lat) : '')
+  const [lng, setLng] = useState(loc ? String(loc.lng) : '')
+  const [approximate, setApproximate] = useState(loc?.approximate ?? false)
+  const [link, setLink] = useState(maker.googleMapsUrl ?? '')
+  const [errors, setErrors] = useState<{ lat?: string; lng?: string; link?: string }>({})
+
+  function submit(e: FormEvent) {
+    e.preventDefault()
+    const next: typeof errors = {}
+    const hasLat = lat.trim() !== ''
+    const hasLng = lng.trim() !== ''
+    const la = hasLat ? parseCoord(lat) : null
+    const ln = hasLng ? parseCoord(lng) : null
+    if (hasLat !== hasLng) next.lat = t('dash.maker.loc.errPair')
+    else if (hasLat) {
+      if (!isLat(la)) next.lat = t('dash.maker.loc.errLat')
+      if (!isLng(ln)) next.lng = t('dash.maker.loc.errLng')
+    }
+    if (link.trim() !== '' && safeGoogleMapsUrl(link) === null) next.link = t('dash.maker.loc.errLink')
+    setErrors(next)
+    if (Object.keys(next).length > 0) return
+    const res = updateMakerLocation(actor, maker.id, { lat: la ?? null, lng: ln ?? null, address, approximate, googleMapsUrl: link })
+    notify(res.ok ? t('toast.locationSaved') : t(repoErrorKey(res.error)))
+  }
+
+  return (
+    <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border border-line bg-white p-4">
+      <BiField id="loc-address" label={t('dash.maker.loc.address')} value={address} onChange={setAddress} maxLength={LIMITS.short} />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <TextField id="loc-lat" label={t('dash.maker.loc.lat')} value={lat} onChange={setLat} inputMode="decimal" ltrValue autoComplete="off" error={errors.lat} placeholder="23.652" />
+        <TextField id="loc-lng" label={t('dash.maker.loc.lng')} value={lng} onChange={setLng} inputMode="decimal" ltrValue autoComplete="off" error={errors.lng} placeholder="53.654" />
+      </div>
+      <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
+        <input type="checkbox" checked={approximate} onChange={(e) => setApproximate(e.target.checked)} className="size-5 accent-palm-700" />
+        {t('dash.maker.loc.approx')}
+      </label>
+      <TextField id="loc-link" label={t('dash.maker.loc.link')} value={link} onChange={setLink} type="url" ltrValue autoComplete="off" maxLength={500} error={errors.link} placeholder="https://maps.app.goo.gl/..." />
+      <p className="text-xs text-ink-soft">{t('dash.maker.loc.help')}</p>
+      <button type="submit" className={btnPrimary}>{t('common.save')}</button>
+    </form>
   )
 }

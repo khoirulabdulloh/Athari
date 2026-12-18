@@ -6,9 +6,11 @@ import { useMakers } from '../data/repository'
 import type { Category, LocalizedText, Maker } from '../types'
 import { useI18n, usePageTitle } from '../i18n'
 import CategoryFilter from '../components/CategoryFilter'
+import { ratingStats, useReviews } from '../data/reviews'
+import OutletsSection from '../components/Outlets'
 import MakerCard from '../components/MakerCard'
 
-type Sort = 'az' | 'area'
+type Sort = 'az' | 'area' | 'top'
 
 const both = (x: LocalizedText) => `${x.en} ${x.ar}`.toLowerCase()
 
@@ -26,6 +28,7 @@ export default function MakersPage() {
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<Sort>('az')
+  const reviews = useReviews()
 
   const rawCategory = params.get('category')
   const category: Category | 'all' = isCategory(rawCategory) ? rawCategory : 'all'
@@ -37,9 +40,13 @@ export default function MakersPage() {
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = makers.filter((m) => (category === 'all' || m.category === category) && (q === '' || haystack(m).includes(q)))
+    if (sort === 'top') {
+      const st = new Map(list.map((m) => [m.id, ratingStats(reviews, m.id)]))
+      return [...list].sort((a, b) => (st.get(b.id)?.average ?? 0) - (st.get(a.id)?.average ?? 0) || (st.get(b.id)?.count ?? 0) - (st.get(a.id)?.count ?? 0) || tr(a.name).localeCompare(tr(b.name), lang))
+    }
     const key = (m: Maker) => (sort === 'az' ? tr(m.name) : tr(m.area))
     return [...list].sort((a, b) => key(a).localeCompare(key(b), lang) || tr(a.name).localeCompare(tr(b.name), lang))
-  }, [makers, query, category, sort, lang])
+  }, [makers, query, category, sort, lang, reviews, tr])
 
   const filtered = query.trim() !== '' || category !== 'all'
   function clearAll() {
@@ -87,6 +94,7 @@ export default function MakersPage() {
           <select id="maker-sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={field}>
             <option value="az">{t('makers.sort.az')}</option>
             <option value="area">{t('makers.sort.area')}</option>
+            <option value="top">{t('makers.sort.top')}</option>
           </select>
         </div>
       </div>
@@ -115,6 +123,8 @@ export default function MakersPage() {
           ))}
         </ul>
       )}
+
+      <OutletsSection />
     </div>
   )
 }

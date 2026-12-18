@@ -58,6 +58,7 @@ export const seedMakers: Maker[] = [
     accent: '#b98a3e',
     portrait: 'sidr-honey-liwa-portrait.jpg',
     cover: 'sidr-honey-liwa-cover.jpg',
+    location: { lat: 23.132, lng: 53.797, address: { en: 'Liwa area, Al Dhafra (approximate sample location)', ar: 'منطقة ليوا، الظفرة (موقع تقريبي للعيّنة)' }, approximate: true },
     products: [
       { id: 'sidr-250', name: { en: 'Sidr honey', ar: 'عسل سدر' }, unit: { en: '250 g jar', ar: 'برطمان 250 غ' }, priceAed: 85, description: { en: 'Dark, rich and slightly buttery. Small batch.', ar: 'داكن وغني بقوام كريمي خفيف. دفعة صغيرة.' } },
       { id: 'sidr-500', name: { en: 'Sidr honey', ar: 'عسل سدر' }, unit: { en: '500 g jar', ar: 'برطمان 500 غ' }, priceAed: 160, description: { en: 'The family size for tea and breakfast.', ar: 'حجم العائلة للشاي والفطور.' } },
@@ -92,6 +93,7 @@ export const seedMakers: Maker[] = [
     accent: '#8e4a2b',
     portrait: 'khalas-dates-mezaira-portrait.jpg',
     cover: 'khalas-dates-mezaira-cover.jpg',
+    location: { lat: 23.132, lng: 53.797, address: { en: 'Mezaira\u2019a area, Al Dhafra (approximate sample location)', ar: 'منطقة مزيرع، الظفرة (موقع تقريبي للعيّنة)' }, approximate: true },
     products: [
       { id: 'khalas-500', name: { en: 'Khalas dates', ar: 'تمر خلاص' }, unit: { en: '500 g tub', ar: 'علبة 500 غ' }, priceAed: 45, description: { en: 'Soft, caramel-like, picked this season.', ar: 'طري بطعم يشبه الكراميل، من قطاف هذا الموسم.' } },
       { id: 'khalas-1k', name: { en: 'Khalas dates', ar: 'تمر خلاص' }, unit: { en: '1 kg box', ar: 'صندوق 1 كغ' }, priceAed: 80, description: { en: 'A gift box with a palm-leaf liner.', ar: 'صندوق هدايا ببطانة من سعف النخيل.' } },
@@ -126,6 +128,7 @@ export const seedMakers: Maker[] = [
     accent: '#b96943',
     portrait: 'sadu-weaving-madinat-zayed-portrait.jpg',
     cover: 'sadu-weaving-madinat-zayed-cover.jpg',
+    location: { lat: 23.652, lng: 53.654, address: { en: 'Madinat Zayed area, Al Dhafra (approximate sample location)', ar: 'منطقة مدينة زايد، الظفرة (موقع تقريبي للعيّنة)' }, approximate: true },
     products: [
       { id: 'sadu-runner', name: { en: 'Sadu table runner', ar: 'مفرش طاولة سدو' }, unit: { en: 'piece (1.2 m)', ar: 'قطعة (1.2 م)' }, priceAed: 220, description: { en: 'Geometric pattern in rust and cream.', ar: 'نقش هندسي بدرجات الصدأ والكريمي.' } },
       { id: 'sadu-cushion', name: { en: 'Sadu cushion cover', ar: 'غطاء وسادة سدو' }, unit: { en: 'piece', ar: 'قطعة' }, priceAed: 140, description: { en: 'Fits a 45 cm cushion.', ar: 'يناسب وسادة 45 سم.' } },
@@ -158,6 +161,7 @@ export const seedMakers: Maker[] = [
     verified: false,
     status: 'approved',
     accent: '#4f6b4a',
+    location: { lat: 23.843, lng: 52.81, address: { en: 'Ghayathi area, Al Dhafra (approximate sample location)', ar: 'منطقة غياثي، الظفرة (موقع تقريبي للعيّنة)' }, approximate: true },
     products: [
       { id: 'basket-m', name: { en: 'Khoos basket', ar: 'سلة من الخوص' }, unit: { en: 'medium', ar: 'وسط' }, priceAed: 95, description: { en: 'Sturdy storage basket with handles.', ar: 'سلة تخزين متينة بمقبضين.' } },
       { id: 'tray-set', name: { en: 'Serving tray set', ar: 'طقم صواني تقديم' }, unit: { en: 'set of 2', ar: 'طقم من قطعتين' }, priceAed: 120, description: { en: 'Natural and dyed palm.', ar: 'سعف طبيعي ومصبوغ.' } },
@@ -190,6 +194,7 @@ export const seedMakers: Maker[] = [
     verified: true,
     status: 'approved',
     accent: '#a85a36',
+    location: { lat: 24.077, lng: 51.763, address: { en: 'Sila area, Al Dhafra (approximate sample location)', ar: 'منطقة السلع، الظفرة (موقع تقريبي للعيّنة)' }, approximate: true },
     products: [
       { id: 'bzar', name: { en: 'Bzar spice blend', ar: 'خلطة بزار' }, unit: { en: '100 g jar', ar: 'برطمان 100 غ' }, priceAed: 28, description: { en: 'Warm, aromatic Emirati spice mix.', ar: 'خلطة بهارات إماراتية دافئة عطرة.' } },
       { id: 'regag-mix', name: { en: 'Regag flour mix', ar: 'خلطة دقيق الرقاق' }, unit: { en: '500 g bag', ar: 'كيس 500 غ' }, priceAed: 25, description: { en: 'Just add water and a hot griddle.', ar: 'يكفي الماء وصاج ساخن.' } },
@@ -222,6 +227,7 @@ export const seedMakers: Maker[] = [
     verified: false,
     status: 'approved',
     accent: '#304a3a',
+    location: { lat: 24.11, lng: 52.731, address: { en: 'Ruwais area, Al Dhafra (approximate sample location)', ar: 'منطقة الرويس، الظفرة (موقع تقريبي للعيّنة)' }, approximate: true },
     products: [
       { id: 'mango-pickle', name: { en: 'Mango pickle (lemar)', ar: 'مخلل المانجو' }, unit: { en: '300 g jar', ar: 'برطمان 300 غ' }, priceAed: 32, description: { en: 'Tangy, with a coastal spice mix.', ar: 'حامض منعش بخلطة بهارات ساحلية.' } },
       { id: 'loomi', name: { en: 'Dried limes (loomi)', ar: 'ليمون مجفف (لومي)' }, unit: { en: '150 g bag', ar: 'كيس 150 غ' }, priceAed: 18, description: { en: 'For stews and tea.', ar: 'للطبخات والشاي.' } },

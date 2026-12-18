@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { CalendarDays, Car, MapPin, Store } from 'lucide-react'
 import { trails } from '../data/trails'
 import { getMakerById, isPublic, useMakers } from '../data/repository'
+import { makerMapLink } from '../components/MakerLocation'
+import { safeGoogleMapsUrl } from '../lib/maps'
 import { useI18n, usePageTitle } from '../i18n'
 
 export default function TrailPage() {
@@ -41,6 +43,16 @@ export default function TrailPage() {
                         <span className="inline-flex items-center gap-1 py-1 font-semibold">
                           <MapPin size={14} aria-hidden="true" /> {s.kind === 'place' ? tr(s.name) : ''}
                         </span>
+                      )}
+                      {s.kind === 'place' && s.mapsUrl && safeGoogleMapsUrl(s.mapsUrl) && (
+                        <a href={safeGoogleMapsUrl(s.mapsUrl) ?? undefined} target="_blank" rel="noopener noreferrer" aria-label={t('map.linkFor', { name: tr(s.name) })} className="ms-3 inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-palm-700 underline">
+                          <MapPin size={12} aria-hidden="true" /> {t('map.link')}
+                        </a>
+                      )}
+                      {maker && makerMapLink(maker) && (
+                        <a href={makerMapLink(maker) ?? undefined} target="_blank" rel="noopener noreferrer" aria-label={t('map.linkFor', { name: tr(maker.name) })} className="ms-3 inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-palm-700 underline">
+                          <MapPin size={12} aria-hidden="true" /> {t('map.link')}
+                        </a>
                       )}
                       <p className="text-ink-soft">{tr(s.note)}</p>
                     </div>
