@@ -28,7 +28,7 @@ export default function HeroScene({ className = '' }: { className?: string }) {
     )
   }
   return (
-    <svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`h-full w-full ${className}`}>
+    <svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`h-full w-full rtl:-scale-x-100 ${className}`}>
       <defs>
         <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#f6efdf" />

@@ -2,6 +2,40 @@
 
 All notable changes to Athari are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- English and Arabic interface with full right-to-left layout, a language switch in the header, and a small dependency-free i18n layer (`src/i18n`). All data content (makers, products, trails, categories) is bilingual.
+- New `/makers` directory page with search, category filter (`?category=`), sorting, a live result count and an empty state. "Explore Makers", "View all makers" and the category cards now open it. "Makers" added to the top and bottom navigation.
+- Illustrative portrait and cover photos for three sample makers, with fallback to the illustration or initial if a file fails to load.
+- Richer fictional maker histories: a two-paragraph origin story and a vertical timeline for all six makers.
+- Footer and maker-page note: "Illustrative AI-generated portraits. Sample makers are fictional."
+- Screenshots: makers directory, and Arabic home and maker pages.
+- Demo accounts and three roles (Buyer, Maker, Admin): `/login`, `/register`, `/account` and role dashboards under `/dashboard`, an account menu in the header, and role-guarded routes. Passwords are hashed with PBKDF2, logins are throttled, and demo accounts are seeded on first load. See "Accounts and roles (demo)" in the README for the honest limits.
+- Makers are now dynamic (`src/data/repository.ts`): new maker accounts create a pending profile that an admin approves; pending, rejected and suspended makers are hidden from public pages and trails.
+- Maker dashboard: bilingual profile editor, product add/edit/delete, incoming order requests with Confirm, Mark fulfilled and Decline, portrait and cover upload resized in the browser, and the booth QR code.
+- Admin dashboard: counters, maker approvals, Verified badge, users enable/disable, all orders, and a typed-confirmation reset of demo data.
+- Orders belong to a buyer account and carry a status per maker (new, confirmed, fulfilled, declined), shown to the buyer.
+- Screenshots: login, register, orders, maker and admin dashboards, and an Arabic dashboard.
+
+### Fixed
+- Corrupt saved data no longer causes a permanent white screen: stored makers, users, orders and bag are validated item by item and fall back to the sample data, and an error screen offers "Reset demo data and reload" in English and Arabic.
+- Logging in or registering straight after the first load no longer fails: both wait for the demo accounts to be seeded, and the buttons stay disabled until accounts are ready.
+- Production Content-Security-Policy is now `connect-src 'self'` only. Dev-only sources (websocket and localhost for hot reload) are added by a Vite plugin while serving.
+- Failed browser-storage writes (for example a full quota after a photo upload) now show an error instead of "saved".
+- A user disabled, or a session changed, in another tab is picked up through the storage event.
+- Login throttling is serialised, re-reads its state before writing, uses a Map and keeps at most 50 entries.
+- Demo accounts show Arabic display names on Arabic pages.
+- Order status lookups use `Object.hasOwn`.
+
+### Changed
+- Only buyer accounts can send order requests; guests are sent to log in with the bag kept, and maker and admin accounts see a clear message.
+- `/onboarding` keeps the readiness checklist but now links to `/register?role=maker` instead of a preview form (checklist progress is tied to the maker account).
+- Mezaira'a Khalas Farm now has a male owner (Hamad) so the story matches the sample photo.
+- The full maker grid moved from Home to `/makers`. Home keeps the hero, trending makers, categories and the "Why not a delivery app?" strip.
+- The desktop top navigation now starts at 1024 px so five items fit; below that the bottom navigation is used.
+- Orders are stored by maker and product id, so history follows the language. Orders saved by version 0.1.0 on a device are not shown.
+
 ## [0.1.0] - 2026-12-18
 
 First public prototype, built for the Tatweer Hackathon (Edition 2, Community Track, Al Dhafra).

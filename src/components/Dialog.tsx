@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { X } from 'lucide-react'
+import { useI18n } from '../i18n'
 
 interface Props {
   title: string
@@ -13,6 +14,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 // Accessible dialog: Escape closes, focus is trapped and restored, backdrop click closes.
 export default function Dialog({ title, onClose, variant = 'modal', children }: Props) {
+  const { t } = useI18n()
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
   const onCloseRef = useRef(onClose)
@@ -77,7 +79,7 @@ export default function Dialog({ title, onClose, variant = 'modal', children }: 
           <button
             type="button"
             onClick={onClose}
-            aria-label={`Close ${title}`}
+            aria-label={t('common.close', { title })}
             className="flex size-11 items-center justify-center rounded-lg hover:bg-soft"
           >
             <X size={20} aria-hidden="true" />

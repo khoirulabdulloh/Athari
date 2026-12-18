@@ -1,4 +1,5 @@
 import type { Category } from '../types'
+import { useI18n } from '../i18n'
 
 interface Props {
   accent: string
@@ -10,12 +11,13 @@ interface Props {
 
 // Styled SVG placeholder instead of a photo: dunes + a category motif.
 export default function MakerArt({ accent, category, seed, initial, className = '' }: Props) {
+  const { t } = useI18n()
   const gid = `g-${seed}`
   return (
     <svg
       viewBox="0 0 400 240"
       role="img"
-      aria-label="Illustrated placeholder, not a photograph"
+      aria-label={t('art.alt')}
       className={`block w-full ${className}`}
       preserveAspectRatio="xMidYMid slice"
     >

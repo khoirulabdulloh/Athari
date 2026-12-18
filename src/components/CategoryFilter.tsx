@@ -1,4 +1,5 @@
-import { categories } from '../data/makers'
+import { allLabel, categories } from '../data/makers'
+import { useI18n } from '../i18n'
 import type { Category } from '../types'
 
 interface Props {
@@ -7,9 +8,11 @@ interface Props {
 }
 
 export default function CategoryFilter({ value, onChange }: Props) {
+  const { t, tr } = useI18n()
+  const items = [{ id: 'all' as const, label: allLabel }, ...categories]
   return (
-    <div role="group" aria-label="Filter makers by category" className="flex flex-wrap gap-2">
-      {categories.map((c) => {
+    <div role="group" aria-label={t('filter.label')} className="flex flex-wrap gap-2">
+      {items.map((c) => {
         const active = value === c.id
         return (
           <button
@@ -23,7 +26,7 @@ export default function CategoryFilter({ value, onChange }: Props) {
                 : 'border-ctrl bg-white text-ink hover:bg-soft'
             }`}
           >
-            {c.label}
+            {tr(c.label)}
           </button>
         )
       })}

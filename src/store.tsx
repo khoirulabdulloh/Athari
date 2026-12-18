@@ -1,13 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { getMaker } from './data/makers'
+import { getMakerById, isPublic, placeOrder as repoPlaceOrder } from './data/repository'
+import type { Actor } from './data/repository'
+import { useI18n } from './i18n'
 import { isArray, loadJson, saveJson } from './lib/storage'
 import type { BagLine, Emirate, PlacedOrder, ToastMessage } from './types'
 
 const KEYS = {
   saved: 'athari.saved',
   bag: 'athari.bag',
-  orders: 'athari.orders',
 }
 
 interface Store {
@@ -24,8 +25,8 @@ interface Store {
   setQty: (makerId: string, productId: string, qty: number) => void
   removeLine: (makerId: string, productId: string) => void
 
-  orders: PlacedOrder[]
-  placeOrder: (info: { customer: string; phone: string; emirate: Emirate }) => PlacedOrder | null
+  /** Places the device bag as an order for the signed-in customer. Returns null if not allowed. */
+  placeOrder: (actor: Actor | null, info: { customer: string; phone: string; emirate: Emirate }) => PlacedOrder | null
 
   bagOpen: boolean
   openBag: () => void
@@ -39,9 +40,9 @@ interface Store {
 const StoreContext = createContext<Store | null>(null)
 
 function productOf(makerId: string, productId: string) {
-  const maker = getMaker(makerId)
+  const maker = getMakerById(makerId)
   const product = maker?.products.find((p) => p.id === productId)
-  return maker && product ? { maker, product } : null
+  return isPublic(maker) && product ? { maker, product } : null
 }
 
 const isStringArray = (v: unknown): v is string[] => isArray(v) && v.every((x) => typeof x === 'string')
@@ -53,15 +54,12 @@ const isBag = (v: unknown): v is BagLine[] =>
       x !== null &&
       typeof (x as BagLine).makerId === 'string' &&
       typeof (x as BagLine).productId === 'string' &&
-      typeof (x as BagLine).qty === 'number',
+      Number.isFinite((x as BagLine).qty),
   )
-const isOrders = (v: unknown): v is PlacedOrder[] =>
-  isArray(v) && v.every((x) => typeof x === 'object' && x !== null && typeof (x as PlacedOrder).ref === 'string')
-
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [saved, setSaved] = useState<string[]>(() => loadJson(KEYS.saved, [], isStringArray).filter((id) => getMaker(id)))
+  const { t } = useI18n()
+  const [saved, setSaved] = useState<string[]>(() => loadJson(KEYS.saved, [], isStringArray).filter((id) => isPublic(getMakerById(id))))
   const [bag, setBag] = useState<BagLine[]>(() => loadJson(KEYS.bag, [], isBag).filter((l) => productOf(l.makerId, l.productId)))
-  const [orders, setOrders] = useState<PlacedOrder[]>(() => loadJson(KEYS.orders, [], isOrders))
   const [bagOpen, setBagOpen] = useState(false)
   const [toasts, setToasts] = useState<ToastMessage[]>([])
   const toastId = useRef(0)
@@ -71,8 +69,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     savedRef.current = saved
     saveJson(KEYS.saved, saved)
   }, [saved])
-  useEffect(() => saveJson(KEYS.bag, bag), [bag])
-  useEffect(() => saveJson(KEYS.orders, orders), [orders])
+  useEffect(() => {
+    saveJson(KEYS.bag, bag)
+  }, [bag])
 
   const openBag = useCallback(() => setBagOpen(true), [])
   const closeBag = useCallback(() => setBagOpen(false), [])
@@ -96,13 +95,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     (makerId: string) => {
       if (savedRef.current.includes(makerId)) {
         removeSaved(makerId)
-        notify('Removed from My Pass')
+        notify(t('toast.removedPass'))
       } else {
         saveMaker(makerId)
-        notify('Saved to My Pass')
+        notify(t('toast.savedPass'))
       }
     },
-    [notify, removeSaved, saveMaker],
+    [notify, removeSaved, saveMaker, t],
   )
 
   const addToBag = useCallback((makerId: string, productId: string, qty: number) => {
@@ -133,25 +132,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const bagCount = useMemo(() => bag.reduce((n, l) => n + l.qty, 0), [bag])
 
   const placeOrder = useCallback(
-    (info: { customer: string; phone: string; emirate: Emirate }) => {
-      const lines = bag.flatMap((l) => {
-        const p = productOf(l.makerId, l.productId)
-        return p
-          ? [{ makerName: p.maker.name, productName: p.product.name, unit: p.product.unit, qty: l.qty, priceAed: p.product.priceAed }]
-          : []
-      })
-      if (lines.length === 0) return null
-      const ref = `ATH-${Date.now().toString(36).toUpperCase().slice(-6)}`
-      const order: PlacedOrder = {
-        ref,
-        placedAt: new Date().toISOString(),
-        ...info,
-        lines,
-        totalAed: lines.reduce((s, l) => s + l.priceAed * l.qty, 0),
-      }
-      setOrders((o) => [order, ...o])
+    (actor: Actor | null, info: { customer: string; phone: string; emirate: Emirate }) => {
+      const res = repoPlaceOrder(actor, { ...info, lines: bag })
+      if (!res.ok) return null
       setBag([])
-      return order
+      return res.value
     },
     [bag],
   )
@@ -169,7 +154,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addToBag,
       setQty,
       removeLine,
-      orders,
       placeOrder,
       bagOpen,
       openBag,
@@ -178,7 +162,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       notify,
       dismissToast,
     }),
-    [saved, toggleSaved, saveMaker, removeSaved, bag, bagCount, bagTotal, addToBag, setQty, removeLine, orders, placeOrder, bagOpen, openBag, closeBag, toasts, notify, dismissToast],
+    [saved, toggleSaved, saveMaker, removeSaved, bag, bagCount, bagTotal, addToBag, setQty, removeLine, placeOrder, bagOpen, openBag, closeBag, toasts, notify, dismissToast],
   )
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

@@ -1,8 +1,9 @@
-# Optional real photos
+# Maker photos
 
-Athari shows illustrated artwork by default. To use real photos (with the maker's consent), drop files into `makers/` and set the matching field. No other code changes are needed. If a file is missing, the illustration is shown instead.
+Athari shows illustrated artwork by default. Photos are optional: drop files into `makers/` and set the matching fields in `src/data/makers.ts`. If a file is missing or fails to load, the illustration (cover) or the initial letter (avatar) is shown instead.
 
-- Maker photos: `public/images/makers/<maker-id>.jpg` (for example `sidr-honey-liwa.jpg`), and set `photo: '<maker-id>.jpg'` on that maker in `src/data/makers.ts`.
-- Home hero photo: `public/images/makers/hero.jpg`, and set `heroPhoto = 'hero.jpg'` in `src/config.ts`.
+- Cover (landscape, 1200x675 recommended, under 300 KB): `makers/<maker-id>-cover.jpg`, set `cover: '<maker-id>-cover.jpg'`.
+- Portrait (square, 640x640): `makers/<maker-id>-portrait.jpg`, set `portrait: '<maker-id>-portrait.jpg'`.
+- Home hero photo: `makers/hero.jpg`, and set `heroPhoto = 'hero.jpg'` in `src/config.ts`.
 
-Recommended: landscape, at least 1200 px wide, under 300 KB each. Do not use stock or AI-generated photos of real-looking people.
+The photos shown for the sample makers `khalas-dates-mezaira`, `sidr-honey-liwa` and `sadu-weaving-madinat-zayed` are illustrative AI-generated portraits of fictional people. They must be replaced with real, consented photos of the actual makers for any real launch.

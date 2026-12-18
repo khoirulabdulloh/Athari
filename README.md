@@ -81,6 +81,62 @@ The checklist is guidance only. Makers should always confirm the current require
 | --- | --- | --- |
 | ![Maker page](docs/screenshots/maker-mobile.png) | ![My Pass](docs/screenshots/pass-mobile.png) | ![Trail](docs/screenshots/trail-mobile.png) |
 
+### Arabic (RTL)
+
+| Home (Arabic) | Maker (Arabic) |
+| --- | --- |
+| ![Home in Arabic](docs/screenshots/home-mobile-ar.png) | ![Maker page in Arabic](docs/screenshots/maker-mobile-ar.png) |
+
+The directory page (`/makers`) with search, category filter and sort:
+
+![Makers directory](docs/screenshots/makers-desktop.png)
+
+## Languages
+
+Athari is available in **English** and **Arabic** (Modern Standard Arabic, full right-to-left layout). Use the EN | العربية switch in the header. The choice is remembered in the browser, and the first visit follows the browser language. Numbers and prices use Western digits (0-9) in both languages.
+
+## Illustrative photos
+
+The portraits and cover photos shown for three sample makers are illustrative **AI-generated** portraits of **fictional** people. They do not show real makers. Replace them with real, consented photos before any real launch (see [`public/images/README.md`](public/images/README.md)). The other makers use illustrations.
+
+## Accounts and roles (demo)
+
+Athari has three account types. Everything runs in the browser: there is no server, and accounts live in `localStorage`.
+
+| Role | Can do |
+| --- | --- |
+| **Buyer** (`customer`) | Browse, save makers, fill the bag, and send order requests (only buyers can order). See each maker's status per order in *My orders*. |
+| **Maker** | Edit their profile (English and Arabic), manage products, upload a portrait and cover photo (resized in the browser), print the booth QR code, and confirm, fulfil or decline order requests that contain their products. A new maker profile is **pending** and hidden from the public until an admin approves it. |
+| **Admin** | Approve, reject or suspend makers, toggle the Verified badge, enable or disable users, see all orders, and reset the demo data. Admin accounts cannot be self-registered. |
+
+Public registration offers only Buyer or Maker. Guests can still browse, save makers and fill the bag; at "Request order" they are sent to log in and the bag is kept.
+
+**Demo accounts** (public, created on first load, shown on the login page):
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@athari.demo` | `AdminDemo#2024` |
+| Buyer | `buyer@athari.demo` | `BuyerDemo#2024` |
+| Maker (Liwa Sidr Apiary) | `maker@athari.demo` | `MakerDemo#2024` |
+
+**Honest limitation:** roles, users and orders are stored in the browser, so anyone with browser developer tools can edit them. This is a prototype of the flows, not real security. Passwords are hashed with PBKDF2 (SHA-256, random salt) and logins are throttled after 5 failures, but that only protects the demo from accidents. Do not enter a real password. Permission checks are written in the data layer (`src/data/repository.ts`) behind a small interface (`src/auth`), so a real backend can replace them.
+
+**Roadmap for accounts:** Supabase Auth with row-level security, email verification, and WhatsApp order handoff to the maker.
+
+### Accounts and roles gallery
+
+| Login | Register |
+| --- | --- |
+| ![Login](docs/screenshots/login-mobile.png) | ![Register](docs/screenshots/register-mobile.png) |
+
+| Buyer orders | Maker dashboard (Arabic) |
+| --- | --- |
+| ![Buyer orders](docs/screenshots/orders-customer-mobile.png) | ![Maker dashboard in Arabic](docs/screenshots/dashboard-maker-mobile-ar.png) |
+
+![Maker dashboard](docs/screenshots/dashboard-maker-desktop.png)
+
+![Admin dashboard](docs/screenshots/dashboard-admin-desktop.png)
+
 ## Impact we are aiming for
 
 These are goals, not results.
@@ -97,15 +153,15 @@ Athari is a hackathon **prototype**.
 - All makers, products, prices, routes and drive times are **fictional sample data**.
 - Orders and payments are **simulated**. Nothing is charged, and nothing is sent to anyone.
 - Everything the visitor does is saved only in their own browser (local storage). There is no server or database.
+- Accounts, roles and the admin approval flow are a **demo** stored in the browser. They can be edited with developer tools and are not real security.
 - The "Verified maker" badge is a placeholder for a future verification flow.
 
 ## Roadmap
 
 - WhatsApp Business API: order requests handed to the maker, who confirms directly.
+- Real accounts: Supabase Auth with row-level security and email verification.
 - TAMM / ADAFSA verification partner flow for real "Verified Maker" status.
 - Real payment gateway.
-- Bilingual Arabic and English interface.
-- Maker photo upload (the app already supports optional real photos).
 - Delivery partner options for cross-emirate orders.
 
 ## Brand
@@ -138,4 +194,5 @@ npm run preview   # serve the production build
 - **Deploy:** GitHub Pages. Build, then publish `dist/`. Hash routing and a relative base mean no extra configuration.
 - **QR codes:** each QR encodes the current origin and path. Print booth QR codes from the deployed URL, never from `localhost`.
 - **Release and repo settings:** `bash scripts/github-setup.sh` creates the tag, release and "About" settings with the GitHub CLI. Release history is in [`CHANGELOG.md`](CHANGELOG.md).
+- **Languages:** dictionaries are in `src/i18n/en.ts` and `src/i18n/ar.ts` (a missing Arabic key is a TypeScript error). Data content uses `LocalizedText` (`{ en, ar }`). Arabic font: Tajawal (weights 400, 500, 700, arabic subset) is bundled through `@fontsource/tajawal` and self-hosted, so the CSP needs no font host.
 - **Real photos (optional):** see [`public/images/README.md`](public/images/README.md).
