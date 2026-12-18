@@ -137,4 +137,5 @@ npm run preview   # serve the production build
 - **Stack:** Vite, React, TypeScript, Tailwind CSS v4, React Router (hash routing), lucide-react, qrcode.react.
 - **Deploy:** GitHub Pages. Build, then publish `dist/`. Hash routing and a relative base mean no extra configuration.
 - **QR codes:** each QR encodes the current origin and path. Print booth QR codes from the deployed URL, never from `localhost`.
+- **Release and repo settings:** `bash scripts/github-setup.sh` creates the tag, release and "About" settings with the GitHub CLI. Release history is in [`CHANGELOG.md`](CHANGELOG.md).
 - **Real photos (optional):** see [`public/images/README.md`](public/images/README.md).

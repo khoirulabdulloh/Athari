@@ -1,18 +1,22 @@
 # Changelog
 
-## v0.1.0 - first public prototype
+All notable changes to Athari are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-Athari (أثري) turns seasonal festival visitors into year-round local support for Al Dhafra micro-makers.
+## [0.1.0] - 2026-12-18
 
-**Live demo:** https://khoirulabdulloh.github.io/Athari/
+First public prototype, built for the Tatweer Hackathon (Edition 2, Community Track, Al Dhafra).
 
-### What's in this release
-- **Booth QR pass:** scan a maker's booth QR (demo scan included), read their story, save them to My Pass.
-- **Post-festival re-orders:** order bag and a simulated order request with delivery to Abu Dhabi, Dubai, Al Ain or Al Dhafra.
-- **Off-peak trails:** four short routes linking makers and cultural stops.
-- **Maker onboarding:** friendly readiness checklist toward Tajer Abu Dhabi / Mobdea (via TAMM) and ADAFSA food-safety awareness. Guidance only; confirm on the official portals.
-- **Printable booth QR codes** for every maker profile.
-- Athari brand identity (logo and palette), mobile-first design, automatic GitHub Pages deployment.
+### Added
+- Discovery home page with hero, trending makers, browse by category and a filterable maker grid.
+- Maker profile with origin story, verification badge placeholder, product catalogue and a "Save to My Pass" toggle.
+- Booth QR scan simulation and a printable booth QR code for every maker.
+- Order bag and simulated post-festival order request (Abu Dhabi, Dubai, Al Ain, Al Dhafra) with a reference number.
+- Four off-peak trails linking makers and cultural stops.
+- Maker onboarding with a TAMM / Tajer Abu Dhabi / Mobdea and ADAFSA readiness checklist and a preview application.
+- Athari logo, favicon, social preview image and the official colour palette.
+- Optional real maker photos (`public/images/makers/`) with an illustrated fallback.
+- README written for hackathon judges, with screenshots.
+- GitHub Pages deployment through GitHub Actions.
 
-### Honest status
-Hackathon prototype for Tatweer Hackathon (Edition 2, Community Track). All makers, products and prices are fictional sample data. Orders and payments are simulated, and data stays in the visitor's browser.
+### Notes
+- All makers, products and prices are fictional sample data. Orders and payments are simulated; data stays in the visitor's browser.
