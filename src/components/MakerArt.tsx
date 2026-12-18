@@ -4,7 +4,7 @@ interface Props {
   accent: string
   category: Category
   seed: string
-  initial: string
+  initial?: string
   className?: string
 }
 
@@ -21,15 +21,15 @@ export default function MakerArt({ accent, category, seed, initial, className = 
     >
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f8e7c4" />
-          <stop offset="1" stopColor="#f2cf94" />
+          <stop offset="0" stopColor="#faf7f0" />
+          <stop offset="1" stopColor="#ecd9b5" />
         </linearGradient>
       </defs>
       <rect width="400" height="240" fill={`url(#${gid})`} />
       <circle cx="320" cy="64" r="30" fill={accent} opacity="0.85" />
       <path d="M0 170 Q80 120 170 160 T400 140 V240 H0Z" fill={accent} opacity="0.35" />
       <path d="M0 200 Q100 150 200 190 T400 175 V240 H0Z" fill={accent} opacity="0.7" />
-      <g transform="translate(110 70)" fill="#fffdf8" stroke={accent} strokeWidth="3" strokeLinejoin="round">
+      <g transform="translate(110 70)" fill="#ffffff" stroke={accent} strokeWidth="3" strokeLinejoin="round">
         {category === 'honey-dates' && (
           <>
             <rect x="0" y="22" width="110" height="80" rx="18" />
@@ -50,10 +50,14 @@ export default function MakerArt({ accent, category, seed, initial, className = 
           </>
         )}
       </g>
-      <circle cx="52" cy="52" r="26" fill="#fffdf8" stroke={accent} strokeWidth="3" />
-      <text x="52" y="62" textAnchor="middle" fontSize="28" fontWeight="700" fontFamily="Georgia, serif" fill={accent}>
-        {initial}
-      </text>
+      {initial && (
+        <>
+          <circle cx="56" cy="96" r="24" fill="#ffffff" stroke={accent} strokeWidth="3" />
+          <text x="56" y="105" textAnchor="middle" fontSize="26" fontWeight="700" fontFamily="Georgia, serif" fill={accent}>
+            {initial}
+          </text>
+        </>
+      )}
     </svg>
   )
 }

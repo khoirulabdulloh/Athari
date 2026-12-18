@@ -15,7 +15,7 @@ export default function TrailPage() {
       </header>
       <ul className="grid gap-5 md:grid-cols-2">
         {trails.map((t) => (
-          <li key={t.id} className="flex flex-col rounded-3xl border border-sand-200 bg-white p-5">
+          <li key={t.id} className="flex flex-col rounded-3xl border border-line bg-white p-5">
             <h2 className="font-display text-xl font-bold">{t.title}</h2>
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-palm-800">
               <span className="inline-flex items-center gap-1"><Car size={16} aria-hidden="true" /> {t.driveTime}</span>

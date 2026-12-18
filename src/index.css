@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-sand-50: #fbf7ef;
-  --color-sand-100: #f4ecdb;
-  --color-sand-200: #e9dcc0;
-  --color-sand-300: #dcc79b;
-  --color-terra-500: #c4623f;
-  --color-terra-600: #a84d2e;
-  --color-terra-700: #8a3d23;
-  --color-palm-50: #eef3ea;
-  --color-palm-100: #d9e5d1;
-  --color-palm-600: #4a6b43;
-  --color-palm-700: #3f5a3a;
-  --color-palm-800: #2f4630;
-  --color-ink: #26303a;
-  --color-ink-soft: #52606d;
-  --color-paper: #fffdf8;
+  /* Athari brand palette */
+  --color-ivory: #faf7f0;
+  --color-white: #ffffff;
+  --color-ink: #21352a;
+  --color-ink-soft: #617066;
+  --color-soft: #e6ede5;
+  --color-line: #dfe3da;
+  --color-ctrl: #7a8b80;
+  --color-sand-100: #f1e6d1;
+  --color-sand-200: #e6d3b3;
+  --color-sand-300: #d8b88a;
+  --color-terra-500: #b96943;
+  --color-terra-600: #a85a36;
+  --color-terra-700: #8e4a2b;
+  --color-palm-50: #f1f5f0;
+  --color-palm-100: #e6ede5;
+  --color-palm-600: #3f5f4c;
+  --color-palm-700: #304a3a;
+  --color-palm-800: #243a2d;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Naskh Arabic", sans-serif;
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Naskh Arabic", serif;
 }
 
 html {
-  background: var(--color-paper);
+  background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;

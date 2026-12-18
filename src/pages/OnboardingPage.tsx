@@ -24,7 +24,7 @@ const food: CheckItem[] = [
 ]
 
 const CHECK_KEY = 'athari.onboarding.checks'
-const inputCls = 'min-h-11 w-full rounded-xl border border-[#8a7447] bg-white px-3 text-base focus:border-palm-700'
+const inputCls = 'min-h-11 w-full rounded-xl border border-ctrl bg-white px-3 text-base focus:border-palm-700'
 const isStrings = (v: unknown): v is string[] => isArray(v) && v.every((x) => typeof x === 'string')
 
 function Checklist({ title, intro, link, items, checked, toggle }: {
@@ -36,14 +36,14 @@ function Checklist({ title, intro, link, items, checked, toggle }: {
   toggle: (id: string) => void
 }) {
   return (
-    <fieldset className="rounded-2xl border border-sand-200 bg-white p-4">
+    <fieldset className="rounded-2xl border border-line bg-white p-4">
       <legend className="px-1 font-display text-lg font-bold">{title}</legend>
       <p className="mb-3 text-sm text-ink-soft">{intro}</p>
       <ul className="space-y-1">
         {items.map((it) => (
           <li key={it.id}>
-            <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg py-2 hover:bg-sand-50">
-              <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-palm-700 outline outline-1 outline-[#8a7447]" checked={checked.includes(it.id)} onChange={() => toggle(it.id)} />
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg py-2 hover:bg-soft">
+              <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-palm-700 outline outline-1 outline-ctrl" checked={checked.includes(it.id)} onChange={() => toggle(it.id)} />
               <span className="text-sm">{it.label}</span>
             </label>
           </li>
@@ -101,7 +101,7 @@ export default function OnboardingPage() {
 
       <section aria-labelledby="ready-h" className="space-y-4">
         <h2 id="ready-h" className="font-display text-2xl font-bold">UAE legal readiness</h2>
-        <p className="rounded-xl bg-sand-100 p-3 text-sm">
+        <p className="rounded-xl bg-soft p-3 text-sm">
           This checklist is general guidance only, not legal advice. Requirements change, so please confirm the current rules,
           documents and any fees on the official TAMM and ADAFSA portals.
         </p>
@@ -157,7 +157,7 @@ export default function OnboardingPage() {
             </button>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border border-sand-200 bg-white p-4">
+          <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border border-line bg-white p-4">
             <div>
               <label htmlFor="name" className="mb-1 block text-sm font-semibold">Maker or business name</label>
               <input id="name" className={inputCls} value={form.name} onChange={set('name')} autoComplete="name" {...aria('name')} />

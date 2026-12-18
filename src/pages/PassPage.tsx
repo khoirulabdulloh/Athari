@@ -5,12 +5,12 @@ import { CheckCircle2, Info, ShoppingBag, Ticket, Trash2, X } from 'lucide-react
 import { getMaker } from '../data/makers'
 import type { Emirate, PlacedOrder } from '../types'
 import { useStore } from '../store'
-import MakerArt from '../components/MakerArt'
+import MakerCover from '../components/MakerCover'
 import QtyStepper from '../components/QtyStepper'
 
 const emirates: Emirate[] = ['Abu Dhabi', 'Dubai', 'Al Ain', 'Al Dhafra']
 
-const inputCls = 'min-h-11 w-full rounded-xl border border-[#8a7447] bg-white px-3 text-base focus:border-palm-700'
+const inputCls = 'min-h-11 w-full rounded-xl border border-ctrl bg-white px-3 text-base focus:border-palm-700'
 
 function validPhone(v: string): boolean {
   const digits = v.replace(/[\s+()-]/g, '')
@@ -66,7 +66,7 @@ export default function PassPage() {
       <section aria-labelledby="saved-h" className="space-y-3">
         <h2 id="saved-h" className="font-display text-2xl font-bold">Saved makers ({saved.length})</h2>
         {saved.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-sand-300 p-8 text-center">
+          <div className="rounded-2xl border border-dashed border-ctrl p-8 text-center">
             <Ticket className="mx-auto mb-2 text-terra-600" size={32} aria-hidden="true" />
             <p className="font-semibold">No makers saved yet</p>
             <p className="text-sm text-ink-soft">Scan a booth QR code at the festival, or save makers while browsing.</p>
@@ -80,8 +80,8 @@ export default function PassPage() {
               const m = getMaker(id)
               if (!m) return null
               return (
-                <li key={id} className="overflow-hidden rounded-2xl border border-sand-200 bg-white">
-                  <MakerArt accent={m.accent} category={m.category} seed={`pass-${m.id}`} initial={m.name.charAt(0)} className="h-20" />
+                <li key={id} className="overflow-hidden rounded-2xl border border-line bg-white">
+                  <MakerCover maker={m} seed={`pass-${m.id}`} className="h-20" />
                   <div className="flex items-center justify-between gap-2 p-3">
                     <Link to={`/maker/${m.id}`} className="inline-flex min-h-11 flex-col justify-center">
                       <span className="font-semibold text-palm-800 underline">{m.name}</span>
@@ -91,7 +91,7 @@ export default function PassPage() {
                       type="button"
                       onClick={() => removeSaved(id)}
                       aria-label={`Remove ${m.name} from My Pass`}
-                      className="flex size-11 items-center justify-center rounded-lg text-terra-700 hover:bg-sand-100"
+                      className="flex size-11 items-center justify-center rounded-lg text-terra-700 hover:bg-soft"
                     >
                       <Trash2 size={18} aria-hidden="true" />
                     </button>
@@ -105,12 +105,12 @@ export default function PassPage() {
 
       <section aria-labelledby="order-h" className="space-y-4">
         <h2 id="order-h" className="font-display text-2xl font-bold">Post-festival re-order</h2>
-        <p className="flex gap-2 rounded-xl bg-sand-100 p-3 text-sm">
+        <p className="flex gap-2 rounded-xl bg-soft p-3 text-sm">
           <Info size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           Payment is simulated in this demo. In the roadmap, each maker confirms your request by WhatsApp before anything is paid.
         </p>
         {bag.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-sand-300 p-8 text-center">
+          <div className="rounded-2xl border border-dashed border-ctrl p-8 text-center">
             <ShoppingBag className="mx-auto mb-2 text-terra-600" size={32} aria-hidden="true" />
             <p className="font-semibold">Your order bag is empty</p>
             <p className="text-sm text-ink-soft">Open a maker and tap Re-Order / Request Batch.</p>
@@ -123,7 +123,7 @@ export default function PassPage() {
                 const product = maker?.products.find((p) => p.id === l.productId)
                 if (!maker || !product) return null
                 return (
-                  <li key={`${l.makerId}-${l.productId}`} className="rounded-2xl border border-sand-200 bg-white p-3">
+                  <li key={`${l.makerId}-${l.productId}`} className="rounded-2xl border border-line bg-white p-3">
                     <div className="flex justify-between gap-2">
                       <div>
                         <p className="font-semibold">{product.name} <span className="font-normal text-ink-soft">({product.unit})</span></p>
@@ -133,7 +133,7 @@ export default function PassPage() {
                     </div>
                     <div className="mt-2 flex items-center justify-between">
                       <QtyStepper label={`Quantity of ${product.name}`} value={l.qty} onChange={(q) => setQty(l.makerId, l.productId, q)} />
-                      <button type="button" onClick={() => removeLine(l.makerId, l.productId)} aria-label={`Remove ${product.name}`} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium text-terra-700 hover:bg-sand-100">
+                      <button type="button" onClick={() => removeLine(l.makerId, l.productId)} aria-label={`Remove ${product.name}`} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium text-terra-700 hover:bg-soft">
                         <Trash2 size={16} aria-hidden="true" /> Remove
                       </button>
                     </div>
@@ -146,7 +146,7 @@ export default function PassPage() {
               </li>
             </ul>
 
-            <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border border-sand-200 bg-white p-4">
+            <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border border-line bg-white p-4">
               <div>
                 <label htmlFor="cust" className="mb-1 block text-sm font-semibold">Your name</label>
                 <input id="cust" className={inputCls} value={customer} onChange={(e) => setCustomer(e.target.value)} autoComplete="name" aria-invalid={!!errors.customer} aria-describedby={errors.customer ? 'cust-err' : undefined} />
@@ -178,7 +178,7 @@ export default function PassPage() {
           <h2 id="hist-h" className="font-display text-2xl font-bold">Order history (this device)</h2>
           <ul className="space-y-2">
             {orders.map((o) => (
-              <li key={o.ref} className="rounded-2xl border border-sand-200 bg-white p-3 text-sm">
+              <li key={o.ref} className="rounded-2xl border border-line bg-white p-3 text-sm">
                 <p className="font-semibold">
                   <span className="font-mono">{o.ref}</span> | AED {o.totalAed} | {o.emirate}
                 </p>

@@ -66,11 +66,11 @@ export default function Dialog({ title, onClose, variant = 'modal', children }: 
         aria-labelledby={titleId}
         className={
           isDrawer
-            ? 'animate-slide-in-right flex h-full w-full max-w-md flex-col bg-paper shadow-xl'
-            : 'animate-slide-up max-h-full w-full max-w-sm overflow-y-auto rounded-2xl bg-paper shadow-xl'
+            ? 'animate-slide-in-right flex h-full w-full max-w-md flex-col bg-ivory shadow-xl'
+            : 'animate-slide-up max-h-full w-full max-w-sm overflow-y-auto rounded-2xl bg-ivory shadow-xl'
         }
       >
-        <div className="no-print flex items-center justify-between border-b border-sand-200 px-4 py-2">
+        <div className="no-print flex items-center justify-between border-b border-line px-4 py-2">
           <h2 id={titleId} className="font-display text-lg font-bold">
             {title}
           </h2>
@@ -78,7 +78,7 @@ export default function Dialog({ title, onClose, variant = 'modal', children }: 
             type="button"
             onClick={onClose}
             aria-label={`Close ${title}`}
-            className="flex size-11 items-center justify-center rounded-lg hover:bg-sand-100"
+            className="flex size-11 items-center justify-center rounded-lg hover:bg-soft"
           >
             <X size={20} aria-hidden="true" />
           </button>

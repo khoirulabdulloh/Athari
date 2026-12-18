@@ -25,7 +25,7 @@ export default function BagDrawer() {
               const product = maker?.products.find((p) => p.id === line.productId)
               if (!maker || !product) return null
               return (
-                <li key={`${line.makerId}-${line.productId}`} className="rounded-xl border border-sand-200 bg-white p-3">
+                <li key={`${line.makerId}-${line.productId}`} className="rounded-xl border border-line bg-white p-3">
                   <div className="flex justify-between gap-2">
                     <div>
                       <p className="font-semibold">{product.name}</p>
@@ -44,7 +44,7 @@ export default function BagDrawer() {
                     <button
                       type="button"
                       onClick={() => removeLine(line.makerId, line.productId)}
-                      className="inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium text-terra-700 hover:bg-sand-100"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium text-terra-700 hover:bg-soft"
                       aria-label={`Remove ${product.name}`}
                     >
                       <Trash2 size={16} aria-hidden="true" /> Remove
@@ -56,7 +56,7 @@ export default function BagDrawer() {
           </ul>
         )}
       </div>
-      <div className="space-y-3 border-t border-sand-200 p-4">
+      <div className="space-y-3 border-t border-line p-4">
         <div className="flex justify-between font-semibold">
           <span>Estimated total</span>
           <span>AED {bagTotal}</span>

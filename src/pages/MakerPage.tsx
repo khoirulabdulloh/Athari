@@ -5,7 +5,7 @@ import { categoryLabel, getMaker } from '../data/makers'
 import { trails } from '../data/trails'
 import type { Product } from '../types'
 import { useStore } from '../store'
-import MakerArt from '../components/MakerArt'
+import MakerCover from '../components/MakerCover'
 import { Pill, VerifiedBadge } from '../components/Badge'
 import QrModal from '../components/QrModal'
 import QtyStepper from '../components/QtyStepper'
@@ -15,7 +15,7 @@ function ProductRow({ makerId, product }: { makerId: string; product: Product })
   const { addToBag, notify } = useStore()
   const [qty, setQty] = useState(1)
   return (
-    <li className="rounded-2xl border border-sand-200 bg-white p-4">
+    <li className="rounded-2xl border border-line bg-white p-4">
       <div className="flex justify-between gap-3">
         <div>
           <h3 className="font-semibold">{product.name}</h3>
@@ -87,8 +87,8 @@ export default function MakerPage() {
         </div>
       )}
 
-      <article className="overflow-hidden rounded-3xl border border-sand-200 bg-white md:grid md:grid-cols-2">
-        <MakerArt accent={maker.accent} category={maker.category} seed={`page-${maker.id}`} initial={maker.name.charAt(0)} className="h-56 md:h-full" />
+      <article className="overflow-hidden rounded-3xl border border-line bg-white md:grid md:grid-cols-2">
+        <MakerCover maker={maker} seed={`page-${maker.id}`} className="h-56 md:h-full" />
         <div className="space-y-3 p-5 md:p-8">
           <div className="flex flex-wrap gap-2">
             <VerifiedBadge verified={maker.verified} />
@@ -107,7 +107,7 @@ export default function MakerPage() {
               aria-pressed={saved}
               onClick={() => toggleSaved(maker.id)}
               className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold ${
-                saved ? 'bg-palm-100 text-palm-800 hover:bg-palm-50' : 'bg-palm-700 text-white hover:bg-palm-800'
+                saved ? 'bg-palm-100 text-palm-800 hover:bg-soft' : 'bg-palm-700 text-white hover:bg-palm-800'
               }`}
             >
               {saved ? <BookmarkCheck size={18} aria-hidden="true" /> : <Bookmark size={18} aria-hidden="true" />}
@@ -116,7 +116,7 @@ export default function MakerPage() {
             <button
               type="button"
               onClick={() => setQrOpen(true)}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-palm-700 px-4 text-sm font-semibold text-palm-700 hover:bg-palm-50"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-palm-700 px-4 text-sm font-semibold text-palm-700 hover:bg-soft"
             >
               <QrCode size={18} aria-hidden="true" /> Booth QR Code
             </button>
@@ -135,7 +135,7 @@ export default function MakerPage() {
       </section>
 
       {onTrails.length > 0 && (
-        <section aria-labelledby="visit-h" className="rounded-2xl bg-sand-100 p-4">
+        <section aria-labelledby="visit-h" className="rounded-2xl bg-soft p-4">
           <h2 id="visit-h" className="font-semibold">Visit them off-peak</h2>
           <ul className="mt-2 list-inside list-disc text-sm">
             {onTrails.map((t) => (

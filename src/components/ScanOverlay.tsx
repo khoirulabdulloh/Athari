@@ -7,7 +7,7 @@ export default function ScanOverlay() {
       aria-label="Scanning booth QR code"
       className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-6 bg-ink/90 p-6 text-white"
     >
-      <div className="relative size-56 overflow-hidden rounded-3xl border-4 border-sand-200 sm:size-64">
+      <div className="relative size-56 overflow-hidden rounded-3xl border-4 border-line sm:size-64">
         <div className="absolute inset-0 grid place-items-center opacity-30">
           <ScanLine size={96} aria-hidden="true" />
         </div>

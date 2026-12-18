@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom'
 import { MapPin, ChevronRight } from 'lucide-react'
 import type { Maker } from '../types'
 import { categoryLabel } from '../data/makers'
-import MakerArt from './MakerArt'
+import MakerCover from './MakerCover'
 import { VerifiedBadge } from './Badge'
 
 export default function MakerCard({ maker }: { maker: Maker }) {
   return (
-    <li className="overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm transition hover:shadow-md">
+    <li className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:shadow-md">
       <Link to={`/maker/${maker.id}`} className="block focus-visible:outline-offset-[-3px]">
-        <MakerArt accent={maker.accent} category={maker.category} seed={maker.id} initial={maker.name.charAt(0)} className="h-36" />
+        <MakerCover maker={maker} seed={maker.id} className="h-36" />
         <div className="space-y-2 p-4">
           <div className="flex flex-wrap items-center gap-2">
             <VerifiedBadge verified={maker.verified} />

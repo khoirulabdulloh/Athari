@@ -2,6 +2,7 @@
   "name": "athari",
   "private": true,
   "version": "0.1.0",
+  "description": "Athari (أثري): a QR web platform that turns seasonal festival visitors into year-round support for Al Dhafra makers.",
   "type": "module",
   "scripts": {
     "dev": "vite",

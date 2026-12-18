@@ -7,7 +7,7 @@ interface Props {
 }
 
 export default function QtyStepper({ value, onChange, label }: Props) {
-  const btn = 'flex size-11 items-center justify-center rounded-lg border-2 border-ink-soft/60 bg-white hover:bg-sand-100 disabled:border-dashed disabled:border-sand-300 disabled:bg-sand-100 disabled:text-ink-soft/50'
+  const btn = 'flex size-11 items-center justify-center rounded-lg border-2 border-ctrl bg-white hover:bg-soft disabled:border-dashed disabled:border-ctrl disabled:bg-soft disabled:text-ink-soft/50'
   return (
     <div className="inline-flex items-center gap-1" role="group" aria-label={label}>
       <button type="button" className={btn} aria-label="Decrease quantity" disabled={value <= 1} onClick={() => onChange(value - 1)}>

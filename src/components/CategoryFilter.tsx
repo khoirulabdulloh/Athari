@@ -20,7 +20,7 @@ export default function CategoryFilter({ value, onChange }: Props) {
             className={`min-h-11 shrink-0 rounded-full border px-4 text-[13px] font-semibold transition ${
               active
                 ? 'border-palm-700 bg-palm-700 text-white'
-                : 'border-[#8a7447] bg-white text-ink hover:bg-sand-100'
+                : 'border-ctrl bg-white text-ink hover:bg-soft'
             }`}
           >
             {c.label}

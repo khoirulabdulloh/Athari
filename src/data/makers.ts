@@ -25,7 +25,7 @@ export const makers: Maker[] = [
     story:
       'Salem started with three hives behind the family farm after a wet winter made the sidr trees bloom late. Today his bees forage around Liwa oasis, and every jar is filled by hand in small batches. Visitors meet him at the festival booth, but his hives work all year.',
     verified: true,
-    accent: '#c98a1b',
+    accent: '#b98a3e',
     products: [
       { id: 'sidr-250', name: 'Sidr honey', unit: '250 g jar', priceAed: 85, description: 'Dark, rich and slightly buttery. Small batch.' },
       { id: 'sidr-500', name: 'Sidr honey', unit: '500 g jar', priceAed: 160, description: 'The family size for tea and breakfast.' },
@@ -42,7 +42,7 @@ export const makers: Maker[] = [
     story:
       'Mariam\'s grandfather planted the first rows of palms; she now runs the grove with her two brothers. Dates are picked by hand at the rutab stage and packed the same week. The farm is a short drive from the main road but far from any delivery app.',
     verified: true,
-    accent: '#8a4b1f',
+    accent: '#8e4a2b',
     products: [
       { id: 'khalas-500', name: 'Khalas dates', unit: '500 g tub', priceAed: 45, description: 'Soft, caramel-like, picked this season.' },
       { id: 'khalas-1k', name: 'Khalas dates', unit: '1 kg box', priceAed: 80, description: 'A gift box with a palm-leaf liner.' },
@@ -59,7 +59,7 @@ export const makers: Maker[] = [
     story:
       'Five women meet each afternoon to hand-weave sadu in sheep and camel wool, using patterns passed down from their mothers. Pieces are made to order, so a re-order after the festival is exactly how they plan production.',
     verified: true,
-    accent: '#b5472f',
+    accent: '#b96943',
     products: [
       { id: 'sadu-runner', name: 'Sadu table runner', unit: 'piece (1.2 m)', priceAed: 220, description: 'Geometric pattern in rust and cream.' },
       { id: 'sadu-cushion', name: 'Sadu cushion cover', unit: 'piece', priceAed: 140, description: 'Fits a 45 cm cushion.' },
@@ -76,7 +76,7 @@ export const makers: Maker[] = [
     story:
       'Hamda learned khoos weaving as a child and now teaches it to neighbours. Fronds come from local farms that would otherwise burn the trimmings, so every basket turns farm waste into income.',
     verified: false,
-    accent: '#6b7a2f',
+    accent: '#4f6b4a',
     products: [
       { id: 'basket-m', name: 'Khoos basket', unit: 'medium', priceAed: 95, description: 'Sturdy storage basket with handles.' },
       { id: 'tray-set', name: 'Serving tray set', unit: 'set of 2', priceAed: 120, description: 'Natural and dyed palm.' },
@@ -93,7 +93,7 @@ export const makers: Maker[] = [
     story:
       'Fatima cooks heritage dishes for family gatherings and, after friends kept asking, began selling dry mixes that travel well. Her bzar spice blend and regag flour mix are packed in small jars so visitors can cook the dish at home.',
     verified: true,
-    accent: '#a8552b',
+    accent: '#a85a36',
     products: [
       { id: 'bzar', name: 'Bzar spice blend', unit: '100 g jar', priceAed: 28, description: 'Warm, aromatic Emirati spice mix.' },
       { id: 'regag-mix', name: 'Regag flour mix', unit: '500 g bag', priceAed: 25, description: 'Just add water and a hot griddle.' },
@@ -110,7 +110,7 @@ export const makers: Maker[] = [
     story:
       'Khalid\'s family has fished and preserved along the Ruwais coast for generations. He now bottles small-batch mango pickle, dried limes and a mild fish sauce using the family recipes, under a food-safety self-check he is working to formalise.',
     verified: false,
-    accent: '#2f6b6b',
+    accent: '#304a3a',
     products: [
       { id: 'mango-pickle', name: 'Mango pickle (lemar)', unit: '300 g jar', priceAed: 32, description: 'Tangy, with a coastal spice mix.' },
       { id: 'loomi', name: 'Dried limes (loomi)', unit: '150 g bag', priceAed: 18, description: 'For stews and tea.' },

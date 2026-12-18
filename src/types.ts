@@ -18,6 +18,8 @@ export interface Maker {
   story: string
   verified: boolean
   accent: string
+  /** Optional file name in public/images/makers/. Falls back to the illustration when unset or missing. */
+  photo?: string
   products: Product[]
 }
 

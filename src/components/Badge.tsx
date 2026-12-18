@@ -14,7 +14,7 @@ export function VerifiedBadge({ verified }: { verified: boolean }) {
 
 export function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-sand-100 px-2.5 py-1 text-xs font-medium text-ink-soft">
+    <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-1 text-xs font-medium text-ink-soft">
       {children}
     </span>
   )

@@ -1,70 +1,140 @@
+<div align="center">
+
+<img src="public/logo.png" alt="Athari logo" width="220" />
+
 # Athari (أثري)
 
-> Turning seasonal visitors into year-round local support for Al Dhafra MSMEs.
+**Turning seasonal visitors into year-round local support for Al Dhafra MSMEs.**
 
-Prototype for the **Tatweer Hackathon, Edition 2, Community Track (Al Dhafra, Abu Dhabi)**.
+A simple QR-based web platform that connects the festival booth to the maker's workshop, long after the festival ends.
 
-## Problem
+[**Live demo**](https://khoirulabdulloh.github.io/Athari/) · [**Try it in 3 steps**](#try-it-in-3-steps) · [**Screenshots**](#screenshots)
 
-Hundreds of thousands of people visit Al Dhafra during peak events such as the Liwa Festival, but the value leaves when the event ends. Micro-makers (beekeepers, date farmers, weavers, home cooks) are mostly missing from delivery apps like Talabat: volumes are small, farms are remote, and commissions are hard to absorb.
+</div>
 
-## Solution
+---
 
-Athari is a lightweight QR-based web app (no install). A visitor scans a maker's booth QR code at the festival, the maker's story lands in their **My Pass**, and after the festival they can **re-order** from anywhere in the UAE or follow an **off-peak trail** to visit makers in person.
+## The problem
+
+Every festival season, large crowds travel to Al Dhafra for the Liwa Festival. They taste honey, buy dates, admire hand-woven crafts and take photos. Then the festival ends, the crowds leave, and so does most of the value.
+
+The people behind these products are often micro-makers: beekeepers, date farmers, weavers, home cooks. Many of them are largely absent from delivery apps such as Talabat, because of their small scale, their remote locations and the cost of platform fees. A visitor who loved a jar of sidr honey in January usually has no easy way to buy it again in March.
+
+## What Athari is
+
+Athari is a lightweight web platform that needs no app install. A visitor scans a QR code at a maker's booth and meets the maker through their story. The maker is saved to the visitor's personal **My Pass**, so they can re-order a batch later from anywhere in the UAE, or follow an off-peak trail to visit the farm or workshop in person.
+
+| Moment | What happens |
+| --- | --- |
+| **At the festival** | Scan a booth QR code, meet the maker, save them to My Pass. |
+| **After the festival** | Re-order a batch from anywhere in the UAE: Abu Dhabi, Dubai, Al Ain or Al Dhafra. |
+| **Off-peak** | Follow short trails back to apiaries, farms and workshops, outside the busy season. |
+
+## Who it serves
+
+| Who | What they get |
+| --- | --- |
+| **Visitors** | The story behind what they bought, and an easy way to find and re-order it. |
+| **Makers** | A free, simple way to keep customers after the festival, and a guided path toward official licensing. |
+| **The region** | More of the visitor spending stays in Al Dhafra communities, and visits spread beyond peak events. |
 
 ## Why not Talabat?
 
-Delivery apps work well for city restaurants. Athari is built for the gap they leave:
+Delivery apps are excellent for city restaurants. Athari is not a replacement; it fills the gap they leave for small, remote makers. This comparison is qualitative.
 
-- **Provenance storytelling**: maker, village and story come with every product.
-- **No platform commission in this prototype**: requests go directly to the maker (nothing is processed at all). Delivery-app fee structures are built for restaurants and larger vendors.
-- **Cross-emirate post-festival re-orders**: Abu Dhabi, Dubai, Al Ain and Al Dhafra.
-- **Built for remote makers**: a printed QR code and a phone are enough to start.
+| | Typical delivery app | Athari |
+| --- | --- | --- |
+| **Built for** | Restaurants and larger vendors | Micro-makers working from home or farm |
+| **Story of the product** | Mostly a listing | Maker, village and origin story come first |
+| **Fees** | Platform fee structures made for larger volumes | No platform commission in this prototype; orders go to the maker |
+| **Remote locations** | Distance and low volume make joining hard | A printed QR code and a phone are enough to start |
+| **After a festival** | Not designed around events | Booth scan leads to later re-orders and trails |
 
-## Run locally
+## How it works
 
-```bash
-npm install
-npm run dev      # development server
-npm run build    # type-check and production build
-npm run preview  # serve the production build
-```
+**For a visitor**
+1. Scan the QR code on a maker's booth (or use the demo scan).
+2. Read the maker's story and save them to **My Pass**.
+3. After the festival, add products to the order bag and send a re-order request, choosing the emirate for delivery.
+4. Explore the **Trail** page for off-peak routes that link makers and cultural stops.
 
-## Judge demo flow (3 steps)
+**For a maker**
+1. Fill in a short **Join as a Maker** form.
+2. Work through a friendly readiness checklist. It points toward the **Tajer Abu Dhabi / Mobdea** licence through **TAMM**, and **ADAFSA** food-safety awareness for honey, dates and food products.
+3. Submit a preview application. A printable booth QR code is generated for every maker profile.
 
-1. On **Discover**, tap **Simulate Booth QR Scan**. After a short scan animation you land on a random maker, which is auto-saved to **My Pass**. Open **Booth QR Code** to see the printable QR for that stall.
-2. Choose a product, set a quantity and tap **Re-Order / Request Batch**, then open **My Pass**, fill in name, phone and emirate, and tap **Request Order** to get a simulated confirmation with a reference number.
-3. Visit **Trail** for four off-peak routes linked to makers, then **Join** to try the maker onboarding form and the TAMM / ADAFSA readiness checklist.
+The checklist is guidance only. Makers should always confirm the current requirements on the official [TAMM](https://www.tamm.abudhabi) and [ADAFSA](https://www.adafsa.gov.abudhabi) portals.
 
-## QR codes and deployment
+## Try it in 3 steps
 
-The QR code encodes the **current origin and path** (`<origin><path>#/maker/<id>`). Print stall QR codes from the **deployed URL** (GitHub Pages or Vercel), never from `localhost`.
+1. Open the [live demo](https://khoirulabdulloh.github.io/Athari/) and press **Scan Booth QR (demo)**. A random maker opens and is saved to My Pass automatically.
+2. On the maker page, choose a product and press **Re-Order / Request Batch**, then **Review and request order**. Fill in a name, phone and emirate, and send the request. You get a confirmation with a reference number.
+3. Visit **Trail** for four off-peak routes, then **Join as a Maker** to try the onboarding form and checklist.
 
-GitHub Pages (short version): `npm run build`, then publish the `dist/` folder (for example with the Pages "deploy from branch" or an Actions workflow that uploads `dist`). `base` is `./` and routing is hash-based, so no extra config is needed.
+## Screenshots
 
-## Tech stack
+| Home (desktop) | Home (mobile) |
+| --- | --- |
+| ![Home on desktop](docs/screenshots/home-desktop.png) | ![Home on mobile](docs/screenshots/home-mobile.png) |
 
-Vite, React, TypeScript (strict), Tailwind CSS v4, `react-router-dom` (HashRouter, so it works on GitHub Pages), `lucide-react`, `qrcode.react`. State and data live in `localStorage`; there is no backend.
+| Maker | My Pass | Trail |
+| --- | --- | --- |
+| ![Maker page](docs/screenshots/maker-mobile.png) | ![My Pass](docs/screenshots/pass-mobile.png) | ![Trail](docs/screenshots/trail-mobile.png) |
 
-```
-src/
-  data/        makers.ts, trails.ts (typed sample data)
-  lib/         storage.ts (safe localStorage helpers)
-  components/  Layout, MakerCard, MakerArt, QrModal, BagDrawer, ...
-  pages/       Home, MakerPage, PassPage, TrailPage, OnboardingPage
-  store.tsx    saved makers, order bag, order history, toasts
-```
+## Impact we are aiming for
 
-## Important notes
+These are goals, not results.
 
-- **All makers, prices, routes and drive times are fictional sample data.**
-- Orders and payment are **simulated**. Nothing is charged or sent.
-- The legal checklist is general guidance, not legal advice. Makers must confirm current requirements on the official [TAMM](https://www.tamm.abudhabi) and [ADAFSA](https://www.adafsa.gov.abudhabi) portals.
-- The "verified" badge is a placeholder for a future partner verification flow.
+- More visitor spending staying with Al Dhafra makers after the festival is over.
+- Repeat customers for makers who today only sell in person, during peak events.
+- More visits to Al Dhafra outside the busy season, through the trails.
+- A smoother first step for home-based makers toward official licences and food-safety awareness.
+
+## Honest status
+
+Athari is a hackathon **prototype**.
+
+- All makers, products, prices, routes and drive times are **fictional sample data**.
+- Orders and payments are **simulated**. Nothing is charged, and nothing is sent to anyone.
+- Everything the visitor does is saved only in their own browser (local storage). There is no server or database.
+- The "Verified maker" badge is a placeholder for a future verification flow.
 
 ## Roadmap
 
-- WhatsApp Business API: order requests go to the maker, who confirms by WhatsApp.
+- WhatsApp Business API: order requests handed to the maker, who confirms directly.
 - TAMM / ADAFSA verification partner flow for real "Verified Maker" status.
-- Real payment gateway and delivery partner integration.
-- Arabic interface and maker-managed catalogues.
+- Real payment gateway.
+- Bilingual Arabic and English interface.
+- Maker photo upload (the app already supports optional real photos).
+- Delivery partner options for cross-emirate orders.
+
+## Brand
+
+The mark combines the letter A with a winding path and a terracotta sun, in the Palm Green and Terracotta of Al Dhafra's oases and dunes.
+
+| Colour | Hex |
+| --- | --- |
+| Palm Green (primary) | `#304A3A` |
+| Terracotta (accent) | `#B96943` |
+| Ivory (background) | `#FAF7F0` |
+| Desert Sand | `#D8B88A` |
+| Ink (text) | `#21352A` |
+| Soft Green | `#E6EDE5` |
+| Muted Text | `#617066` |
+| Border | `#DFE3DA` |
+
+See [`docs/brand/colour-palette.png`](docs/brand/colour-palette.png) and [`docs/brand/logo-original.png`](docs/brand/logo-original.png).
+
+## For developers
+
+```bash
+npm install
+npm run dev       # local development
+npm run build     # type-check and production build into dist/
+npm run preview   # serve the production build
+```
+
+- **Stack:** Vite, React, TypeScript, Tailwind CSS v4, React Router (hash routing), lucide-react, qrcode.react.
+- **Deploy:** GitHub Pages. Build, then publish `dist/`. Hash routing and a relative base mean no extra configuration.
+- **QR codes:** each QR encodes the current origin and path. Print booth QR codes from the deployed URL, never from `localhost`.
+- **Real photos (optional):** see [`public/images/README.md`](public/images/README.md).
