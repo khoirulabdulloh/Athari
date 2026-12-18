@@ -188,9 +188,9 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="why-h" className="rounded-3xl bg-soft p-5 md:p-8">
-        <h2 id="why-h" className="font-display text-2xl font-bold">Why not Talabat?</h2>
+        <h2 id="why-h" className="font-display text-2xl font-bold">Why not a delivery app?</h2>
         <p className="mt-1 text-sm text-ink-soft">
-          Delivery apps are great for city restaurants. Their fee structures are built for restaurants and larger vendors, so small,
+          Food-delivery and marketplace apps are great for city restaurants and shops. Platforms of this kind usually have fee structures built for restaurants and larger vendors, so small,
           remote makers with low volumes and long distances can find them hard to join. Athari is built for that gap, not as a replacement.
         </p>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

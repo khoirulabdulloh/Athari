@@ -18,7 +18,7 @@ A simple QR-based web platform that connects the festival booth to the maker's w
 
 Every festival season, large crowds travel to Al Dhafra for the Liwa Festival. They taste honey, buy dates, admire hand-woven crafts and take photos. Then the festival ends, the crowds leave, and so does most of the value.
 
-The people behind these products are often micro-makers: beekeepers, date farmers, weavers, home cooks. Many of them are largely absent from delivery apps such as Talabat, because of their small scale, their remote locations and the cost of platform fees. A visitor who loved a jar of sidr honey in January usually has no easy way to buy it again in March.
+The people behind these products are often micro-makers: beekeepers, date farmers, weavers, home cooks. Many of them are largely absent from mainstream food-delivery and marketplace apps, because of their small scale, their remote locations and the cost of platform fees. A visitor who loved a jar of sidr honey in January usually has no easy way to buy it again in March.
 
 ## What Athari is
 
@@ -38,11 +38,11 @@ Athari is a lightweight web platform that needs no app install. A visitor scans 
 | **Makers** | A free, simple way to keep customers after the festival, and a guided path toward official licensing. |
 | **The region** | More of the visitor spending stays in Al Dhafra communities, and visits spread beyond peak events. |
 
-## Why not Talabat?
+## Why not a delivery app?
 
-Delivery apps are excellent for city restaurants. Athari is not a replacement; it fills the gap they leave for small, remote makers. This comparison is qualitative.
+Food-delivery and marketplace apps are excellent for city restaurants and shops. This is true of the whole category, not of any one brand. Athari is not a replacement; it fills the gap these platforms leave for small, remote makers. This comparison is qualitative and general.
 
-| | Typical delivery app | Athari |
+| | Typical delivery / marketplace app | Athari |
 | --- | --- | --- |
 | **Built for** | Restaurants and larger vendors | Micro-makers working from home or farm |
 | **Story of the product** | Mostly a listing | Maker, village and origin story come first |
