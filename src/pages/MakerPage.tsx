@@ -77,6 +77,11 @@ export default function MakerPage() {
   useEffect(() => {
     if (!maker || !fromBooth || handledScan.current === maker.id) return
     handledScan.current = maker.id
+    if (maker.listing === 'unclaimed') {
+      // Unclaimed listings have no booth: never auto-save them from a scan link.
+      setParams({}, { replace: true })
+      return
+    }
     setScanBanner(maker.id)
     if (saveMaker(maker.id)) notify(t('toast.savedBooth'))
     else notify(t('toast.alreadyPass'))

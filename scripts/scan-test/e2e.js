@@ -27,7 +27,7 @@ async function run(video,fn,lang='en',init){
  await run('foreign',async(p)=>{
   await p.getByRole('button',{name:/Scan Booth QR/i}).click();await p.waitForTimeout(3500);
   ok('B foreign QR rejected with message',await p.getByText('not an Athari booth code',{exact:false}).isVisible());
-  ok('B still on home, dialog open',/#\/?$|localhost:4173\/$/.test(p.url())&&await p.getByRole('dialog').isVisible().catch(()=>true));
+  ok('B still on home, dialog open',/#\/?$|localhost:4173\/$/.test(p.url())&&await p.getByRole('dialog').isVisible());
  });
  // C landing code
  await run('landing',async(p)=>{

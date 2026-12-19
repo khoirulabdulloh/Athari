@@ -157,7 +157,7 @@ export default function ScannerDialog({ knownIds, onClose, onDemo }: Props) {
     <Dialog title={t('scanner.title')} onClose={onClose}>
       <div className="space-y-4">
         {!failed && (
-          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-ink">
+          <div className="relative mx-auto aspect-square max-h-[45vh] w-full max-w-sm overflow-hidden rounded-2xl bg-ink">
             <video ref={video} playsInline muted autoPlay className="size-full object-cover" aria-label={t('scanner.videoLabel')} />
             <div aria-hidden="true" className="pointer-events-none absolute inset-[14%] rounded-3xl border-4 border-white/90 shadow-[0_0_0_999px_rgba(33,53,42,0.45)]" />
             {status === 'starting' && (

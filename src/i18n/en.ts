@@ -58,7 +58,6 @@ export const en = {
   'hero.tagline': 'Athari (أثري): turning seasonal visitors into year-round local support.',
   'hero.explore': 'Explore Makers',
   'hero.scan': 'Scan Booth QR',
-  'hero.demo': 'demo',
   'hero.scanNote': 'Point your camera at a maker\u2019s booth QR code. No camera? Use the demo scan inside.',
   'scanner.title': 'Scan a booth QR code',
   'scanner.videoLabel': 'Camera preview',

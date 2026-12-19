@@ -19,7 +19,7 @@ export function parseScan(text: string, knownIds: ReadonlySet<string>, here: Pic
     return { ok: false, reason: 'invalid' }
   }
   if (u.protocol !== 'https:' && u.protocol !== 'http:') return { ok: false, reason: 'invalid' }
-  if (u.username || u.password) return { ok: false, reason: 'invalid' }
+  if (u.username || u.password || u.search) return { ok: false, reason: 'invalid' }
   const ours = (u.origin === here.origin && u.pathname === here.pathname) || (u.origin === PUBLIC_ORIGIN && u.pathname === PUBLIC_PATH)
   if (!ours) return { ok: false, reason: 'invalid' }
   if (u.hash === '' || u.hash === '#' || u.hash === '#/') return { ok: false, reason: 'landing' }
