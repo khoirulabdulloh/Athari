@@ -8,6 +8,7 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 - QR geometry tuned after measurement: logo plate 7 modules (was 9) and finder corner radius 0.8 (was 1.2), so OpenCV reads many more renders (39 to 133 of 252); jsQR reads fewer (233 to 202); ZXing-C++ unchanged (252 of 252).
 
 ### Added
+- **Scan QR** in the main navigation: a button in the desktop header and a raised button in the centre of the phone bottom bar open the camera scanner from any page (the scanner now lives in the layout, not only on Home). "Join as a Maker" moved from the phone bottom bar to the footer to make room.
 - **Show large QR** in the booth QR dialog: a wider view with only the code, for scanning from a screen. The QR on the card is also about 10% larger.
 - Camera QR scanner on Home (`ScannerDialog`): native `BarcodeDetector` or lazily loaded jsQR at three scales per frame; only Athari maker links are opened (`parseScan`); denied or missing camera falls back to the demo scan; the camera stops on close. `scripts/scan-test` tests it with a fake camera.
 - Booth QR codes now encode `?s=b` so a scan with any phone camera saves the maker to My Pass.

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useState, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpenText, Globe2, Handshake, QrCode, Sprout, Truck } from 'lucide-react'
 import { categories, getCategory, seedMakers } from '../data/makers'
 import { useMakers } from '../data/repository'
@@ -12,8 +12,7 @@ import { RatingSummary } from '../components/Reviews'
 import MakerArt from '../components/MakerArt'
 import MakerAvatar from '../components/MakerAvatar'
 import MakerCover from '../components/MakerCover'
-import ScanOverlay from '../components/ScanOverlay'
-import ScannerDialog from '../components/ScannerDialog'
+import { useScanner } from '../components/ScanHost'
 
 const reasons = [
   { icon: BookOpenText, key: 'why.r1' },
@@ -86,22 +85,7 @@ export default function Home() {
   const { approved } = useMakers()
   // Unclaimed listings are real places without an Athari owner: never featured or picked for the demo scan.
   const makers = approved.filter((m) => m.listing !== 'unclaimed')
-  const [scanning, setScanning] = useState(false)
-  const [scannerOpen, setScannerOpen] = useState(false)
-  const knownIds = useMemo(() => new Set(makers.map((m) => m.id)), [makers])
-  const navigate = useNavigate()
-  const timer = useRef<number | undefined>(undefined)
-
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-
-  function simulateScan() {
-    if (scanning) return
-    setScanning(true)
-    timer.current = window.setTimeout(() => {
-      const pick = makers[Math.floor(Math.random() * makers.length)]
-      if (pick) navigate(`/maker/${pick.id}?src=booth`)
-    }, 1600)
-  }
+  const { openScanner } = useScanner()
 
   return (
     <div className="space-y-12">
@@ -119,7 +103,7 @@ export default function Home() {
             </Link>
             <button
               type="button"
-              onClick={() => setScannerOpen(true)}
+              onClick={openScanner}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-palm-700 bg-white px-6 text-base font-semibold text-palm-700 hover:bg-soft"
             >
               <QrCode size={18} aria-hidden="true" /> {t('hero.scan')}
@@ -204,17 +188,6 @@ export default function Home() {
         </Link>
       </section>
 
-      {scanning && <ScanOverlay />}
-      {scannerOpen && (
-        <ScannerDialog
-          knownIds={knownIds}
-          onClose={() => setScannerOpen(false)}
-          onDemo={() => {
-            setScannerOpen(false)
-            simulateScan()
-          }}
-        />
-      )}
     </div>
   )
 }

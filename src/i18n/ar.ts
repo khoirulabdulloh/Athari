@@ -19,6 +19,8 @@ export const ar: Dict = {
   'nav.trail': 'المسارات',
   'nav.pass': 'بطاقتي',
   'nav.join': 'انضم كصانع',
+  'nav.scan': 'مسح QR',
+  'nav.scanShort': 'مسح',
   'nav.joinShort': 'انضم',
   'nav.savedCount': '{n} محفوظ',
   'lang.label': 'اللغة',

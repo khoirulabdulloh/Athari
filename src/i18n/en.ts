@@ -18,6 +18,8 @@ export const en = {
   'nav.trail': 'Trail',
   'nav.pass': 'My Pass',
   'nav.join': 'Join as a Maker',
+  'nav.scan': 'Scan QR',
+  'nav.scanShort': 'Scan',
   'nav.joinShort': 'Join',
   'nav.savedCount': '{n} saved',
   'lang.label': 'Language',
