@@ -23,7 +23,7 @@ export const places: Place[] = [
   {
     id: 'liwa-sign',
     name: { en: 'LIWA sign', ar: 'لوحة ليوا' },
-    blurb: { en: 'Giant white LIWA letters, a popular photo stop at sunset.', ar: 'حروف «ليوا» البيضاء الضخمة، محطة تصوير محبوبة عند الغروب.' },
+    blurb: { en: 'Giant white LIWA letters, a photo stop.', ar: 'حروف «ليوا» البيضاء الضخمة، محطة للتصوير.' },
     photo: 'liwa-sign.jpg',
     photoCredit: supplied,
     mapsQuery: 'LIWA sign Liwa Abu Dhabi',
@@ -31,7 +31,7 @@ export const places: Place[] = [
   {
     id: 'al-dhafra-fort',
     name: { en: 'Al Dhafra Fort', ar: 'حصن الظفرة' },
-    blurb: { en: 'A fort with crenellated walls and a tower, lit up in the evening.', ar: 'حصن بأسوار مسنّنة وبرج، تُضاء واجهته مساءً.' },
+    blurb: { en: 'A fort with crenellated walls and a tower.', ar: 'حصن بأسوار مسنّنة وبرج.' },
     photo: 'al-dhafra-fort.jpg',
     photoCredit: supplied,
     mapsQuery: 'Al Dhafra Fort Abu Dhabi',

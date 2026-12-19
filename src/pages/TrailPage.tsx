@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowUp, CalendarDays, Car, Check, ExternalLink, MapPin, Plus, Route, Store, Trash2 } from 'lucide-react'
 import { trails } from '../data/trails'
@@ -21,7 +21,9 @@ const placeMapUrl = (q: string) => mapsRouteUrl([q])
 function makerQuery(m: Maker): string {
   const l = m.location
   if (l && typeof l.lat === 'number' && typeof l.lng === 'number') return `${l.lat},${l.lng}`
-  return `${m.name.en}, ${l?.address.en ?? 'Al Dhafra, Abu Dhabi'}`
+  // A vague address such as "Unnamed Road" makes a poor search: use the name and town instead.
+  const addr = l?.address.en
+  return addr && !/^unnamed/i.test(addr) ? `${m.name.en}, ${addr}` : `${m.name.en}, ${m.area.en}, Abu Dhabi`
 }
 
 function PlaceThumb({ photo, alt }: { photo?: string; alt: string }) {
@@ -42,6 +44,7 @@ export default function TrailPage() {
   const { approved } = useMakers()
   const { notify } = useStore()
   const mine = useMyTrail().filter(stopExists)
+  const heading = useRef<HTMLHeadingElement>(null)
   const [confirm, setConfirm] = useState<null | { kind: 'clear' } | { kind: 'use'; trail: Trail }>(null)
 
   const has = (s: MyStop) => mine.some((o) => stopKey(o) === stopKey(s))
@@ -78,7 +81,7 @@ export default function TrailPage() {
 
       <section aria-labelledby="mytrail-h" className="rounded-3xl border-2 border-palm-600 bg-palm-50 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="mytrail-h" className="flex items-center gap-2 font-display text-2xl font-bold">
+          <h2 id="mytrail-h" ref={heading} tabIndex={-1} className="flex items-center gap-2 font-display text-2xl font-bold outline-none">
             <Route size={22} aria-hidden="true" /> {t('trail.my')}
           </h2>
           <p className="text-sm font-medium text-palm-800" aria-live="polite">{t('trail.count', { n: mine.length, max: MAX_STOPS })}</p>
@@ -92,7 +95,6 @@ export default function TrailPage() {
             <ol className="mt-4 space-y-2">
               {mine.map((s, i) => {
                 const maker = s.k === 'm' ? getMakerById(s.id) : undefined
-                const place = s.k === 'p' ? getPlace(s.id) : undefined
                 const name = nameOf(s)
                 return (
                   <li key={stopKey(s)} className="flex items-center gap-2 rounded-2xl border border-line bg-white p-2 ps-3">
@@ -119,7 +121,6 @@ export default function TrailPage() {
                         <Trash2 size={18} aria-hidden="true" />
                       </button>
                     </div>
-                    {place && <span className="sr-only">{tr(place.blurb)}</span>}
                   </li>
                 )
               })}
@@ -159,7 +160,7 @@ export default function TrailPage() {
                     <button type="button" disabled={inTrail} aria-label={t('trail.addFor', { name })} onClick={() => add(s)} className={inTrail ? `${btnOutline} opacity-70` : btnPrimary}>
                       {inTrail ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />} {inTrail ? t('trail.in') : t('trail.add')}
                     </button>
-                    <a href={placeMapUrl(p.mapsQuery) ?? undefined} target="_blank" rel="noopener noreferrer" aria-label={t('trail.mapPlace', { name })} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-palm-700 underline">
+                    <a href={placeMapUrl(p.mapsQuery) ?? undefined} target="_blank" rel="noopener noreferrer" aria-label={t('trail.mapPlace', { name })} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 text-sm font-semibold text-palm-700 underline">
                       <MapPin size={14} aria-hidden="true" /> {t('map.link')}
                     </a>
                   </div>
@@ -179,7 +180,7 @@ export default function TrailPage() {
               <li key={m.id} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-2 ps-3">
                 <MakerAvatar maker={m} className="size-10 shrink-0 text-lg" />
                 <div className="min-w-0 flex-1">
-                  <Link to={`/maker/${m.id}`} className="block min-h-6 break-words text-sm font-semibold text-terra-700 underline">{name}</Link>
+                  <Link to={`/maker/${m.id}`} className="flex min-h-11 items-center break-words text-sm font-semibold text-terra-700 underline">{name}</Link>
                   <p className="text-xs text-ink-soft">{tr(m.area)}</p>
                 </div>
                 <button type="button" disabled={inTrail} aria-label={t('trail.addFor', { name })} onClick={() => add(s)} className={inTrail ? `${btnOutline} opacity-70` : btnPrimary}>
@@ -248,6 +249,8 @@ export default function TrailPage() {
           onConfirm={() => {
             myTrail.clear()
             setConfirm(null)
+            // The Clear button disappears with the list: keep keyboard focus on the section.
+            window.setTimeout(() => heading.current?.focus(), 0)
           }}
           onClose={() => setConfirm(null)}
         />

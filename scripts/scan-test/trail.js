@@ -69,6 +69,22 @@ const ok = (n, c, extra = '') => { res.push(c); console.log((c ? 'PASS ' : 'FAIL
   await p.getByRole('button', { name: 'Add LIWA sign to My Trail' }).click()
   const h1 = new URL(await p.getByRole('link', { name: 'Open in Google Maps' }).getAttribute('href'))
   ok('one stop gives a maps search link', h1.pathname === '/maps/search/' && /LIWA/.test(h1.searchParams.get('query')))
+  // two tabs: a change in one tab must not be overwritten by the other
+  {
+    const c2 = await b.newContext({ viewport: { width: 390, height: 900 } })
+    const t1 = await c2.newPage(); const t2 = await c2.newPage()
+    await t1.goto(B + '#/trail'); await t2.goto(B + '#/trail'); await t1.waitForTimeout(400)
+    await t1.getByRole('button', { name: 'Add LIWA sign to My Trail' }).click()
+    await t2.getByRole('button', { name: 'Add Al Dhafra Fort to My Trail' }).click(); await t2.waitForTimeout(300)
+    const stored = await t1.evaluate(() => JSON.parse(localStorage.getItem('athari.mytrail.v1') || '[]').map(s => s.id))
+    ok('two tabs: both stops kept (no lost update)', stored.length === 2 && stored.includes('liwa-sign') && stored.includes('al-dhafra-fort'), stored.join(','))
+    await t1.waitForTimeout(400)
+    const n1 = await t1.locator('#mytrail-h').locator('xpath=ancestor::section[1]').locator('ol > li').count()
+    ok('two tabs: the first tab shows the change made in the second', n1 === 2, String(n1))
+    await t1.getByRole('button', { name: 'Clear trail' }).click(); await t1.getByRole('dialog').getByRole('button', { name: 'Clear trail' }).click(); await t1.waitForTimeout(300)
+    ok('after Clear, keyboard focus is on the My Trail heading', await t1.evaluate(() => document.activeElement?.id === 'mytrail-h'))
+    await c2.close()
+  }
   await b.close()
   console.log(res.every(Boolean) ? '\nALL PASSED' : '\nSOME FAILED')
   process.exit(res.every(Boolean) ? 0 : 1)

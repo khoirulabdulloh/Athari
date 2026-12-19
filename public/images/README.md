@@ -7,3 +7,7 @@ Athari shows illustrated artwork by default. Photos are optional: drop files int
 - Home hero photos: `makers/hero-1.jpg`, `makers/hero-2.jpg` (AI-generated, illustrative), listed in `heroPhotos` in `src/config.ts`.
 
 The photos shown for the sample makers `khalas-dates-mezaira`, `sidr-honey-liwa`, `sadu-weaving-madinat-zayed` and `palm-craft-ghayathi` are illustrative AI-generated portraits of fictional people. They must be replaced with real, consented photos of the actual makers for any real launch.
+
+## Place photos (`places/`)
+
+`liwa-sign.jpg`, `al-dhafra-fort.jpg` and `mezairaa-fort.jpg` are real photographs of real places, supplied by the project maintainer. **The original photographer and the source were not recorded, and no licence is known.** They are not covered by the repository's MIT licence. Replace them with photos whose licence you can state (for example your own, or openly licensed images with attribution) before any use beyond this demo, or remove them on request of the rights holder.

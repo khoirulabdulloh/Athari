@@ -24,21 +24,37 @@ function clean(list: MyStop[]): MyStop[] {
 }
 
 let state: MyStop[] = []
-let loaded = false
 const listeners = new Set<() => void>()
 
+const readStored = (): MyStop[] =>
+  // Entries that are not a valid stop are dropped one by one, so one bad entry never loses the whole trail.
+  clean(loadJson<unknown[]>(KEY, [], isList).filter(isStop))
+const sameList = (a: MyStop[], b: MyStop[]) => a.length === b.length && a.every((s, i) => same(s, b[i]))
+const emit = () => listeners.forEach((l) => l())
+
+/** Re-reads the saved trail, so a change made in another tab is never overwritten with stale data. */
+function refresh() {
+  const fresh = readStored()
+  if (!sameList(fresh, state)) {
+    state = fresh
+    emit()
+  }
+}
+let started = false
 function ensure() {
-  if (!loaded) {
-    loaded = true
-    // Entries that are not a valid stop are dropped one by one, so one bad entry never loses the whole trail.
-    state = clean(loadJson<unknown[]>(KEY, [], isList).filter(isStop))
+  if (!started) {
+    started = true
+    state = readStored()
+    window.addEventListener('storage', (e) => {
+      if (e.key === KEY || e.key === null) refresh()
+    })
   }
 }
 function commit(next: MyStop[]): boolean {
   const cleaned = clean(next)
   if (!saveJson(KEY, cleaned)) return false
   state = cleaned
-  listeners.forEach((l) => l())
+  emit()
   return true
 }
 
@@ -56,16 +72,19 @@ export type AddResult = 'added' | 'duplicate' | 'full' | 'failed'
 export const myTrail = {
   add(s: MyStop): AddResult {
     ensure()
+    refresh()
     if (state.some((o) => same(o, s))) return 'duplicate'
     if (state.length >= MAX_STOPS) return 'full'
     return commit([...state, s]) ? 'added' : 'failed'
   },
   remove(s: MyStop) {
     ensure()
+    refresh()
     commit(state.filter((o) => !same(o, s)))
   },
   move(index: number, dir: -1 | 1) {
     ensure()
+    refresh()
     const j = index + dir
     if (index < 0 || j < 0 || index >= state.length || j >= state.length) return
     const next = [...state]
