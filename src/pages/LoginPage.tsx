@@ -87,7 +87,7 @@ export default function LoginPage() {
         </button>
         <p className="text-center text-sm">
           {t('auth.noAccount')}{' '}
-          <Link to="/register" className="font-semibold text-terra-700 underline">{t('auth.register')}</Link>
+          <Link to="/register" className="-my-3 inline-block py-3 font-semibold text-terra-700 underline">{t('auth.register')}</Link>
         </p>
       </form>
 
