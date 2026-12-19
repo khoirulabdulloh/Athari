@@ -138,30 +138,33 @@ export default function MakerPage() {
           {maker.story.map((para, i) => (
             <p key={i} className="text-ink">{tr(para)}</p>
           ))}
-          <div className="flex flex-col gap-2 pt-2 sm:flex-row">
+          <div className="grid grid-cols-3 gap-2 pt-2 sm:flex sm:flex-row">
             <button
               type="button"
               aria-pressed={saved}
+              aria-label={saved ? t('maker.saved') : t('maker.save')}
               onClick={() => toggleSaved(maker.id)}
-              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold ${
+              className={`inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-xs font-semibold sm:flex-row sm:gap-2 sm:px-4 sm:text-sm ${
                 saved ? 'bg-palm-100 text-palm-800 hover:bg-soft' : 'bg-palm-700 text-white hover:bg-palm-800'
               }`}
             >
               {saved ? <BookmarkCheck size={18} aria-hidden="true" /> : <Bookmark size={18} aria-hidden="true" />}
-              {saved ? t('maker.saved') : t('maker.save')}
+              {saved ? t('maker.savedShort') : t('maker.saveShort')}
             </button>
             <Link
               to={`/menu/${maker.id}`}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-palm-700 px-4 text-sm font-semibold text-palm-700 hover:bg-soft"
+              aria-label={t('maker.viewMenu')}
+              className="inline-flex min-h-11 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-xl border-2 border-palm-700 px-2 text-xs font-semibold text-palm-700 hover:bg-soft sm:flex-row sm:gap-2 sm:px-4 sm:text-sm"
             >
-              <UtensilsCrossed size={18} aria-hidden="true" /> {t('maker.viewMenu')}
+              <UtensilsCrossed size={18} aria-hidden="true" /> {t('maker.menuShort')}
             </Link>
             <button
               type="button"
               onClick={() => setQrOpen(unclaimed ? 'menu' : 'booth')}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-palm-700 px-4 text-sm font-semibold text-palm-700 hover:bg-soft"
+              aria-label={unclaimed ? t('maker.menuQr') : t('maker.qr')}
+              className="inline-flex min-h-11 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-xl border-2 border-palm-700 px-2 text-xs font-semibold text-palm-700 hover:bg-soft sm:flex-row sm:gap-2 sm:px-4 sm:text-sm"
             >
-              <QrCode size={18} aria-hidden="true" /> {unclaimed ? t('maker.menuQr') : t('maker.qr')}
+              <QrCode size={18} aria-hidden="true" /> {t('maker.qrShort')}
             </button>
           </div>
           {!unclaimed && <p className="pt-1 text-xs text-ink-soft">{t('photo.note')}</p>}
