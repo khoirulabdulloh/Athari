@@ -56,6 +56,8 @@ export interface Maker {
   products: Product[]
   /** 'unclaimed': a real place listed from its public Google Maps link, not run by an Athari account. Missing means claimed. */
   listing?: 'claimed' | 'unclaimed'
+  /** Photo credit line for owner-provided photos of a real place. */
+  photoCredit?: LocalizedText
   /** Map location. Seeded makers have an approximate town-level point; real makers add their own. */
   location?: MakerLocation
   /** Optional link to the maker's own Google Maps listing (validated: https and a Google Maps host). */

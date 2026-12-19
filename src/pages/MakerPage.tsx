@@ -156,6 +156,7 @@ export default function MakerPage() {
             )}
           </div>
           {!unclaimed && <p className="pt-1 text-xs text-ink-soft">{t('photo.note')}</p>}
+          {unclaimed && maker.photoCredit && <p className="pt-1 text-xs text-ink-soft">{tr(maker.photoCredit)}</p>}
         </div>
       </article>
 

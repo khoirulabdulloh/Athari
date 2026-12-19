@@ -272,8 +272,8 @@ export const seedMakers: Maker[] = [
     tagline: { en: 'Local business in Abu Dhabi', ar: 'نشاط محلي في أبوظبي' },
     story: [
       {
-        en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products, photos and hours are not shown yet.',
-        ar: 'مدرجة من رابط عام على خرائط Google. لم ينضم المالك إلى أثري بعد، لذلك لا تُعرض المنتجات والصور وساعات العمل حاليًا.',
+        en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products and hours are not shown yet. Photos are shared by the owner.',
+        ar: 'مدرجة من رابط عام على خرائط Google. لم ينضم المالك إلى أثري بعد، لذلك لا تُعرض المنتجات وساعات العمل حاليًا. الصور مشاركة من المالك.',
       },
     ],
     timeline: [],
@@ -281,6 +281,9 @@ export const seedMakers: Maker[] = [
     status: 'approved',
     listing: 'unclaimed',
     accent: '#3f5f4c',
+    portrait: 'redel-cafe-abu-dhabi-portrait.jpg',
+    cover: 'redel-cafe-abu-dhabi-cover.jpg',
+    photoCredit: { en: 'Photos: Redel Cafe, used with the owner’s permission. Illustrative.', ar: 'الصور: Redel Cafe، مستخدمة بإذن المالك. للتوضيح فقط.' },
     products: [],
     location: { address: { en: 'Unnamed Road, Abu Dhabi', ar: 'طريق غير مسمّى، أبوظبي' }, approximate: false },
     googleMapsUrl: 'https://maps.app.goo.gl/1e2a2dFpUpSgdkfK9',
