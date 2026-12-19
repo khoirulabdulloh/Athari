@@ -4,6 +4,9 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+- Manual release workflow (`.github/workflows/release.yml`, run from the Actions tab; draft by default) and `docs/releasing.md`.
+
 ## [1.0.0] - 2026-12-19
 
 First complete submission build for the Tatweer Hackathon. Version numbers follow the state of the prototype, not a production guarantee: see the honest status in `README.md`.
