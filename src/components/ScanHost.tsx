@@ -16,6 +16,7 @@ export default function ScanHost({ children }: { children: ReactNode }) {
   // Unclaimed listings are real places without an Athari owner: never picked for the demo scan or accepted from a code.
   const makers = useMemo(() => approved.filter((m) => m.listing !== 'unclaimed'), [approved])
   const knownIds = useMemo(() => new Set(makers.map((m) => m.id)), [makers])
+  const menuIds = useMemo(() => new Set(approved.map((m) => m.id)), [approved])
   const [open, setOpen] = useState(false)
   const [scanning, setScanning] = useState(false)
   const navigate = useNavigate()
@@ -43,6 +44,7 @@ export default function ScanHost({ children }: { children: ReactNode }) {
       {open && (
         <ScannerDialog
           knownIds={knownIds}
+          menuIds={menuIds}
           onClose={() => setOpen(false)}
           onDemo={() => {
             setOpen(false)

@@ -8,7 +8,7 @@ import { ar } from '../i18n/ar'
 import { QR_COLORS } from '../lib/brandColors'
 import AthariQr from './AthariQr'
 
-type Props = { url: string; /** What the QR encodes, when different from the printed link. */ qrValue?: string } & ({ kind: 'maker'; maker: Maker } | { kind: 'landing'; maker?: undefined })
+type Props = { url: string; /** What the QR encodes, when different from the printed link. */ qrValue?: string; /** 'menu' prints a menu card. `sample` adds the "not the real menu" line. */ variant?: 'profile' | 'menu'; sample?: boolean } & ({ kind: 'maker'; maker: Maker } | { kind: 'landing'; maker?: undefined })
 
 /** Portrait booth card (about 5:7). All sizes use container units so it scales on screen and in print. */
 export default function BoothQrCard(props: Props) {
@@ -17,9 +17,10 @@ export default function BoothQrCard(props: Props) {
   const other = lang === 'ar' ? en : ar
   const otherLang = lang === 'ar' ? 'en' : 'ar'
   const maker = props.kind === 'maker' ? props.maker : undefined
-  const headKey: TKey = maker ? 'qr.headline' : 'qr.landingHeadline'
-  const saveKey: TKey = maker ? 'qr.saveLine' : 'qr.landingSaveLine'
-  const title = maker ? t('qr.alt', { name: tr(maker.name) }) : t('qr.landingAlt')
+  const menu = props.variant === 'menu' && !!maker
+  const headKey: TKey = menu ? 'qr.menuHeadline' : maker ? 'qr.headline' : 'qr.landingHeadline'
+  const saveKey: TKey = menu ? (props.sample ? 'qr.menuSampleLine' : 'qr.menuSaveLine') : maker ? 'qr.saveLine' : 'qr.landingSaveLine'
+  const title = menu && maker ? t('qr.menuAlt', { name: tr(maker.name) }) : maker ? t('qr.alt', { name: tr(maker.name) }) : t('qr.landingAlt')
 
   return (
     <div className="print-area p-4" style={{ containerType: 'inline-size' }}>

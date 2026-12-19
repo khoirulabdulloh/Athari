@@ -12,3 +12,8 @@ export function landingUrl(): string {
 export function boothQrUrl(id: string): string {
   return `${makerUrl(id)}?s=b`
 }
+
+/** Public menu page of a maker or café. Encoded by the menu QR code. */
+export function menuUrl(id: string): string {
+  return `${window.location.origin}${window.location.pathname}#/menu/${id}`
+}

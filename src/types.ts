@@ -22,6 +22,16 @@ export interface Product {
   description: LocalizedText
 }
 
+export interface MenuItem {
+  name: LocalizedText
+  description: LocalizedText
+}
+
+export interface MenuSection {
+  title: LocalizedText
+  items: MenuItem[]
+}
+
 export interface TimelineEntry {
   year: number
   text: LocalizedText
@@ -54,6 +64,9 @@ export interface Maker {
   /** Landscape cover: file name in public/images/makers/, or a data: URL uploaded by the maker. Falls back to the illustration. */
   cover?: string
   products: Product[]
+  /** Text-only menu without prices, used by unclaimed café listings. When `menuSample` is true it was written for the demo and is NOT the real menu. */
+  menu?: MenuSection[]
+  menuSample?: boolean
   /** 'unclaimed': a real place listed from its public Google Maps link, not run by an Athari account. Missing means claimed. */
   listing?: 'claimed' | 'unclaimed'
   /** Photo credit line for owner-provided photos of a real place. */

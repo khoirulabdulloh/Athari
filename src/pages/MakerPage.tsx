@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Bookmark, CheckCircle2, BookmarkCheck, ExternalLink, MapPin, QrCode, ShoppingBag, Store, User } from 'lucide-react'
+import { ArrowLeft, Bookmark, CheckCircle2, BookmarkCheck, ExternalLink, MapPin, QrCode, ShoppingBag, Store, User, UtensilsCrossed } from 'lucide-react'
 import { getCategory } from '../data/makers'
 import { canEditMaker, canViewMaker, useMakers } from '../data/repository'
 import { useAuth } from '../auth'
@@ -65,7 +65,7 @@ export default function MakerPage() {
   const [params, setParams] = useSearchParams()
   const { isSaved, toggleSaved, saveMaker, notify } = useStore()
   const { t, tr } = useI18n()
-  const [qrOpen, setQrOpen] = useState(false)
+  const [qrOpen, setQrOpen] = useState<false | 'booth' | 'menu'>(false)
   const handledScan = useRef<string | null>(null)
   const [scanBanner, setScanBanner] = useState<string | null>(null)
 
@@ -150,15 +150,19 @@ export default function MakerPage() {
               {saved ? <BookmarkCheck size={18} aria-hidden="true" /> : <Bookmark size={18} aria-hidden="true" />}
               {saved ? t('maker.saved') : t('maker.save')}
             </button>
-            {!unclaimed && (
-            <button
-              type="button"
-              onClick={() => setQrOpen(true)}
+            <Link
+              to={`/menu/${maker.id}`}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-palm-700 px-4 text-sm font-semibold text-palm-700 hover:bg-soft"
             >
-              <QrCode size={18} aria-hidden="true" /> {t('maker.qr')}
+              <UtensilsCrossed size={18} aria-hidden="true" /> {t('maker.viewMenu')}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setQrOpen(unclaimed ? 'menu' : 'booth')}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-palm-700 px-4 text-sm font-semibold text-palm-700 hover:bg-soft"
+            >
+              <QrCode size={18} aria-hidden="true" /> {unclaimed ? t('maker.menuQr') : t('maker.qr')}
             </button>
-            )}
           </div>
           {!unclaimed && <p className="pt-1 text-xs text-ink-soft">{t('photo.note')}</p>}
           {unclaimed && maker.photoCredit && <p className="pt-1 text-xs text-ink-soft">{tr(maker.photoCredit)}</p>}
@@ -225,7 +229,7 @@ export default function MakerPage() {
         </section>
       )}
 
-      {qrOpen && <QrModal maker={maker} onClose={() => setQrOpen(false)} />}
+      {qrOpen && <QrModal maker={maker} startOn={qrOpen} onClose={() => setQrOpen(false)} />}
     </div>
   )
 }

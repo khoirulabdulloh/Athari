@@ -7,16 +7,20 @@ import { useStore } from '../store'
 import { useI18n } from '../i18n'
 import AthariQr from './AthariQr'
 import { downloadQrPng, downloadQrSvg } from '../lib/qrExport'
-import { boothQrUrl, landingUrl, makerUrl } from '../lib/urls'
+import { boothQrUrl, landingUrl, makerUrl, menuUrl } from '../lib/urls'
 
 const act = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold'
 const primary = `${act} bg-palm-700 text-white hover:bg-palm-800`
 const outline = `${act} border-2 border-palm-700 text-palm-700 hover:bg-soft`
 
 /** Booth QR card dialog. Pass a maker for its profile QR, or omit it for the general Athari landing QR. */
-export default function QrModal({ maker, onClose }: { maker?: Maker; onClose: () => void }) {
-  const url = maker ? makerUrl(maker.id) : landingUrl()
-  const fileName = maker ? `athari-${maker.id}` : 'athari-landing'
+export default function QrModal({ maker, onClose, startOn }: { maker?: Maker; onClose: () => void; startOn?: 'booth' | 'menu' }) {
+  const unclaimed = maker?.listing === 'unclaimed'
+  // Unclaimed listings have no booth card, only a menu card. Other makers can switch between the two.
+  const [tab, setTab] = useState<'booth' | 'menu'>(unclaimed ? 'menu' : (startOn ?? 'booth'))
+  const menu = !!maker && tab === 'menu'
+  const url = maker ? (menu ? menuUrl(maker.id) : makerUrl(maker.id)) : landingUrl()
+  const fileName = maker ? (menu ? `athari-menu-${maker.id}` : `athari-${maker.id}`) : 'athari-landing'
   const { notify } = useStore()
   const { t, tr } = useI18n()
   const [big, setBig] = useState(false)
@@ -45,11 +49,26 @@ export default function QrModal({ maker, onClose }: { maker?: Maker; onClose: ()
   }
 
   return (
-    <Dialog title={maker ? t('qr.title') : t('qr.landingTitle')} onClose={onClose} wide={big}>
+    <Dialog title={maker ? (menu ? t('qr.menuTitle') : t('qr.title')) : t('qr.landingTitle')} onClose={onClose} wide={big}>
+      {maker && !unclaimed && !big && (
+        <div role="group" aria-label={t('qr.title')} className="no-print flex gap-2 px-4 pt-3">
+          {(['booth', 'menu'] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={tab === k}
+              onClick={() => setTab(k)}
+              className={`min-h-11 flex-1 rounded-xl px-3 text-sm font-semibold ${tab === k ? 'bg-palm-700 text-white' : 'border-2 border-palm-700 text-palm-700 hover:bg-soft'}`}
+            >
+              {t(k === 'booth' ? 'qr.tabBooth' : 'qr.tabMenu')}
+            </button>
+          ))}
+        </div>
+      )}
       {big ? (
         <div className="no-print flex flex-col items-center gap-3 p-2 text-center">
           <div dir="ltr" className="w-full rounded-2xl bg-ivory p-1" style={{ maxWidth: 'min(100%, calc(100vh - 17rem))' }}>
-            <AthariQr value={maker ? boothQrUrl(maker.id) : url} title={maker ? t('qr.alt', { name: tr(maker.name) }) : t('qr.landingAlt')} className="block w-full" />
+            <AthariQr value={maker ? (menu ? menuUrl(maker.id) : boothQrUrl(maker.id)) : url} title={maker ? t(menu ? 'qr.menuAlt' : 'qr.alt', { name: tr(maker.name) }) : t('qr.landingAlt')} className="block w-full" />
           </div>
           <p className="text-sm text-ink/80">{t('qr.largeHint')}</p>
           <button type="button" onClick={() => setBig(false)} className={outline}>
@@ -57,7 +76,7 @@ export default function QrModal({ maker, onClose }: { maker?: Maker; onClose: ()
           </button>
         </div>
       ) : null}
-      <div ref={box} hidden={big}>{maker ? <BoothQrCard kind="maker" maker={maker} url={url} qrValue={boothQrUrl(maker.id)} /> : <BoothQrCard kind="landing" url={url} />}</div>
+      <div ref={box} hidden={big}>{maker ? <BoothQrCard kind="maker" maker={maker} url={url} qrValue={menu ? menuUrl(maker.id) : boothQrUrl(maker.id)} variant={menu ? 'menu' : 'profile'} sample={!!maker.menuSample} /> : <BoothQrCard kind="landing" url={url} />}</div>
       {!big && (
       <div className="no-print grid grid-cols-2 gap-2 border-t border-line p-4">
         <button type="button" onClick={() => setBig(true)} className={`${primary} col-span-2`}>

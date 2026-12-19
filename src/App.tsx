@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import LoginPage from './pages/LoginPage'
 import MakerPage from './pages/MakerPage'
 import MakersPage from './pages/MakersPage'
+import MenuPage from './pages/MenuPage'
 import PassPage from './pages/PassPage'
 import RegisterPage from './pages/RegisterPage'
 import TrailPage from './pages/TrailPage'
@@ -31,6 +32,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="makers" element={<MakersPage />} />
         <Route path="maker/:id" element={<MakerPage />} />
+        <Route path="menu/:id" element={<MenuPage />} />
         <Route path="pass" element={<PassPage />} />
         <Route path="trail" element={<TrailPage />} />
         <Route path="onboarding" element={<OnboardingPage />} />

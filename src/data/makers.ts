@@ -262,6 +262,23 @@ export const seedMakers: Maker[] = [
     portrait: 'rouie-madinat-zayed-portrait.jpg',
     cover: 'rouie-madinat-zayed-cover.jpg',
     photoCredit: { en: 'Photos courtesy of the owner of this place.', ar: 'الصور من مالك المكان.' },
+    menu: [
+      { title: { en: 'Coffee', ar: 'القهوة' }, items: [
+        { name: { en: 'Flat white', ar: 'فلات وايت' }, description: { en: 'Double espresso with silky steamed milk.', ar: 'إسبريسو مزدوج مع حليب مبخّر ناعم.' } },
+        { name: { en: 'Spanish latte', ar: 'سبانش لاتيه' }, description: { en: 'Espresso, milk and a little condensed milk.', ar: 'إسبريسو وحليب وقليل من الحليب المكثف.' } },
+        { name: { en: 'Date and cardamom latte', ar: 'لاتيه التمر والهيل' }, description: { en: 'Espresso, milk, date syrup and a pinch of cardamom.', ar: 'إسبريسو وحليب وشراب التمر مع رشة هيل.' } },
+      ] },
+      { title: { en: 'Cold drinks', ar: 'مشروبات باردة' }, items: [
+        { name: { en: 'Iced americano', ar: 'أمريكانو مثلج' }, description: { en: 'Espresso over ice and water.', ar: 'إسبريسو على الثلج مع الماء.' } },
+        { name: { en: 'Cold brew', ar: 'كولد برو' }, description: { en: 'Slow-steeped coffee served over ice.', ar: 'قهوة منقوعة ببطء تُقدَّم على الثلج.' } },
+        { name: { en: 'Hot chocolate', ar: 'شوكولاتة ساخنة' }, description: { en: 'Rich cocoa with steamed milk.', ar: 'كاكاو غني مع حليب مبخّر.' } },
+      ] },
+      { title: { en: 'Bites', ar: 'مأكولات خفيفة' }, items: [
+        { name: { en: 'Butter croissant', ar: 'كرواسون بالزبدة' }, description: { en: 'Flaky and freshly baked.', ar: 'هشّ ومخبوز طازجًا.' } },
+        { name: { en: 'Date and walnut cake', ar: 'كيكة التمر والجوز' }, description: { en: 'A soft cake made with dates.', ar: 'كيكة طرية بالتمر.' } },
+      ] },
+    ],
+    menuSample: true,
     products: [],
     location: { address: { en: '206 Saif Bin Musa Al Hameli St, Madinat Zayed, Commercial Area, Abu Dhabi', ar: '206 شارع Saif Bin Musa Al Hameli، مدينة زايد، المنطقة التجارية، أبوظبي' }, approximate: false },
     googleMapsUrl: 'https://maps.app.goo.gl/B1sSaupcxJ3SCDfz6',
@@ -287,6 +304,23 @@ export const seedMakers: Maker[] = [
     portrait: 'redel-cafe-abu-dhabi-portrait.jpg',
     cover: 'redel-cafe-abu-dhabi-cover.jpg',
     photoCredit: { en: 'Photos courtesy of the owner of this place.', ar: 'الصور من مالك المكان.' },
+    menu: [
+      { title: { en: 'Hot drinks', ar: 'مشروبات ساخنة' }, items: [
+        { name: { en: 'V60 filter coffee', ar: 'قهوة مفلترة V60' }, description: { en: 'Hand-poured filter coffee.', ar: 'قهوة مفلترة تُحضَّر يدويًا.' } },
+        { name: { en: 'Cortado', ar: 'كورتادو' }, description: { en: 'Espresso cut with a little warm milk.', ar: 'إسبريسو مع قليل من الحليب الدافئ.' } },
+        { name: { en: 'Saffron latte', ar: 'لاتيه الزعفران' }, description: { en: 'Milk and espresso with a hint of saffron.', ar: 'حليب وإسبريسو بلمسة زعفران.' } },
+        { name: { en: 'Karak tea', ar: 'شاي كرك' }, description: { en: 'Spiced milk tea with cardamom.', ar: 'شاي بالحليب والتوابل والهيل.' } },
+      ] },
+      { title: { en: 'Cold drinks', ar: 'مشروبات باردة' }, items: [
+        { name: { en: 'Iced matcha latte', ar: 'ماتشا لاتيه مثلج' }, description: { en: 'Matcha and milk over ice.', ar: 'ماتشا وحليب على الثلج.' } },
+        { name: { en: 'Lemon and mint', ar: 'ليمون بالنعناع' }, description: { en: 'Fresh lemon blended with mint.', ar: 'ليمون طازج مع النعناع.' } },
+      ] },
+      { title: { en: 'Bites', ar: 'مأكولات خفيفة' }, items: [
+        { name: { en: 'Pistachio cookie', ar: 'كوكيز الفستق' }, description: { en: 'A chewy cookie with pistachio.', ar: 'كوكيز طري بالفستق.' } },
+        { name: { en: 'Cardamom roll', ar: 'رول الهيل والقرفة' }, description: { en: 'A soft roll with cardamom and cinnamon.', ar: 'رول طري بالهيل والقرفة.' } },
+      ] },
+    ],
+    menuSample: true,
     products: [],
     location: { address: { en: 'Unnamed Road, Abu Dhabi', ar: 'طريق غير مسمّى، أبوظبي' }, approximate: false },
     googleMapsUrl: 'https://maps.app.goo.gl/1e2a2dFpUpSgdkfK9',

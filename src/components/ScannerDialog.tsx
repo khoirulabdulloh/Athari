@@ -33,7 +33,7 @@ async function makeDetector(): Promise<Detect> {
   const { default: jsQR } = await import('jsqr')
   const canvas = document.createElement('canvas')
   // jsQR is sensitive to the scale of the code, so each frame is tried at a few widths.
-  const widths = [640, 420, 300]
+  const widths = [640, 480, 360, 260]
   return async (video) => {
     for (const target of widths) {
       const scale = Math.min(1, target / video.videoWidth)
@@ -53,13 +53,15 @@ async function makeDetector(): Promise<Detect> {
 interface Props {
   /** Ids of the makers a booth code may open. */
   knownIds: ReadonlySet<string>
+  /** Ids whose menu page may be opened from a menu QR code. */
+  menuIds: ReadonlySet<string>
   onClose: () => void
   /** Used when the camera cannot be used, or when the visitor prefers the demo. */
   onDemo: () => void
 }
 
 /** Camera QR scanner. The video stays on the device; the camera is switched off when the dialog closes. */
-export default function ScannerDialog({ knownIds, onClose, onDemo }: Props) {
+export default function ScannerDialog({ knownIds, menuIds, onClose, onDemo }: Props) {
   const { t } = useI18n()
   const navigate = useNavigate()
   const video = useRef<HTMLVideoElement>(null)
@@ -67,6 +69,8 @@ export default function ScannerDialog({ knownIds, onClose, onDemo }: Props) {
   const [problem, setProblem] = useState<'invalid' | 'landing' | null>(null)
   const idsRef = useRef(knownIds)
   idsRef.current = knownIds
+  const menuRef = useRef(menuIds)
+  menuRef.current = menuIds
   const closeRef = useRef(onClose)
   closeRef.current = onClose
 
@@ -121,11 +125,11 @@ export default function ScannerDialog({ knownIds, onClose, onDemo }: Props) {
           try {
             const text = await detect(v)
             if (text && !stopped) {
-              const res = parseScan(text, idsRef.current)
+              const res = parseScan(text, idsRef.current, window.location, menuRef.current)
               if (res.ok) {
                 release()
                 closeRef.current()
-                navigate(`/maker/${res.id}?src=booth`)
+                navigate(res.kind === 'menu' ? `/menu/${res.id}` : `/maker/${res.id}?src=booth`)
                 return
               }
               if (text !== lastText) {
