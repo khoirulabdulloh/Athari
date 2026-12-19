@@ -97,7 +97,7 @@ Athari is available in **English** and **Arabic** (Modern Standard Arabic, full 
 
 ## Illustrative photos
 
-The portraits and cover photos shown for three sample makers are illustrative **AI-generated** portraits of **fictional** people. They do not show real makers. Replace them with real, consented photos before any real launch (see [`public/images/README.md`](public/images/README.md)). The other makers use illustrations.
+The portraits and cover photos shown for three sample makers are illustrative **AI-generated** portraits of **fictional** people. They do not show real makers. Replace them with real, consented photos before any real launch (see [`public/images/README.md`](public/images/README.md)). The other makers use illustrations. The two home hero photos (`hero-1.jpg`, `hero-2.jpg`) are also AI-generated illustrative scenes, mirrored so the subject sits away from the headline.
 
 ## Accounts and roles (demo)
 

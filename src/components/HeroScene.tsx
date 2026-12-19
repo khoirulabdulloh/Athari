@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { heroPhoto, makerPhotoUrl } from '../config'
+import { useEffect, useState } from 'react'
+import { heroPhotos, makerPhotoUrl } from '../config'
 
 function Palm({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
@@ -19,12 +19,32 @@ function Palm({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   )
 }
 
-// Illustrated desert scene (no photos available). A real hero photo can be configured in src/config.ts.
+// Hero: AI-generated illustrative photos (crossfade), falling back to an SVG illustration if none load. Configure in src/config.ts.
 export default function HeroScene({ className = '' }: { className?: string }) {
-  const [failed, setFailed] = useState(false)
-  if (heroPhoto && !failed) {
+  const [failed, setFailed] = useState<string[]>([])
+  const [idx, setIdx] = useState(0)
+  const photos = heroPhotos.filter((p) => !failed.includes(p))
+  useEffect(() => {
+    if (photos.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = window.setInterval(() => setIdx((i) => i + 1), 6000)
+    return () => window.clearInterval(id)
+  }, [photos.length])
+  if (photos.length > 0) {
+    const active = idx % photos.length
     return (
-      <img src={makerPhotoUrl(heroPhoto)} alt="" className={`h-full w-full object-cover ${className}`} onError={() => setFailed(true)} />
+      <div className={`relative h-full w-full ${className}`}>
+        {photos.map((p, i) => (
+          <img
+            key={p}
+            src={makerPhotoUrl(p)}
+            alt=""
+            aria-hidden="true"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 rtl:-scale-x-100 ${i === active ? 'opacity-100' : 'opacity-0'}`}
+            onError={() => setFailed((f) => [...f, p])}
+          />
+        ))}
+      </div>
     )
   }
   return (

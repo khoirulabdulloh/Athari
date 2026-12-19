@@ -4,6 +4,6 @@ Athari shows illustrated artwork by default. Photos are optional: drop files int
 
 - Cover (landscape, 1200x675 recommended, under 300 KB): `makers/<maker-id>-cover.jpg`, set `cover: '<maker-id>-cover.jpg'`.
 - Portrait (square, 640x640): `makers/<maker-id>-portrait.jpg`, set `portrait: '<maker-id>-portrait.jpg'`.
-- Home hero photo: `makers/hero.jpg`, and set `heroPhoto = 'hero.jpg'` in `src/config.ts`.
+- Home hero photos: `makers/hero-1.jpg`, `makers/hero-2.jpg` (AI-generated, illustrative), listed in `heroPhotos` in `src/config.ts`.
 
 The photos shown for the sample makers `khalas-dates-mezaira`, `sidr-honey-liwa` and `sadu-weaving-madinat-zayed` are illustrative AI-generated portraits of fictional people. They must be replaced with real, consented photos of the actual makers for any real launch.

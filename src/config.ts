@@ -1,5 +1,6 @@
-// Set to a file name inside public/images/makers/ (for example 'hero.jpg') to show a real hero photo.
-export const heroPhoto: string | undefined = undefined
+// Hero photos (illustrative, AI-generated) in public/images/makers/. Empty list = show the illustration.
+// They are mirrored so the subject sits on the right, away from the headline (flipped back in Arabic/RTL).
+export const heroPhotos: string[] = ['hero-1.jpg', 'hero-2.jpg']
 
 export const assetUrl = (file: string): string => `${import.meta.env.BASE_URL}${file}`
 // Uploaded photos are stored as data: URLs in the maker record; bundled photos are file names in public/images/makers/.
