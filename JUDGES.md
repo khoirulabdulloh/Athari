@@ -83,7 +83,7 @@ More detail: [`docs/signature-qr.md`](docs/signature-qr.md), [`docs/reviews-and-
 | Part | Status |
 | --- | --- |
 | Live website, routing, English/Arabic, RTL layout | **Real** and deployed |
-| In-app camera scanner | **Real code**, tested only with a fake camera feed in headless Chromium (`scripts/scan-test`): valid codes open the right maker; foreign, home-page and unknown codes are refused and never opened; the camera is switched off on close. Not tested on a physical phone or with the native `BarcodeDetector`. |
+| In-app camera scanner | **Real code**, tested only with a fake camera feed in headless Chromium (`scripts/scan-test`): valid codes open the right maker; foreign, home-page and unknown codes are refused and never opened; the camera is switched off on close. Self-reported: the in-app Scan button worked once on a real phone on 19 December 2026 (device and browser not recorded; which detector it used was not recorded). Other phones are untested. |
 | QR codes and the printable booth card (PNG, SVG, print) | **Real**: they encode the real page address and decode in most of our software tests (see section 6) |
 | Google Maps buttons and the click-to-load map | **Real** links to Google Maps |
 | Rouie and Redel Cafe listings | **Real places**: name, address, Maps link; photos supplied by their owner. No Google reviews, ratings or hours copied. |
