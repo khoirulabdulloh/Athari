@@ -4,8 +4,9 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
-### Changed
-- QR geometry tuned after measurement: logo plate 7 modules (was 9) and finder corner radius 0.8 (was 1.2), so OpenCV reads many more renders (39 to 133 of 252); jsQR reads fewer (233 to 202); ZXing-C++ unchanged (252 of 252).
+## [1.0.0] - 2026-12-19
+
+First complete submission build for the Tatweer Hackathon. Version numbers follow the state of the prototype, not a production guarantee: see the honest status in `README.md`.
 
 ### Added
 - **My Trail** on the Trail page: add makers and places (LIWA sign, Al Dhafra Fort, Mezaira'a Fort and three place stops without photos), reorder, remove, open in Google Maps (up to 10 stops, stored in the browser), and copy a suggested trail with "Use this trail". Changes made in another tab are merged, not overwritten. Test: `scripts/scan-test/trail.js`.
@@ -37,6 +38,17 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 - Orders belong to a buyer account and carry a status per maker (new, confirmed, fulfilled, declined), shown to the buyer.
 - Screenshots: login, register, orders, maker and admin dashboards, and an Arabic dashboard.
 
+### Changed
+- QR geometry tuned after measurement: logo plate 7 modules (was 9) and finder corner radius 0.8 (was 1.2), so OpenCV reads many more renders and jsQR somewhat fewer; ZXing-C++ is unchanged. Figures: `JUDGES.md` section 6 and `docs/signature-qr.md`.
+- The QR dialog now shows the booth card instead of a plain black-and-white code. Printing outputs only the card, centred on one A5 page. `makerUrl` moved to `src/lib/urls.ts`.
+- Dependencies: `qrcode` (encoding) added, `qrcode.react` removed.
+- Only buyer accounts can send order requests; guests are sent to log in with the bag kept, and maker and admin accounts see a clear message.
+- `/onboarding` keeps the readiness checklist but now links to `/register?role=maker` instead of a preview form (checklist progress is tied to the maker account).
+- Mezaira'a Khalas Farm now has a male owner (Hamad) so the story matches the sample photo.
+- The full maker grid moved from Home to `/makers`. Home keeps the hero, trending makers, categories and the "Why not a delivery app?" strip.
+- The desktop top navigation now starts at 1024 px so five items fit; below that the bottom navigation is used.
+- Orders are stored by maker and product id, so history follows the language. Orders saved by version 0.1.0 on a device are not shown.
+
 ### Fixed
 - Google Maps link validation tightened: only `google.com`, `www.google.com` and `maps.google.com` under `/maps` (no My Maps, no `/url?q=` redirectors, no encoded slashes or dot segments, no `http` values in query parameters), `goo.gl/maps`, and a single `maps.app.goo.gl/<code>`; `g.page` removed; tracking parameters and fragments are dropped.
 - Review author names, review text, replies and location addresses are stripped of control, zero-width and bidi-control characters; the minimum length is measured after cleaning, and author names are wrapped in `<bdi>`.
@@ -51,16 +63,6 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 - Login throttling is serialised, re-reads its state before writing, uses a Map and keeps at most 50 entries.
 - Demo accounts show Arabic display names on Arabic pages.
 - Order status lookups use `Object.hasOwn`.
-
-### Changed
-- The QR dialog now shows the booth card instead of a plain black-and-white code. Printing outputs only the card, centred on one A5 page. `makerUrl` moved to `src/lib/urls.ts`.
-- Dependencies: `qrcode` (encoding) added, `qrcode.react` removed.
-- Only buyer accounts can send order requests; guests are sent to log in with the bag kept, and maker and admin accounts see a clear message.
-- `/onboarding` keeps the readiness checklist but now links to `/register?role=maker` instead of a preview form (checklist progress is tied to the maker account).
-- Mezaira'a Khalas Farm now has a male owner (Hamad) so the story matches the sample photo.
-- The full maker grid moved from Home to `/makers`. Home keeps the hero, trending makers, categories and the "Why not a delivery app?" strip.
-- The desktop top navigation now starts at 1024 px so five items fit; below that the bottom navigation is used.
-- Orders are stored by maker and product id, so history follows the language. Orders saved by version 0.1.0 on a device are not shown.
 
 ## [0.1.0] - 2026-12-18
 

@@ -15,9 +15,9 @@ Everything below can be checked in this repository or on the live demo. Where so
 ## 1. What to try (3 minutes)
 
 1. Open the demo and press **Scan QR** (header on a laptop, the round button in the middle of the bottom bar on a phone; **Scan Booth QR** on Home does the same). Allow the camera and point it at a booth QR (open a maker's page, press **QR Code** on a second screen and press **Show large QR**: the small card on a laptop screen is hard for a phone camera to read, as we found when testing by phone), or press **Use the demo scan instead**. The maker opens and is saved to **My Pass**.
-2. Open a maker and press **Re-Order / Request Batch** (adds to your bag), open **My Pass**, press **Review and request order**, and log in as the demo buyer (see the login page). Fill in the form and send the request.
+2. Open a maker and press **Re-Order / Request Batch** (adds to your bag), open the **order bag** (bag icon in the header), press **Review and request order**, and log in as the demo buyer (see the login page; **My Pass** opens). Fill in name, phone and emirate and press **Request Order**.
 3. Switch to **العربية** (header). The whole layout flips to right-to-left.
-4. Open **Makers**, then the **Cafés & Coffee Shops** filter: two real places, shown as *unclaimed listings*. Press **View menu** or **Menu QR Code** on one: the menu is an **invented sample, labelled as not the real menu**.
+4. Open **Makers**, then the **Cafés & Coffee Shops** filter: two real places, shown as *unclaimed listings*. Press **Menu** or **QR Code** on one: the menu is an **invented sample, labelled as not the real menu**.
 5. Open **Trail** and build **My Trail**: add two makers and a place (for example the LIWA sign), move them up or down, and press **Open in Google Maps**. Or press **Use this trail** on one of the four suggested routes. (Google Maps opens in a new tab and is not part of this project.)
 6. Log in as the **maker** or **admin** (see the login page) to see the dashboards and the approval flow.
 7. On a maker page, press **QR Code** for the printable card. Scanning it with a phone camera should open that maker's page (self-reported: one phone's built-in camera app read the large QR view from a laptop screen on 19 December 2026, while the small card on the same screen did not read; other phones and printed cards are untested).
@@ -27,6 +27,8 @@ Everything below can be checked in this repository or on the live demo. Where so
 ```mermaid
 flowchart LR
   QR["Booth QR code<br/>encodes the maker's page URL"] --> Phone["Visitor's phone browser<br/>(static site, no app)"]
+  Scanner["In-app camera scanner<br/>(opens only Athari links)"] --> Phone
+  QR -.->|scanned by| Scanner
   Phone --> Pass["My Pass<br/>saved makers"]
   Phone --> Bag["Order bag"]
   Bag --> Order["Order request<br/>(simulated)"]
@@ -104,8 +106,8 @@ More detail: [`docs/signature-qr.md`](docs/signature-qr.md), [`docs/reviews-and-
 
 ## 6. Evidence and limits
 
-- **QR decoding:** decoding depends on render size and on the decoder. Measured on 19 December 2026 on the built app with `scripts/qr-check` (6 sample makers, 21 sizes from 110 to 330 px, device pixel ratio 1 and 2, 252 renders of the codes as printed, with `?s=b`): ZXing-C++ read 251 of 252, jsQR about 185 to 190, OpenCV about 153 to 154 and OpenCV-Aruco about 160 to 163 (two runs, with a local address; codes with the longer public address were not measured). Before the geometry change of 19 December (logo plate 9 instead of 7 modules, finder corner radius 1.2 instead of 0.8) the same check gave 252, 233, 39 and 74: the change trades some jsQR reads for many more OpenCV reads. The in-app scanner tries four scales per frame, which helps jsQR (see `scripts/scan-test`). Rounding module sizes to whole device pixels was tried and did not help. Earlier internal tests with ZXing-C++ and jsQR passed, but those scripts were not kept. Print the codes at 4 cm or larger and test a printed card with real phones before relying on it. Details: [`docs/signature-qr.md`](docs/signature-qr.md).
+- **QR decoding:** decoding depends on render size and on the decoder. Measured on 19 December 2026 on the built app with `scripts/qr-check` (6 sample makers, 21 sizes from 110 to 330 px, device pixel ratio 1 and 2, 252 renders of the codes as printed, with `?s=b`): ZXing-C++ read 251 of 252, jsQR about 185 to 196, OpenCV about 153 to 162 and OpenCV-Aruco about 159 to 163 (three runs, with a local address, so the figures vary a little from run to run; codes with the longer public address were not measured). Before the geometry change of 19 December (logo plate 9 instead of 7 modules, finder corner radius 1.2 instead of 0.8) the same check gave 252, 233, 39 and 74: the change trades some jsQR reads for many more OpenCV reads. The in-app scanner tries four scales per frame, which helps jsQR (see `scripts/scan-test`). Rounding module sizes to whole device pixels was tried and did not help. Earlier internal tests with ZXing-C++ and jsQR passed, but those scripts were not kept. Print the codes at 4 cm or larger and test a printed card with real phones before relying on it. Details: [`docs/signature-qr.md`](docs/signature-qr.md).
 - **Review rounds (self-reported, not reproducible from the repo):** after each major step, an automated review by AI agents (functional QC and a security review; not a third-party audit) checked the code and the live site. The last round found one layout bug on phones, which was fixed and re-measured, and reported no critical or high security findings.
-- **Phones (self-reported):** checked on emulated Pixel 7 and iPhone 13 profiles in English and Arabic over 12 pages: no horizontal overflow, no broken images, no console errors, no requests to other hosts on load. **The page layout was not checked on a physical phone** (see the QR phone test in section 6).
+- **Phones (self-reported):** checked on emulated Pixel 7 and iPhone 13 profiles in English and Arabic over 12 pages: no horizontal overflow, no broken images, no console errors, no requests to other hosts on load. **The page layout was not checked on a physical phone** (see the QR phone test in section 1, step 7, and section 5).
 - **Dependencies:** `npm audit --omit=dev` reported 0 vulnerabilities on 19 December 2026 (re-run it to check today).
 - **Licence:** MIT.
