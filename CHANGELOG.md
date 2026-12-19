@@ -8,6 +8,8 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 - QR geometry tuned after measurement: logo plate 7 modules (was 9) and finder corner radius 0.8 (was 1.2), so OpenCV reads many more renders (39 to 133 of 252); jsQR reads fewer (233 to 202); ZXing-C++ unchanged (252 of 252).
 
 ### Added
+- Camera QR scanner on Home (`ScannerDialog`): native `BarcodeDetector` or lazily loaded jsQR at three scales per frame; only Athari maker links are opened (`parseScan`); denied or missing camera falls back to the demo scan; the camera stops on close. `scripts/scan-test` tests it with a fake camera.
+- Booth QR codes now encode `?s=b` so a scan with any phone camera saves the maker to My Pass.
 - `scripts/qr-check`: repeatable QR decode check (jsQR, OpenCV, ZXing-C++) over sample makers and sizes.
 - MIT `LICENSE`. README rewritten for judges; detailed notes moved to `docs/signature-qr.md`, `docs/reviews-and-maps.md` and `docs/accounts-and-security.md`.
 - Illustrative AI-generated photos: home hero (crossfade), category cards, Ghayathi Palm Weavers; owner-supplied photos for Rouie and Redel Cafe.

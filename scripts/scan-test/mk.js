@@ -1,0 +1,13 @@
+const { chromium } = require('playwright');
+const QRCode=require('qrcode');
+(async()=>{const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:900,height:1500},deviceScaleFactor:2});const p=await c.newPage();
+await p.goto('http://localhost:4173/#/maker/sadu-weaving-madinat-zayed');await p.waitForTimeout(600);
+await p.getByRole('button',{name:/Booth QR/i}).first().click();await p.waitForTimeout(500);
+const svg=await p.$('[data-athari-qr]');await svg.screenshot({path:'booth.png'});
+console.log('encoded value check:',await p.evaluate(()=>document.querySelector('[data-athari-qr] title')?.textContent));
+await b.close();
+await QRCode.toFile('foreign.png','https://example.com/phish',{width:500,margin:4});
+await QRCode.toFile('landing.png','http://localhost:4173/#/',{width:500,margin:4});
+await QRCode.toFile('unknown.png','http://localhost:4173/#/maker/does-not-exist',{width:500,margin:4});
+})();

@@ -14,7 +14,7 @@ Everything below can be checked in this repository or on the live demo. Where so
 
 ## 1. What to try (3 minutes)
 
-1. Open the demo and press **Scan Booth QR (demo)**. A sample maker opens and is saved to **My Pass**.
+1. Open the demo and press **Scan Booth QR**. Allow the camera and point it at a booth QR (open a maker's **Booth QR Code** on a second screen), or press **Use the demo scan instead**. The maker opens and is saved to **My Pass**.
 2. Open a maker and press **Re-Order / Request Batch** (adds to your bag), open **My Pass**, press **Review and request order**, and log in as the demo buyer (see the login page). Fill in the form and send the request.
 3. Switch to **العربية** (header). The whole layout flips to right-to-left.
 4. Open **Makers**, then the **Cafés & Coffee Shops** filter: two real places, shown as *unclaimed listings*.
@@ -83,6 +83,7 @@ More detail: [`docs/signature-qr.md`](docs/signature-qr.md), [`docs/reviews-and-
 | Part | Status |
 | --- | --- |
 | Live website, routing, English/Arabic, RTL layout | **Real** and deployed |
+| In-app camera scanner | **Real code**, tested only with a fake camera feed in headless Chromium (`scripts/scan-test`): valid codes open the right maker; foreign, home-page and unknown codes are refused and never opened; the camera is switched off on close. Not tested on a physical phone or with the native `BarcodeDetector`. |
 | QR codes and the printable booth card (PNG, SVG, print) | **Real**: they encode the real page address and decode in most of our software tests (see section 6) |
 | Google Maps buttons and the click-to-load map | **Real** links to Google Maps |
 | Rouie and Redel Cafe listings | **Real places**: name, address, Maps link; photos supplied by their owner. No Google reviews, ratings or hours copied. |
@@ -96,7 +97,7 @@ More detail: [`docs/signature-qr.md`](docs/signature-qr.md), [`docs/reviews-and-
 
 ## 6. Evidence and limits
 
-- **QR decoding:** decoding depends on render size and on the decoder. Measured on 19 December 2026 on the built app with `scripts/qr-check` (6 sample makers, 21 sizes from 110 to 330 px, device pixel ratio 1 and 2, 252 renders): ZXing-C++ read 252 of 252, jsQR 202, OpenCV 133 and OpenCV-Aruco 166. Before the geometry change in this release (logo plate 9 instead of 7 modules, finder corner radius 1.2 instead of 0.8) the same check gave 252, 233, 39 and 74: the change trades some jsQR reads for many more OpenCV reads. On the live site (longer addresses, so different symbols) the same check gave ZXing-C++ 251, jsQR 198, OpenCV 197 and OpenCV-Aruco 166 of 252. Rounding module sizes to whole device pixels was tried and did not help. Earlier internal tests with ZXing-C++ and jsQR passed, but those scripts were not kept. Print the codes at 4 cm or larger and test a printed card with real phones before relying on it. Details: [`docs/signature-qr.md`](docs/signature-qr.md).
+- **QR decoding:** decoding depends on render size and on the decoder. Measured on 19 December 2026 on the built app with `scripts/qr-check` (6 sample makers, 21 sizes from 110 to 330 px, device pixel ratio 1 and 2, 252 renders of the codes as printed, with `?s=b`): ZXing-C++ read 251 of 252, jsQR about 185 to 190, OpenCV about 153 to 154 and OpenCV-Aruco about 160 to 163 (two runs, with a local address; codes with the longer public address were not measured). Before the geometry change of 19 December (logo plate 9 instead of 7 modules, finder corner radius 1.2 instead of 0.8) the same check gave 252, 233, 39 and 74: the change trades some jsQR reads for many more OpenCV reads. The in-app scanner tries three scales per frame, which helps jsQR (see `scripts/scan-test`). Rounding module sizes to whole device pixels was tried and did not help. Earlier internal tests with ZXing-C++ and jsQR passed, but those scripts were not kept. Print the codes at 4 cm or larger and test a printed card with real phones before relying on it. Details: [`docs/signature-qr.md`](docs/signature-qr.md).
 - **Review rounds (self-reported, not reproducible from the repo):** after each major step, an automated review by AI agents (functional QC and a security review; not a third-party audit) checked the code and the live site. The last round found one layout bug on phones, which was fixed and re-measured, and reported no critical or high security findings.
 - **Phones (self-reported):** checked on emulated Pixel 7 and iPhone 13 profiles in English and Arabic over 12 pages: no horizontal overflow, no broken images, no console errors, no requests to other hosts on load. **Not checked on a physical phone.**
 - **Dependencies:** `npm audit --omit=dev` reported 0 vulnerabilities on 19 December 2026 (re-run it to check today).

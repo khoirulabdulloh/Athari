@@ -4,3 +4,6 @@ dist
 .DS_Store
 scripts/qr-check/out/
 scripts/qr-check/node_modules/
+scripts/scan-test/*.png
+scripts/scan-test/*.y4m
+scripts/scan-test/node_modules/

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpenText, Globe2, Handshake, QrCode, Sprout, Truck } from 'lucide-react'
 import { categories, getCategory, seedMakers } from '../data/makers'
@@ -13,6 +13,7 @@ import MakerArt from '../components/MakerArt'
 import MakerAvatar from '../components/MakerAvatar'
 import MakerCover from '../components/MakerCover'
 import ScanOverlay from '../components/ScanOverlay'
+import ScannerDialog from '../components/ScannerDialog'
 
 const reasons = [
   { icon: BookOpenText, key: 'why.r1' },
@@ -86,6 +87,8 @@ export default function Home() {
   // Unclaimed listings are real places without an Athari owner: never featured or picked for the demo scan.
   const makers = approved.filter((m) => m.listing !== 'unclaimed')
   const [scanning, setScanning] = useState(false)
+  const [scannerOpen, setScannerOpen] = useState(false)
+  const knownIds = useMemo(() => new Set(makers.map((m) => m.id)), [makers])
   const navigate = useNavigate()
   const timer = useRef<number | undefined>(undefined)
 
@@ -116,11 +119,10 @@ export default function Home() {
             </Link>
             <button
               type="button"
-              onClick={simulateScan}
+              onClick={() => setScannerOpen(true)}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-palm-700 bg-white px-6 text-base font-semibold text-palm-700 hover:bg-soft"
             >
               <QrCode size={18} aria-hidden="true" /> {t('hero.scan')}
-              <span className="rounded-full bg-sand-100 px-2 py-0.5 text-xs font-medium text-ink">{t('hero.demo')}</span>
             </button>
           </div>
           <p className="mt-2 text-xs text-ink-soft">{t('hero.scanNote')}</p>
@@ -203,6 +205,16 @@ export default function Home() {
       </section>
 
       {scanning && <ScanOverlay />}
+      {scannerOpen && (
+        <ScannerDialog
+          knownIds={knownIds}
+          onClose={() => setScannerOpen(false)}
+          onDemo={() => {
+            setScannerOpen(false)
+            simulateScan()
+          }}
+        />
+      )}
     </div>
   )
 }
