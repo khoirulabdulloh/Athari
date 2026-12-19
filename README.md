@@ -18,6 +18,7 @@ Scan a QR code at a maker's festival booth, hear their story, and keep buying fr
 <br><sub>Home page. Photos on the home page are illustrative and AI-generated.</sub>
 
 [**Live demo**](https://khoirulabdulloh.github.io/Athari/) ·
+[**For the judges**](JUDGES.md) ·
 [**Try it in 3 steps**](#try-it-in-3-steps) ·
 [**Why Athari**](#why-athari) ·
 [**What works today**](#what-works-today) ·
