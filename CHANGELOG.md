@@ -5,6 +5,9 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 ## [Unreleased]
 
 ### Added
+- MIT `LICENSE`. README rewritten for judges; detailed notes moved to `docs/signature-qr.md`, `docs/reviews-and-maps.md` and `docs/accounts-and-security.md`.
+- Illustrative AI-generated photos: home hero (crossfade), category cards, Ghayathi Palm Weavers; owner-supplied photos for Rouie and Redel Cafe.
+- Home categories scroll sideways on phones.
 - Rouie and Redel Cafe added to the makers directory as unclaimed listings (new category "Cafés & Coffee Shops", `Maker.listing`, optional coordinates, claim link to `/register?role=maker`); Rouie is a maker stop on the Heritage Crafts Trail. Orders and Athari reviews are rejected for unclaimed listings.
 - Maker reviews and ratings: 1 to 5 stars with text (10 to 600 characters), one review per buyer per maker, "Verified order" badge, one maker reply per review, admin hide/show/delete, average and breakdown on the maker page, rating summary on maker cards and Home, a "Top rated" sort, "My reviews" for buyers, and Reviews tabs for makers and admins. Bilingual fictional sample reviews are labelled as samples. Stored in `athari.reviews.v1` with a strict validator.
 - Google Maps: Location card on maker pages (Open in Google Maps, Get directions, click-to-load embedded map with no request to Google before the click), "Map" links on the trails, and a Location tab in the maker dashboard with validated coordinates and an optional Google Maps listing link. Sample makers have approximate town-level coordinates. CSP gains `frame-src https://maps.google.com https://www.google.com`.

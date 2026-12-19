@@ -1,14 +1,28 @@
 <div align="center">
 
-<img src="public/logo.png" alt="Athari logo" width="220" />
+<img src="public/logo.png" alt="Athari logo: the letter A with a winding path and a terracotta sun" width="200" />
 
 # Athari (أثري)
 
 **Turning seasonal visitors into year-round local support for Al Dhafra MSMEs.**
 
-A simple QR-based web platform that connects the festival booth to the maker's workshop, long after the festival ends.
+Scan a QR code at a maker's festival booth, hear their story, and keep buying from them long after the festival ends. A mobile-first web prototype in English and Arabic, built for the Tatweer Hackathon (Edition 2, Community Track, Al Dhafra, Abu Dhabi). No app install needed.
 
-[**Live demo**](https://khoirulabdulloh.github.io/Athari/) · [**Try it in 3 steps**](#try-it-in-3-steps) · [**Screenshots**](#screenshots)
+<img alt="Status: hackathon prototype" src="https://img.shields.io/badge/status-hackathon%20prototype-B96943?style=flat-square">
+<img alt="Built with React and TypeScript" src="https://img.shields.io/badge/built%20with-React%20%2B%20TypeScript-304A3A?style=flat-square">
+<img alt="Languages: English and Arabic" src="https://img.shields.io/badge/languages-EN%20%7C%20AR%20(RTL)-304A3A?style=flat-square">
+<img alt="Runs on GitHub Pages" src="https://img.shields.io/badge/runs%20on-GitHub%20Pages-304A3A?style=flat-square">
+<img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-B96943?style=flat-square">
+
+<img src="docs/screenshots/home-desktop.png" alt="Athari home page on desktop: headline, Explore Makers button, a date basket on a Sadu rug in the desert, then trending makers" width="100%">
+<br><sub>Home page. Photos on the home page are illustrative and AI-generated.</sub>
+
+[**Live demo**](https://khoirulabdulloh.github.io/Athari/) ·
+[**Try it in 3 steps**](#try-it-in-3-steps) ·
+[**Why Athari**](#why-athari) ·
+[**What works today**](#what-works-today) ·
+[**Honest status**](#honest-status) ·
+[**Quick start**](#quick-start)
 
 </div>
 
@@ -16,214 +30,108 @@ A simple QR-based web platform that connects the festival booth to the maker's w
 
 ## The problem
 
-Every festival season, large crowds travel to Al Dhafra for the Liwa Festival. They taste honey, buy dates, admire hand-woven crafts and take photos. Then the festival ends, the crowds leave, and so does most of the value.
+Every season, large crowds travel to Al Dhafra for the Liwa Festival. They taste honey, buy dates and admire hand-woven crafts. Then the festival ends and most of the value leaves with the crowds.
 
-The people behind these products are often micro-makers: beekeepers, date farmers, weavers, home cooks. Many of them are largely absent from mainstream food-delivery and marketplace apps, because of their small scale, their remote locations and the cost of platform fees. A visitor who loved a jar of sidr honey in January usually has no easy way to buy it again in March.
+The people behind these products are often micro-makers: beekeepers, date farmers, weavers, home cooks. Many are largely absent from mainstream delivery and marketplace apps, because of small scale, remote locations and platform fees. A visitor who loved a jar of sidr honey in January usually cannot buy it again in March.
 
-## What Athari is
-
-Athari is a lightweight web platform that needs no app install. A visitor scans a QR code at a maker's booth and meets the maker through their story. The maker is saved to the visitor's personal **My Pass**, so they can re-order a batch later from anywhere in the UAE, or follow an off-peak trail to visit the farm or workshop in person.
+## What Athari does
 
 | Moment | What happens |
 | --- | --- |
-| **At the festival** | Scan a booth QR code, meet the maker, save them to My Pass. |
-| **After the festival** | Re-order a batch from anywhere in the UAE: Abu Dhabi, Dubai, Al Ain or Al Dhafra. |
-| **Off-peak** | Follow short trails back to apiaries, farms and workshops, outside the busy season. |
-
-## Who it serves
-
-| Who | What they get |
-| --- | --- |
-| **Visitors** | The story behind what they bought, and an easy way to find and re-order it. |
-| **Makers** | A free, simple way to keep customers after the festival, and a guided path toward official licensing. |
-| **The region** | More of the visitor spending stays in Al Dhafra communities, and visits spread beyond peak events. |
-
-## Why not a delivery app?
-
-Food-delivery and marketplace apps are excellent for city restaurants and shops. This is true of the whole category, not of any one brand. Athari is not a replacement; it fills the gap these platforms leave for small, remote makers. This comparison is qualitative and general.
-
-| | Typical delivery / marketplace app | Athari |
-| --- | --- | --- |
-| **Built for** | Restaurants and larger vendors | Micro-makers working from home or farm |
-| **Story of the product** | Mostly a listing | Maker, village and origin story come first |
-| **Fees** | Platform fee structures made for larger volumes | No platform commission in this prototype; orders go to the maker |
-| **Remote locations** | Distance and low volume make joining hard | A printed QR code and a phone are enough to start |
-| **After a festival** | Not designed around events | Booth scan leads to later re-orders and trails |
-
-## How it works
-
-**For a visitor**
-1. Scan the QR code on a maker's booth (or use the demo scan).
-2. Read the maker's story and save them to **My Pass**.
-3. After the festival, add products to the order bag and send a re-order request, choosing the emirate for delivery.
-4. Explore the **Trail** page for off-peak routes that link makers and cultural stops.
-
-**For a maker**
-1. Fill in a short **Join as a Maker** form.
-2. Work through a friendly readiness checklist. It points toward the **Tajer Abu Dhabi / Mobdea** licence through **TAMM**, and **ADAFSA** food-safety awareness for honey, dates and food products.
-3. Submit a preview application. A printable booth QR code is generated for every maker profile.
-
-The checklist is guidance only. Makers should always confirm the current requirements on the official [TAMM](https://www.tamm.abudhabi) and [ADAFSA](https://www.adafsa.gov.abudhabi) portals.
+| **At the festival** | Scan a booth QR code, meet the maker, save them to **My Pass**. |
+| **After the festival** | Re-order a batch from anywhere in the UAE. |
+| **Off-peak** | Follow short **trails** back to apiaries, farms and workshops. |
 
 ## Try it in 3 steps
 
-1. Open the [live demo](https://khoirulabdulloh.github.io/Athari/) and press **Scan Booth QR (demo)**. A random maker opens and is saved to My Pass automatically.
-2. On the maker page, choose a product and press **Re-Order / Request Batch**, then **Review and request order**. Fill in a name, phone and emirate, and send the request. You get a confirmation with a reference number.
-3. Visit **Trail** for four off-peak routes, then **Join as a Maker** to try the onboarding form and checklist.
+1. Open the [live demo](https://khoirulabdulloh.github.io/Athari/) and press **Scan Booth QR (demo)**. A random sample maker opens and is saved to My Pass.
+2. On the maker page choose a product, press **Re-Order / Request Batch**, then send the request. You get a confirmation with a reference number.
+3. Open **Trail** for four off-peak routes, **Makers** to browse by category (including cafés), and **Join as a Maker** to see the onboarding checklist.
 
-## Screenshots
+Demo logins are on the [login page](https://khoirulabdulloh.github.io/Athari/#/login) (buyer, maker and admin).
 
-| Home (desktop) | Home (mobile) |
+## A tour
+
+| | |
 | --- | --- |
-| ![Home on desktop](docs/screenshots/home-desktop.png) | ![Home on mobile](docs/screenshots/home-mobile.png) |
+| <img src="docs/screenshots/home-mobile.png" alt="Home on a phone" width="260"><br>**Home.** Booth scan, trending makers and category cards. | <img src="docs/screenshots/home-mobile-ar.png" alt="Home in Arabic, right-to-left" width="260"><br>**Arabic.** Full right-to-left layout; the language choice is remembered. |
+| <img src="docs/screenshots/maker-mobile.png" alt="A maker page with story, products and reviews" width="260"><br>**Maker.** Story, products, reviews, map and re-order. | <img src="docs/screenshots/pass-mobile.png" alt="My Pass listing saved makers" width="260"><br>**My Pass.** Every maker the visitor saved, ready to re-order. |
+| <img src="docs/screenshots/qr-card-mobile.png" alt="Printable booth QR card" width="260"><br>**Booth QR.** A branded, printable A5 card for each maker. | <img src="docs/screenshots/rouie-maker-mobile.png" alt="An unclaimed café listing" width="260"><br>**Real listings.** Two real cafés, shown as unclaimed until the owner joins. |
 
-| Maker | My Pass | Trail |
-| --- | --- | --- |
-| ![Maker page](docs/screenshots/maker-mobile.png) | ![My Pass](docs/screenshots/pass-mobile.png) | ![Trail](docs/screenshots/trail-mobile.png) |
+![Makers directory with search, category filter and sort](docs/screenshots/makers-desktop.png)
 
-### Arabic (RTL)
+## Why Athari
 
-| Home (Arabic) | Maker (Arabic) |
+- **Made for micro-makers.** A printed QR code and a phone are enough to start. There is no platform commission in this prototype.
+- **Story first.** Each page leads with the maker, the village and the origin of the product, not just a listing.
+- **Not a delivery app.** Delivery and marketplace apps suit city restaurants and shops, and Athari does not replace them. It fills the gap for small, remote makers and for repeat purchases after an event. This is a general, qualitative comparison and names no brand.
+- **Bilingual.** English and Arabic with a real right-to-left layout, not a mirrored afterthought.
+- **Licensing guidance.** A friendly checklist points makers toward Tajer Abu Dhabi / Mobdea through TAMM and ADAFSA food-safety awareness. It is guidance only; makers must confirm current rules on the official portals.
+- **Careful with real businesses.** Real places appear only with a name, address and Google Maps link, labelled as unclaimed, and photos only with the owner's permission.
+
+## What works today
+
+| Area | Highlights |
 | --- | --- |
-| ![Home in Arabic](docs/screenshots/home-mobile-ar.png) | ![Maker page in Arabic](docs/screenshots/maker-mobile-ar.png) |
-
-The directory page (`/makers`) with search, category filter and sort:
-
-![Makers directory](docs/screenshots/makers-desktop.png)
-
-## Languages
-
-Athari is available in **English** and **Arabic** (Modern Standard Arabic, full right-to-left layout). Use the EN | العربية switch in the header. The choice is remembered in the browser, and the first visit follows the browser language. Numbers and prices use Western digits (0-9) in both languages.
-
-## Illustrative photos
-
-The portraits and cover photos shown for four sample makers are illustrative **AI-generated** portraits of **fictional** people. They do not show real makers. Replace them with real, consented photos before any real launch (see [`public/images/README.md`](public/images/README.md)). The other makers use illustrations. The two home hero photos (`hero-1.jpg`, `hero-2.jpg`) are also AI-generated illustrative scenes, mirrored so the subject sits away from the headline. The four home category cards use AI-generated illustrative photos (`public/images/categories/`).
-
-## Accounts and roles (demo)
-
-Athari has three account types. Everything runs in the browser: there is no server, and accounts live in `localStorage`.
-
-| Role | Can do |
-| --- | --- |
-| **Buyer** (`customer`) | Browse, save makers, fill the bag, and send order requests (only buyers can order). See each maker's status per order in *My orders*. |
-| **Maker** | Edit their profile (English and Arabic), manage products, upload a portrait and cover photo (resized in the browser), print the booth QR code, and confirm, fulfil or decline order requests that contain their products. A new maker profile is **pending** and hidden from the public until an admin approves it. |
-| **Admin** | Approve, reject or suspend makers, toggle the Verified badge, enable or disable users, see all orders, and reset the demo data. Admin accounts cannot be self-registered. |
-
-Public registration offers only Buyer or Maker. Guests can still browse, save makers and fill the bag; at "Request order" they are sent to log in and the bag is kept.
-
-**Demo accounts** (public, created on first load, shown on the login page):
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@athari.demo` | `AdminDemo#2024` |
-| Buyer | `buyer@athari.demo` | `BuyerDemo#2024` |
-| Maker (Liwa Sidr Apiary) | `maker@athari.demo` | `MakerDemo#2024` |
-
-**Honest limitation:** roles, users and orders are stored in the browser, so anyone with browser developer tools can edit them. This is a prototype of the flows, not real security. Passwords are hashed with PBKDF2 (SHA-256, random salt) and logins are throttled after 5 failures, but that only protects the demo from accidents. Do not enter a real password. Permission checks are written in the data layer (`src/data/repository.ts`) behind a small interface (`src/auth`), so a real backend can replace them.
-
-**Roadmap for accounts:** Supabase Auth with row-level security, email verification, and WhatsApp order handoff to the maker.
-
-### Accounts and roles gallery
-
-| Login | Register |
-| --- | --- |
-| ![Login](docs/screenshots/login-mobile.png) | ![Register](docs/screenshots/register-mobile.png) |
-
-| Buyer orders | Maker dashboard (Arabic) |
-| --- | --- |
-| ![Buyer orders](docs/screenshots/orders-customer-mobile.png) | ![Maker dashboard in Arabic](docs/screenshots/dashboard-maker-mobile-ar.png) |
-
-![Maker dashboard](docs/screenshots/dashboard-maker-desktop.png)
-
-![Admin dashboard](docs/screenshots/dashboard-admin-desktop.png)
-
-## Impact we are aiming for
-
-These are goals, not results.
-
-- More visitor spending staying with Al Dhafra makers after the festival is over.
-- Repeat customers for makers who today only sell in person, during peak events.
-- More visits to Al Dhafra outside the busy season, through the trails.
-- A smoother first step for home-based makers toward official licences and food-safety awareness.
+| **Discover** | Home, a makers directory with search, category filter (honey and dates, handicrafts, heritage food, cafés) and sort, and four off-peak trails. |
+| **QR** | Branded booth QR per maker, printable A5 card, PNG and SVG export. Decoded in headless tests with two decoders. See [`docs/signature-qr.md`](docs/signature-qr.md). |
+| **Buying** | Order bag, order request with emirate choice, My Pass, order status per maker. Orders are simulated. |
+| **Accounts** | Buyer, Maker and Admin roles with dashboards and an admin approval flow. Demo only. See [`docs/accounts-and-security.md`](docs/accounts-and-security.md). |
+| **Reviews and maps** | Star ratings, written reviews, one maker reply, admin moderation, click-to-load Google map and directions. See [`docs/reviews-and-maps.md`](docs/reviews-and-maps.md). |
+| **Languages** | English and Arabic with a self-hosted Arabic font (Tajawal) and Western digits in both. |
 
 ## Honest status
 
-Athari is a hackathon **prototype**.
+Athari is a hackathon **prototype**. What is real and what is not:
 
-- The sample makers, products, prices, routes and drive times are **fictional sample data**. The only real places are **Rouie** (Madinat Zayed) and **Redel Cafe** (Abu Dhabi): unclaimed listings with just a name, address and public Google Maps link. No photos, ratings or reviews were copied from Google.
-- Orders and payments are **simulated**. Nothing is charged, and nothing is sent to anyone.
-- Everything the visitor does is saved only in their own browser (local storage). There is no server or database.
-- Accounts, roles and the admin approval flow are a **demo** stored in the browser. They can be edited with developer tools and are not real security.
-- The "Verified maker" badge is a placeholder for a future verification flow.
-- Reviews, ratings and replies are stored in the browser too, so they are **not shared between visitors**. The seeded reviews are fictional, and locations of the sample makers are approximate.
-- GitHub Pages cannot send a `frame-ancestors` header, so other sites can frame this demo page. The risk is low because the demo has no sensitive actions and stores nothing on a server.
-- The embedded Google map could not be loaded in the test sandbox, so its loaded state was checked with a stub; the URL and attributes are verified.
+- **Sample data is fictional.** The sample makers, products, prices, routes, drive times and seeded reviews are invented. Portraits and covers of four sample makers, the home hero photos and the category photos are AI-generated illustrations.
+- **Two real places.** **Rouie** (Madinat Zayed) and **Redel Cafe** (Abu Dhabi) are listed as *unclaimed* with name, address, Google Maps link and photos supplied by their owner. No Google reviews, ratings or hours are copied.
+- **Orders and payments are simulated.** Nothing is charged or sent to anyone.
+- **No server.** Everything is saved in the visitor's own browser, so reviews and orders are not shared between visitors.
+- **Accounts are a demo.** Roles and passwords live in browser storage and can be edited with developer tools. Do not enter a real password.
+- **Not tested on real phone cameras.** QR codes were decoded in headless browsers only. Test a printed card with Android and iOS before the event.
+- **Checked on emulated phones**, not on a physical device: no horizontal overflow, no broken images and no console errors on 12 pages in English and Arabic.
 
-## Roadmap
+## Quick start
 
-- WhatsApp Business API: order requests handed to the maker, who confirms directly.
-- Real accounts: Supabase Auth with row-level security and email verification.
-- TAMM / ADAFSA verification partner flow for real "Verified Maker" status.
-- Real payment gateway.
-- Delivery partner options for cross-emirate orders.
-
-## Athari Signature QR
-
-Every maker booth gets its own branded QR code, drawn as flat SVG from a real, scannable QR symbol (not a decorative pattern).
-
-![Booth QR card, English](docs/screenshots/qr-card-mobile.png) ![Booth QR card, Arabic](docs/screenshots/qr-card-ar.png) ![Printed A5 card](docs/screenshots/qr-card-print.png)
-
-- **Look:** circular dots for isolated modules, adjacent modules joined into smooth rounded shapes, rounded-square finder frames with a terracotta "desert sun" centre, and the Athari mark at the centre. No shadows or gradients.
-- **Colours:** modules and finder frames `#304A3A`, finder centre `#B96943`, background `#FAF7F0`, text `#21352A`, card border `#D8B88A` (one file: `src/lib/brandColors.ts`).
-- **Reliability:** error correction level H, a 4-module quiet zone on every side, finder, timing and format modules kept, and a small logo plate (at most 4.5% of the symbol) in the centre.
-- **Dynamic:** nothing is a stored image. `makerUrl(id)` in `src/lib/urls.ts` builds the profile link from the real maker id and the current site address, and the `AthariQr` component draws it at render time. `landingUrl()` gives the general landing-page code (admin dashboard, "Landing page QR").
-- **Print and export:** the QR dialog prints only the booth card (A5 portrait, exact colours) and downloads the QR alone as PNG (1600 px) or SVG (logo embedded, opens standalone). A sample is in `docs/brand/signature-qr-sample.svg`.
-- **Tested by decoding:** the rendered codes were decoded in a headless browser with ZXing-C++ and jsQR for all six sample makers, a very long maker id and the landing link, in English and Arabic, at 120 to 1000 px, rotated 10 degrees and slightly blurred.
-- **Print size:** decoding worked from renders about 80 to 120 px wide, so print the QR itself at least 3 cm wide, ideally 4 cm or more for booth posters and laminated surfaces (the A5 card prints it at about 7 cm).
-- **Accepted trade-off:** the logo plate can cover the central alignment pattern (seen in versions 7 and 8). Error correction H and the other alignment patterns remain, and every tested code still decoded.
-- **Not tested on phones:** Android and iOS camera apps were not tested here. Test a printed card with both before the event.
-
-## Reviews and maps
-
-![Maker reviews](docs/screenshots/maker-reviews-mobile.png) ![Arabic reviews](docs/screenshots/reviews-ar.png) ![Maker location card](docs/screenshots/maker-map-before-click-mobile.png) ![Admin reviews](docs/screenshots/admin-reviews-desktop.png)
-
-- **Reviews:** buyers rate a maker from 1 to 5 stars and write 10 to 600 characters. One review per buyer per maker (posting again edits it). The "Verified order" badge is computed every time the review is shown, from the author's current orders: it appears while the maker has confirmed or fulfilled that buyer's order, with no need to re-save the review. Sample reviews never get it. Makers can reply once to each review, and admins can hide, show again or delete any review. Makers cannot review themselves. Average rating, a 5-bar breakdown and a "Top rated" sort are shown. These rules are enforced in `src/data/reviews.ts`, not only in the UI.
-- **Sample reviews are fictional:** the seeded reviews and reviewers are invented, labelled "Sample review", and are not real customers or real opinions. No ratings markup (schema.org) is published.
-- **Maps:** each maker page has a Location card with "Open in Google Maps", "Get directions" and a **click-to-load** embedded map. Nothing is requested from Google until the visitor presses "Show map". No API key is needed. The sample makers use approximate town-level points, marked as such.
-- **Real businesses:** apart from the two unclaimed listings below, real businesses are not copied into Athari. They register themselves, upload their own photos, set their exact location in the dashboard and may paste their own Google Maps listing link, so customers read the genuine Google reviews there.
-- **Unclaimed listings:** Rouie (Madinat Zayed) and Redel Cafe (Abu Dhabi) are real entries in the makers directory (category "Cafés & Coffee Shops"), marked "Unclaimed listing". Only the public name, address and Google Maps share link are used; photos, hours, menus and reviews are not copied (they belong to Google and the owners), so there are no products, no Athari reviews, no orders and no Verified badge. The button "View photos and reviews on Google" opens the share link, and "Claim this listing" leads to `/register?role=maker`; the owner then adds products, photos and hours, and an admin approves. Only an admin can edit an unclaimed listing. Rouie is also a stop on the Heritage Crafts Trail. Screenshots: `docs/screenshots/unclaimed-makers-mobile.png`, `rouie-maker-mobile.png`, `rouie-maker-ar.png`.
-- **Moderation rules:** an author cannot delete or re-post a review that an admin hid (editing keeps it hidden, and the author is told it is hidden by moderation). If the author edits a review after the maker replied, the reply stays and a small note says so. Makers can reply only to visible reviews while their own profile is approved. Author names, review text and replies are stripped of control, zero-width and bidi-control characters, and the 10-character minimum is measured after cleaning.
-- **Safe links:** map URLs are built only from validated coordinates. A listing link must be https and is accepted only as `google.com`, `www.google.com` or `maps.google.com` under `/maps` (My Maps `/maps/d/`, redirectors such as `/url?q=`, encoded slashes, dot segments and `http` values in query parameters are rejected), `goo.gl/maps`, or a single `maps.app.goo.gl/<code>`. Tracking parameters and fragments are dropped when it is stored. The Content-Security-Policy allows framing only `maps.google.com` and `www.google.com`.
-
-## Brand
-
-The mark combines the letter A with a winding path and a terracotta sun, in the Palm Green and Terracotta of Al Dhafra's oases and dunes.
-
-| Colour | Hex |
-| --- | --- |
-| Palm Green (primary) | `#304A3A` |
-| Terracotta (accent) | `#B96943` |
-| Ivory (background) | `#FAF7F0` |
-| Desert Sand | `#D8B88A` |
-| Ink (text) | `#21352A` |
-| Soft Green | `#E6EDE5` |
-| Muted Text | `#617066` |
-| Border | `#DFE3DA` |
-
-See [`docs/brand/colour-palette.png`](docs/brand/colour-palette.png) and [`docs/brand/logo-original.png`](docs/brand/logo-original.png).
-
-## For developers
+Requires Node.js 22 or newer.
 
 ```bash
+git clone https://github.com/khoirulabdulloh/Athari.git
+cd Athari
 npm install
 npm run dev       # local development
 npm run build     # type-check and production build into dist/
 npm run preview   # serve the production build
 ```
 
-- **Stack:** Vite, React, TypeScript, Tailwind CSS v4, React Router (hash routing), lucide-react, `qrcode` (encoding only; the branded drawing is our own SVG renderer).
-- **Deploy:** GitHub Pages. Build, then publish `dist/`. Hash routing and a relative base mean no extra configuration.
-- **QR codes:** each QR encodes the current origin and path. Print booth QR codes from the deployed URL, never from `localhost`.
-- **Release and repo settings:** `bash scripts/github-setup.sh` creates the tag, release and "About" settings with the GitHub CLI. Release history is in [`CHANGELOG.md`](CHANGELOG.md).
-- **Languages:** dictionaries are in `src/i18n/en.ts` and `src/i18n/ar.ts` (a missing Arabic key is a TypeScript error). Data content uses `LocalizedText` (`{ en, ar }`). Arabic font: Tajawal (weights 400, 500, 700, arabic subset) is bundled through `@fontsource/tajawal` and self-hosted, so the CSP needs no font host.
-- **Real photos (optional):** see [`public/images/README.md`](public/images/README.md).
+Print booth QR codes from the deployed address, never from `localhost`: each code encodes the current site address.
+
+## Architecture
+
+| Layer | Where | Responsibility |
+| --- | --- | --- |
+| Pages and components | `src/pages`, `src/components` | Screens, dashboards, QR card, reviews, map card |
+| Data and rules | `src/data` (`repository.ts`, `reviews.ts`) | Makers, orders and reviews, with all permission checks |
+| Auth (demo) | `src/auth` | Accounts, roles, login throttle, route guards |
+| i18n | `src/i18n` | English and Arabic dictionaries (a missing Arabic key fails the build) |
+| QR | `src/lib` | Branded SVG renderer over the `qrcode` matrix, URL builders |
+
+Stack: Vite, React, TypeScript, Tailwind CSS v4, React Router (hash routing), lucide-react. Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
+
+## Roadmap
+
+- WhatsApp Business hand-off of order requests to the maker.
+- Real accounts: Supabase Auth with row-level security and email verification.
+- A verified "claim this listing" flow, and TAMM / ADAFSA verification for real "Verified Maker" status.
+- A payment gateway and delivery-partner options for cross-emirate orders.
+
+These are plans, not results. Impact goals (more visitor spending staying in Al Dhafra, repeat customers, off-peak visits) are what we are aiming for, not measured outcomes.
+
+## Brand
+
+Palm Green `#304A3A`, Terracotta `#B96943`, Ivory `#FAF7F0`, Desert Sand `#D8B88A`, Ink `#21352A`. See [`docs/brand/`](docs/brand/).
+
+## License and credits
+
+[MIT](LICENSE). Release history is in [`CHANGELOG.md`](CHANGELOG.md). Photo notes: [`public/images/README.md`](public/images/README.md). Arabic font: Tajawal, bundled through `@fontsource/tajawal`.
