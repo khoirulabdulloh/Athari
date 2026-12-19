@@ -6,16 +6,16 @@ Everything below can be checked in this repository or on the live demo. Where so
 
 | | |
 | --- | --- |
-| **Live demo** | https://khoirulabdulloh.github.io/Athari/ (open on a phone; no install, no sign-up needed) |
+| **Live demo** | https://khoirulabdulloh.github.io/Athari/ (open on a phone; no install; no sign-up needed to browse, a demo login is needed to send an order request) |
 | **Demo logins** | Shown on the [login page](https://khoirulabdulloh.github.io/Athari/#/login): buyer, maker and admin |
 | **Source** | `src/`, built with Vite, React and TypeScript |
-| **History** | 23 commits over two days (18-19 December 2026): [commit list](https://github.com/khoirulabdulloh/Athari/commits/main). Each step (MVP, brand, languages, roles, QR, reviews and maps, hardening) is its own commit. |
+| **History** | More than 20 commits over two days (18-19 December 2026): [commit list](https://github.com/khoirulabdulloh/Athari/commits/main). Commits are grouped by feature (MVP, brand, languages and roles, QR, reviews and maps, hardening, docs). |
 | **Hardware** | None. This is a software-only MVP. |
 
 ## 1. What to try (3 minutes)
 
 1. Open the demo and press **Scan Booth QR (demo)**. A sample maker opens and is saved to **My Pass**.
-2. Open a maker, choose a product, send a **re-order request**. You get a reference number.
+2. Open a maker and press **Re-Order / Request Batch** (adds to your bag), open **My Pass**, press **Review and request order**, and log in as the demo buyer (see the login page). Fill in the form and send the request.
 3. Switch to **العربية** (header). The whole layout flips to right-to-left.
 4. Open **Makers**, then the **Cafés & Coffee Shops** filter: two real places, shown as *unclaimed listings*.
 5. Log in as the **maker** or **admin** (see the login page) to see the dashboards and the approval flow.
@@ -53,7 +53,7 @@ npm run build     # type-check and production build into dist/
 npm run preview   # serve the production build
 ```
 
-Node.js 22. The quick start was run from a fresh clone and the build passes. There is no automated test suite; checks were done with headless-browser scripts (see section 6).
+Node.js 22 or newer. The quick start was run from a fresh clone and the build passes. There is no automated test suite; checks were done with headless-browser scripts (see section 6).
 
 | Topic | Where |
 | --- | --- |
@@ -83,20 +83,21 @@ More detail: [`docs/signature-qr.md`](docs/signature-qr.md), [`docs/reviews-and-
 | Part | Status |
 | --- | --- |
 | Live website, routing, English/Arabic, RTL layout | **Real** and deployed |
-| QR codes and the printable booth card (PNG, SVG, print) | **Real**: they encode the real page address and decode in tests |
+| QR codes and the printable booth card (PNG, SVG, print) | **Real**: they encode the real page address and decode in most of our software tests (see section 6) |
 | Google Maps buttons and the click-to-load map | **Real** links to Google Maps |
 | Rouie and Redel Cafe listings | **Real places**: name, address, Maps link; photos supplied by their owner. No Google reviews, ratings or hours copied. |
 | Accounts, roles, admin approval | **Demo**: stored in the browser; password hashing and login throttling exist, but a user with developer tools can edit anything. Not real security. |
 | Orders and payments | **Simulated**: nothing is charged and nothing is sent to anyone |
 | Makers, products, prices, routes, drive times | **Fictional sample data** |
 | Reviews and ratings | **Sample data** plus anything you add yourself in your browser; not shared between visitors |
+| "Verified maker (sample)" badge | **Placeholder label** on sample makers for a future verification flow; not a real verification. (Separate from the "Verified order" badge on reviews.) |
 | Maker portraits, covers, hero and category photos | **AI-generated illustrations**, labelled as such |
 | WhatsApp hand-off, real accounts, payments, delivery | **Not built**: see the roadmap in the [README](README.md#roadmap) |
 
 ## 6. Evidence and limits
 
-- **QR decoding:** rendered codes decoded in a headless browser with two decoders (ZXing-C++ and jsQR): 48 of 48 test renders for the sample makers and landing code, in English and Arabic, at several sizes, rotated and slightly blurred. **Not tested with real phone cameras.** Details: [`docs/signature-qr.md`](docs/signature-qr.md).
-- **Review rounds:** after each major step, an independent automated review (functional QC and a security review, both run by AI agents, not a third-party audit) checked the code and the live site. The last round found one layout bug on phones, which was fixed and re-measured. No critical or high security findings were reported.
-- **Phones:** checked on emulated Pixel 7 and iPhone 13 profiles in English and Arabic over 12 pages: no horizontal overflow, no broken images, no console errors, no requests to other hosts on load. **Not checked on a physical phone.**
-- **Dependencies:** `npm audit --omit=dev` reported 0 vulnerabilities at the last check.
+- **QR decoding:** decoding is scale-dependent. In a re-check on 19 December 2026 with jsQR on the live build, five sample makers decoded at most render sizes, but a few combinations failed (for example the Sadu Circle code at about 200 px, and the Khalas Farm code at about 550 px); OpenCV also failed on one Sadu render. Earlier internal tests with ZXing-C++ and jsQR passed, but those scripts are not in this repository. Treat the codes as scannable when printed at 4 cm or larger, and test a printed card with real phones before relying on it. Details: [`docs/signature-qr.md`](docs/signature-qr.md).
+- **Review rounds (self-reported, not reproducible from the repo):** after each major step, an automated review by AI agents (functional QC and a security review; not a third-party audit) checked the code and the live site. The last round found one layout bug on phones, which was fixed and re-measured, and reported no critical or high security findings.
+- **Phones (self-reported):** checked on emulated Pixel 7 and iPhone 13 profiles in English and Arabic over 12 pages: no horizontal overflow, no broken images, no console errors, no requests to other hosts on load. **Not checked on a physical phone.**
+- **Dependencies:** `npm audit --omit=dev` reported 0 vulnerabilities on 19 December 2026 (re-run it to check today).
 - **Licence:** MIT.

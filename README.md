@@ -46,7 +46,7 @@ The people behind these products are often micro-makers: beekeepers, date farmer
 ## Try it in 3 steps
 
 1. Open the [live demo](https://khoirulabdulloh.github.io/Athari/) and press **Scan Booth QR (demo)**. A random sample maker opens and is saved to My Pass.
-2. On the maker page choose a product, press **Re-Order / Request Batch**, then send the request. You get a confirmation with a reference number.
+2. On the maker page press **Re-Order / Request Batch** (it adds the product to your bag), open **My Pass**, press **Review and request order**, and log in as the demo buyer (accounts are on the login page). Fill in the form and send the request.
 3. Open **Trail** for four off-peak routes, **Makers** to browse by category (including cafés), and **Join as a Maker** to see the onboarding checklist.
 
 Demo logins are on the [login page](https://khoirulabdulloh.github.io/Athari/#/login) (buyer, maker and admin).
@@ -75,7 +75,7 @@ Demo logins are on the [login page](https://khoirulabdulloh.github.io/Athari/#/l
 | Area | Highlights |
 | --- | --- |
 | **Discover** | Home, a makers directory with search, category filter (honey and dates, handicrafts, heritage food, cafés) and sort, and four off-peak trails. |
-| **QR** | Branded booth QR per maker, printable A5 card, PNG and SVG export. Decoded in headless tests with two decoders. See [`docs/signature-qr.md`](docs/signature-qr.md). |
+| **QR** | Branded booth QR per maker, printable A5 card, PNG and SVG export. Decoding depends on render size (internal tests, scripts not in the repo). See [`docs/signature-qr.md`](docs/signature-qr.md). |
 | **Buying** | Order bag, order request with emirate choice, My Pass, order status per maker. Orders are simulated. |
 | **Accounts** | Buyer, Maker and Admin roles with dashboards and an admin approval flow. Demo only. See [`docs/accounts-and-security.md`](docs/accounts-and-security.md). |
 | **Reviews and maps** | Star ratings, written reviews, one maker reply, admin moderation, click-to-load Google map and directions. See [`docs/reviews-and-maps.md`](docs/reviews-and-maps.md). |
@@ -90,7 +90,7 @@ Athari is a hackathon **prototype**. What is real and what is not:
 - **Orders and payments are simulated.** Nothing is charged or sent to anyone.
 - **No server.** Everything is saved in the visitor's own browser, so reviews and orders are not shared between visitors.
 - **Accounts are a demo.** Roles and passwords live in browser storage and can be edited with developer tools. Do not enter a real password.
-- **Not tested on real phone cameras.** QR codes were decoded in headless browsers only. Test a printed card with Android and iOS before the event.
+- **Not tested on real phone cameras.** QR codes were checked with software decoders only, and some sizes failed (see `JUDGES.md`, section 6). Test a printed card with Android and iOS before the event.
 - **Checked on emulated phones**, not on a physical device: no horizontal overflow, no broken images and no console errors on 12 pages in English and Arabic.
 
 ## Quick start
