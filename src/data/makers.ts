@@ -250,8 +250,8 @@ export const seedMakers: Maker[] = [
     tagline: { en: 'Local business in Madinat Zayed', ar: 'نشاط محلي في مدينة زايد' },
     story: [
       {
-        en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products, photos and hours are not shown yet.',
-        ar: 'مدرجة من رابط عام على خرائط Google. لم ينضم المالك إلى أثري بعد، لذلك لا تُعرض المنتجات والصور وساعات العمل حاليًا.',
+        en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products and hours are not shown yet. Photos are shared by the owner.',
+        ar: 'مدرجة من رابط عام على خرائط Google. لم ينضم المالك إلى أثري بعد، لذلك لا تُعرض المنتجات وساعات العمل حاليًا. الصور مشاركة من المالك.',
       },
     ],
     timeline: [],
@@ -259,6 +259,9 @@ export const seedMakers: Maker[] = [
     status: 'approved',
     listing: 'unclaimed',
     accent: '#8e4a2b',
+    portrait: 'rouie-madinat-zayed-portrait.jpg',
+    cover: 'rouie-madinat-zayed-cover.jpg',
+    photoCredit: { en: 'Photos: Rouie, used with the owner’s permission. Illustrative.', ar: 'الصور: Rouie، مستخدمة بإذن المالك. للتوضيح فقط.' },
     products: [],
     location: { address: { en: '206 Saif Bin Musa Al Hameli St, Madinat Zayed, Commercial Area, Abu Dhabi', ar: '206 Saif Bin Musa Al Hameli St, Madinat Zayed, Commercial Area, Abu Dhabi' }, approximate: false },
     googleMapsUrl: 'https://maps.app.goo.gl/B1sSaupcxJ3SCDfz6',
