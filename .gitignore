@@ -2,3 +2,5 @@ node_modules
 dist
 *.local
 .DS_Store
+scripts/qr-check/out/
+scripts/qr-check/node_modules/

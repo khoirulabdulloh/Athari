@@ -19,9 +19,9 @@ export function encodeMatrix(text: string): QrMatrix {
   return { size: modules.size, get: (r, c) => modules.get(r, c) === 1 }
 }
 
-/** Odd plate side in modules: about 19% of the symbol width, never above 21% of the width or 4.5% of the area. */
+/** Odd plate side in modules: about 15% of the symbol width (7 modules for versions 7 and 8), never above 21% of the width or 4.5% of the area. */
 export function plateSide(size: number): number {
-  let n = 2 * Math.floor((size * 0.19) / 2) + 1
+  let n = 2 * Math.floor((size * 0.15) / 2) + 1
   while (n > 1 && (n / size > 0.21 || (n * n) / (size * size) > 0.045)) n -= 2
   return n
 }
@@ -73,9 +73,10 @@ export interface QrGeometry {
 }
 
 const FILLET = 0.3
-// Finder frame corner radii (outer 7x7, inner 5x5). Larger radii stop OpenCV from detecting the finders.
-const FRAME_R = 1.2
-const HOLE_R = 0.6
+// Finder frame corner radii (outer 7x7, inner 5x5). Decoders disagree: larger radii help jsQR but stop OpenCV from
+// detecting the finders; smaller ones do the opposite. 0.8 / 0.4 balances them (ZXing-C++ read every size either way).
+const FRAME_R = 0.8
+const HOLE_R = 0.4
 const PLATE_PAD = 0.6
 
 export function buildGeometry(m: QrMatrix): QrGeometry {

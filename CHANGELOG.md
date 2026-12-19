@@ -4,7 +4,11 @@ All notable changes to Athari are recorded here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Changed
+- QR geometry tuned after measurement: logo plate 7 modules (was 9) and finder corner radius 0.8 (was 1.2), so OpenCV reads many more renders (39 to 133 of 252); jsQR reads fewer (233 to 202); ZXing-C++ unchanged (252 of 252).
+
 ### Added
+- `scripts/qr-check`: repeatable QR decode check (jsQR, OpenCV, ZXing-C++) over sample makers and sizes.
 - MIT `LICENSE`. README rewritten for judges; detailed notes moved to `docs/signature-qr.md`, `docs/reviews-and-maps.md` and `docs/accounts-and-security.md`.
 - Illustrative AI-generated photos: home hero (crossfade), category cards, Ghayathi Palm Weavers; owner-supplied photos for Rouie and Redel Cafe.
 - Home categories scroll sideways on phones.
