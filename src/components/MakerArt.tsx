@@ -51,11 +51,11 @@ export default function MakerArt({ accent, category, seed, initial, className = 
             <path d="M30 40 q-8 -14 0 -26 M55 40 q-8 -14 0 -26 M80 40 q-8 -14 0 -26" fill="none" strokeLinecap="round" />
           </>
         )}
-        {category === 'local-business' && (
+        {category === 'cafes' && (
           <>
-            <path d="M6 44 H104 V104 H6Z" />
-            <path d="M0 44 L12 18 H98 L110 44Z" fill={accent} />
-            <path d="M37 104 V68 H73 V104" fill="none" strokeLinecap="round" />
+            <path d="M12 46 H84 V74 Q84 104 48 104 Q12 104 12 74Z" />
+            <path d="M84 54 H94 Q104 54 104 66 Q104 80 88 80" fill="none" strokeLinecap="round" />
+            <path d="M32 36 q-7 -9 0 -18 M50 36 q-7 -9 0 -18 M68 36 q-7 -9 0 -18" fill="none" strokeLinecap="round" />
           </>
         )}
       </g>

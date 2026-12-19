@@ -33,7 +33,7 @@ export const subscribe = (fn: () => void) => {
 }
 
 const isLocalized = (v: unknown): v is LocalizedText => isObject(v) && typeof v.en === 'string' && typeof v.ar === 'string'
-const CATEGORIES: Category[] = ['honey-dates', 'handicrafts', 'heritage-food', 'local-business']
+const CATEGORIES: Category[] = ['honey-dates', 'handicrafts', 'heritage-food', 'cafes']
 const MAKER_STATUSES: MakerStatus[] = ['approved', 'pending', 'rejected', 'suspended']
 const optionalString = (v: unknown) => v === undefined || typeof v === 'string'
 

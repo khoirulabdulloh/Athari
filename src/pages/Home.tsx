@@ -21,7 +21,7 @@ const reasons = [
 ] as const
 
 // Which sample maker lends its illustration to each category card.
-const categoryArt = { 'honey-dates': 'sidr-honey-liwa', handicrafts: 'sadu-weaving-madinat-zayed', 'heritage-food': 'regag-bread-sila' } as const
+const categoryArt = { 'honey-dates': 'sidr-honey-liwa', handicrafts: 'sadu-weaving-madinat-zayed', 'heritage-food': 'regag-bread-sila', cafes: 'rouie-madinat-zayed' } as const
 
 function TrendingCard({ maker, featured }: { maker: Maker; featured: boolean }) {
   const { isSaved, toggleSaved } = useStore()
@@ -138,19 +138,19 @@ export default function Home() {
             <QrCode size={18} aria-hidden="true" /> {t('cat.strip')}
           </p>
         </div>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
           {categories.filter((c): c is typeof c & { id: keyof typeof categoryArt } => c.id in categoryArt).map((c) => {
             const m = seedMakers.find((x) => x.id === categoryArt[c.id])
             return (
-              <li key={c.id}>
+              <li key={c.id} className="w-[62%] shrink-0 snap-start sm:w-[36%] md:w-auto">
                 <Link
                   to={`/makers?category=${c.id}`}
-                  className="grid w-full grid-cols-[40%_1fr] overflow-hidden rounded-2xl border border-line bg-white text-start shadow-sm hover:shadow-md"
+                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white text-start shadow-sm hover:shadow-md"
                 >
-                  {m && <MakerArt accent={m.accent} category={c.id} seed={`cat-${c.id}`} className="h-full min-h-32" />}
-                  <span className="flex flex-col justify-between gap-2 p-4">
+                  {m && <MakerArt accent={m.accent} category={c.id} seed={`cat-${c.id}`} className="h-28 w-full" />}
+                  <span className="flex flex-1 flex-col justify-between gap-2 p-4">
                     <span>
-                      <span className="block font-display text-lg font-bold">{tr(c.label)}</span>
+                      <span className="block font-display text-lg font-bold leading-snug">{tr(c.label)}</span>
                       <span className="mt-1 block text-[13px] text-ink-soft">{tr(c.blurb)}</span>
                     </span>
                     <ArrowRight size={20} className="text-palm-700 rtl:-scale-x-100" aria-hidden="true" />

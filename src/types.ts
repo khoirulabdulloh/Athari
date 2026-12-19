@@ -6,7 +6,7 @@ export interface LocalizedText {
   ar: string
 }
 
-export type Category = 'honey-dates' | 'handicrafts' | 'heritage-food' | 'local-business'
+export type Category = 'honey-dates' | 'handicrafts' | 'heritage-food' | 'cafes'
 
 export interface CategoryInfo {
   id: Category

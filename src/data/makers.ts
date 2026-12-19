@@ -20,9 +20,9 @@ export const categories: CategoryInfo[] = [
     blurb: { en: 'Al Dhafra\u2019s traditional recipes and local specialties.', ar: 'وصفات الظفرة التقليدية وأطباقها المحلية المميزة.' },
   },
   {
-    id: 'local-business',
-    label: { en: 'Local shops & caf\u00e9s', ar: 'متاجر ومقاهٍ محلية' },
-    blurb: { en: 'Local businesses listed from public Google Maps links.', ar: 'أنشطة محلية مدرجة من روابط عامة على خرائط Google.' },
+    id: 'cafes',
+    label: { en: 'Caf\u00e9s & Coffee Shops', ar: 'المقاهي ومحامص القهوة' },
+    blurb: { en: 'Local caf\u00e9s and specialty coffee spots in Al Dhafra.', ar: 'مقاهٍ محلية وأماكن للقهوة المختصة في الظفرة.' },
   },
 ]
 
@@ -246,8 +246,8 @@ export const seedMakers: Maker[] = [
     id: 'rouie-madinat-zayed',
     name: { en: 'Rouie', ar: 'Rouie' },
     area: { en: 'Madinat Zayed', ar: 'مدينة زايد' },
-    category: 'local-business',
-    tagline: { en: 'Local business in Madinat Zayed', ar: 'نشاط محلي في مدينة زايد' },
+    category: 'cafes',
+    tagline: { en: 'Specialty coffee in Madinat Zayed', ar: 'قهوة مختصة في مدينة زايد' },
     story: [
       {
         en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products and hours are not shown yet. Photos are shared by the owner.',
@@ -271,8 +271,8 @@ export const seedMakers: Maker[] = [
     id: 'redel-cafe-abu-dhabi',
     name: { en: 'Redel Cafe', ar: 'Redel Cafe' },
     area: { en: 'Abu Dhabi', ar: 'أبوظبي' },
-    category: 'local-business',
-    tagline: { en: 'Local business in Abu Dhabi', ar: 'نشاط محلي في أبوظبي' },
+    category: 'cafes',
+    tagline: { en: 'Specialty coffee in Abu Dhabi', ar: 'قهوة مختصة في أبوظبي' },
     story: [
       {
         en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products and hours are not shown yet. Photos are shared by the owner.',
