@@ -166,6 +166,8 @@ export const seedMakers: Maker[] = [
     verified: false,
     status: 'approved',
     accent: '#4f6b4a',
+    portrait: 'palm-craft-ghayathi-portrait.jpg',
+    cover: 'palm-craft-ghayathi-cover.jpg',
     location: { lat: 23.843, lng: 52.81, address: { en: 'Ghayathi area, Al Dhafra (approximate sample location)', ar: 'منطقة غياثي، الظفرة (موقع تقريبي للعيّنة)' }, approximate: true },
     products: [
       { id: 'basket-m', name: { en: 'Khoos basket', ar: 'سلة من الخوص' }, unit: { en: 'medium', ar: 'وسط' }, priceAed: 95, description: { en: 'Sturdy storage basket with handles.', ar: 'سلة تخزين متينة بمقبضين.' } },
