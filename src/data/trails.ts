@@ -1,7 +1,5 @@
 import type { Trail } from '../types'
-import { outlets } from './outlets'
 
-const rouie = outlets[0]
 
 // Sample routes for demo purposes. Drive times are rough estimates, not navigation advice.
 export const trails: Trail[] = [
@@ -47,7 +45,7 @@ export const trails: Trail[] = [
     stops: [
       { kind: 'maker', makerId: 'sadu-weaving-madinat-zayed', note: { en: 'Watch sadu weaving', ar: 'شاهد نسج السدو' } },
       { kind: 'place', name: { en: 'Madinat Zayed souq', ar: 'سوق مدينة زايد' }, note: { en: 'Coffee and local shops', ar: 'قهوة ومحلات محلية' } },
-      ...(rouie ? [{ kind: 'place' as const, name: { en: rouie.name, ar: rouie.name }, note: { en: 'Local stop in Madinat Zayed, listed from Google Maps', ar: 'محطة محلية في مدينة زايد، مدرجة من خرائط Google' }, mapsUrl: rouie.googleMapsUrl }] : []),
+      { kind: 'maker', makerId: 'rouie-madinat-zayed', note: { en: 'Local stop in Madinat Zayed, listed from Google Maps', ar: 'محطة محلية في مدينة زايد، مدرجة من خرائط Google' } },
       { kind: 'maker', makerId: 'regag-bread-sila', note: { en: 'Regag cooking and spice stop', ar: 'محطة لطهي الرقاق والبهارات' } },
     ],
   },

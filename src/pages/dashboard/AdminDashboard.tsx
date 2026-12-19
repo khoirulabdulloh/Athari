@@ -138,7 +138,7 @@ export default function AdminDashboard() {
           empty={t('dash.admin.none')}
           columns={[
             { header: t('dash.admin.col.maker'), primary: true, cell: (m) => <Link to={`/maker/${m.id}`} className="font-semibold text-palm-800 underline">{tr(m.name)}</Link> },
-            { header: t('dash.admin.col.owner'), cell: (m) => tr(m.owner) || '-' },
+            { header: t('dash.admin.col.owner'), cell: (m) => (m.listing === 'unclaimed' ? t('listing.unclaimed') : m.owner ? tr(m.owner) : '-') },
             { header: t('dash.admin.col.area'), cell: (m) => tr(m.area) },
             { header: t('dash.admin.col.status'), cell: (m) => <MakerStatusBadge status={m.status} /> },
             { header: t('dash.admin.col.verified'), cell: (m) => (m.verified ? t('common.yes') : t('common.no')) },

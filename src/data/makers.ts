@@ -19,6 +19,11 @@ export const categories: CategoryInfo[] = [
     label: { en: 'Heritage Food', ar: 'الأطعمة التراثية' },
     blurb: { en: 'Al Dhafra\u2019s traditional recipes and local specialties.', ar: 'وصفات الظفرة التقليدية وأطباقها المحلية المميزة.' },
   },
+  {
+    id: 'local-business',
+    label: { en: 'Local shops & caf\u00e9s', ar: 'متاجر ومقاهٍ محلية' },
+    blurb: { en: 'Local businesses listed from public Google Maps links.', ar: 'أنشطة محلية مدرجة من روابط عامة على خرائط Google.' },
+  },
 ]
 
 export const allLabel = { en: 'All', ar: 'الكل' }
@@ -233,5 +238,49 @@ export const seedMakers: Maker[] = [
       { id: 'loomi', name: { en: 'Dried limes (loomi)', ar: 'ليمون مجفف (لومي)' }, unit: { en: '150 g bag', ar: 'كيس 150 غ' }, priceAed: 18, description: { en: 'For stews and tea.', ar: 'للطبخات والشاي.' } },
       { id: 'tea-set', name: { en: 'Karak tea spice', ar: 'بهارات شاي كرك' }, unit: { en: '80 g pouch', ar: 'كيس 80 غ' }, priceAed: 22, description: { en: 'Cardamom, ginger and saffron blend.', ar: 'خلطة الهيل والزنجبيل والزعفران.' } },
     ],
+  },
+  {
+    // REAL place, listed only with its public name, address and Google Maps link. Nothing else is copied or invented.
+    id: 'rouie-madinat-zayed',
+    name: { en: 'Rouie', ar: 'Rouie' },
+    area: { en: 'Madinat Zayed', ar: 'مدينة زايد' },
+    category: 'local-business',
+    tagline: { en: 'Local business in Madinat Zayed', ar: 'نشاط محلي في مدينة زايد' },
+    story: [
+      {
+        en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products, photos and hours are not shown yet.',
+        ar: 'مدرجة من رابط عام على خرائط Google. لم ينضم المالك إلى أثري بعد، لذلك لا تُعرض المنتجات والصور وساعات العمل حاليًا.',
+      },
+    ],
+    timeline: [],
+    verified: false,
+    status: 'approved',
+    listing: 'unclaimed',
+    accent: '#8e4a2b',
+    products: [],
+    location: { address: { en: '206 Saif Bin Musa Al Hameli St, Madinat Zayed, Commercial Area, Abu Dhabi', ar: '206 Saif Bin Musa Al Hameli St, Madinat Zayed, Commercial Area, Abu Dhabi' }, approximate: false },
+    googleMapsUrl: 'https://maps.app.goo.gl/B1sSaupcxJ3SCDfz6',
+  },
+  {
+    // REAL place, listed only with its public name, address and Google Maps link. Nothing else is copied or invented.
+    id: 'redel-cafe-abu-dhabi',
+    name: { en: 'Redel Cafe', ar: 'Redel Cafe' },
+    area: { en: 'Abu Dhabi', ar: 'أبوظبي' },
+    category: 'local-business',
+    tagline: { en: 'Local business in Abu Dhabi', ar: 'نشاط محلي في أبوظبي' },
+    story: [
+      {
+        en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products, photos and hours are not shown yet.',
+        ar: 'مدرجة من رابط عام على خرائط Google. لم ينضم المالك إلى أثري بعد، لذلك لا تُعرض المنتجات والصور وساعات العمل حاليًا.',
+      },
+    ],
+    timeline: [],
+    verified: false,
+    status: 'approved',
+    listing: 'unclaimed',
+    accent: '#3f5f4c',
+    products: [],
+    location: { address: { en: 'Unnamed Road, Abu Dhabi', ar: 'طريق غير مسمّى، أبوظبي' }, approximate: false },
+    googleMapsUrl: 'https://maps.app.goo.gl/1e2a2dFpUpSgdkfK9',
   },
 ]

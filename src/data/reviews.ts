@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { seedReviews } from './reviewsSeed'
-import { emit, fail, getMakerById, getOrders, isPublic, canEditMaker, ok, subscribe } from './repository'
+import { emit, fail, getMakerById, getOrders, isPublic, isUnclaimed, canEditMaker, ok, subscribe } from './repository'
 import type { Actor, RepoResult } from './repository'
 import { isArray, isObject, loadJson, saveJson } from '../lib/storage'
 import { LIMITS, clean, stripInvisible } from '../lib/validate'
@@ -134,6 +134,7 @@ export function postReview(actor: Actor | null, makerId: string, input: ReviewIn
   const maker = getMakerById(makerId)
   if (!maker) return fail('notFound')
   if (!isPublic(maker)) return fail('forbidden')
+  if (isUnclaimed(maker)) return fail('unclaimed')
   const text = cleanReviewText(input.text, REVIEW_MAX)
   const rating = input.rating
   if (!Number.isInteger(rating) || rating < 1 || rating > 5 || text.length < REVIEW_MIN) return fail('invalid')

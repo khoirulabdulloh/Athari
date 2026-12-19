@@ -6,7 +6,7 @@ export interface LocalizedText {
   ar: string
 }
 
-export type Category = 'honey-dates' | 'handicrafts' | 'heritage-food'
+export type Category = 'honey-dates' | 'handicrafts' | 'heritage-food' | 'local-business'
 
 export interface CategoryInfo {
   id: Category
@@ -32,7 +32,8 @@ export type MakerStatus = 'approved' | 'pending' | 'rejected' | 'suspended'
 export interface Maker {
   id: string
   name: LocalizedText
-  owner: LocalizedText
+  /** Not set for unclaimed listings. */
+  owner?: LocalizedText
   area: LocalizedText
   category: Category
   tagline: LocalizedText
@@ -53,6 +54,8 @@ export interface Maker {
   /** Landscape cover: file name in public/images/makers/, or a data: URL uploaded by the maker. Falls back to the illustration. */
   cover?: string
   products: Product[]
+  /** 'unclaimed': a real place listed from its public Google Maps link, not run by an Athari account. Missing means claimed. */
+  listing?: 'claimed' | 'unclaimed'
   /** Map location. Seeded makers have an approximate town-level point; real makers add their own. */
   location?: MakerLocation
   /** Optional link to the maker's own Google Maps listing (validated: https and a Google Maps host). */
@@ -60,8 +63,9 @@ export interface Maker {
 }
 
 export interface MakerLocation {
-  lat: number
-  lng: number
+  /** Both coordinates are missing for listings that only have a Google Maps link. */
+  lat?: number
+  lng?: number
   address: LocalizedText
   /** True when the point is only a town centre, not the exact premises. */
   approximate: boolean
@@ -94,7 +98,7 @@ export interface Review {
 
 export type TrailStop =
   | { kind: 'maker'; makerId: string; note: LocalizedText }
-  | { kind: 'place'; name: LocalizedText; note: LocalizedText; /** Public Google Maps link (validated when rendered). */ mapsUrl?: string }
+  | { kind: 'place'; name: LocalizedText; note: LocalizedText }
 
 export interface Trail {
   id: string

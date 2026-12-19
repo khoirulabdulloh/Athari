@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Bookmark, CheckCircle2, BookmarkCheck, MapPin, QrCode, ShoppingBag, User } from 'lucide-react'
+import { ArrowLeft, Bookmark, CheckCircle2, BookmarkCheck, ExternalLink, MapPin, QrCode, ShoppingBag, Store, User } from 'lucide-react'
 import { getCategory } from '../data/makers'
 import { canEditMaker, canViewMaker, useMakers } from '../data/repository'
 import { useAuth } from '../auth'
@@ -11,8 +11,8 @@ import { useStore } from '../store'
 import { useI18n, usePageTitle } from '../i18n'
 import MakerAvatar from '../components/MakerAvatar'
 import MakerCover from '../components/MakerCover'
-import { Pill, VerifiedBadge } from '../components/Badge'
-import { LocationCard } from '../components/MakerLocation'
+import { Pill, UnclaimedBadge, VerifiedBadge } from '../components/Badge'
+import { LocationCard, makerMapLink } from '../components/MakerLocation'
 import { RatingSummary, ReviewsSection } from '../components/Reviews'
 import QrModal from '../components/QrModal'
 import QtyStepper from '../components/QtyStepper'
@@ -88,6 +88,8 @@ export default function MakerPage() {
   }
 
   const saved = isSaved(maker.id)
+  const unclaimed = maker.listing === 'unclaimed'
+  const googleLink = makerMapLink(maker)
   const onTrails = trails.filter((tl) => tl.stops.some((s) => s.kind === 'maker' && s.makerId === maker.id))
 
   return (
@@ -114,17 +116,17 @@ export default function MakerPage() {
         <MakerCover maker={maker} seed={`page-${maker.id}`} className="h-56 md:h-full" eager />
         <div className="space-y-3 p-5 md:p-8">
           <div className="flex flex-wrap gap-2">
-            <VerifiedBadge verified={maker.verified} />
+            {unclaimed ? <UnclaimedBadge /> : <VerifiedBadge verified={maker.verified} />}
             <Pill>{tr(getCategory(maker.category).label)}</Pill>
           </div>
           <div className="flex items-center gap-3">
             <MakerAvatar maker={maker} describe className="size-16 text-3xl" />
             <h1 className="font-display text-3xl font-bold leading-tight">{tr(maker.name)}</h1>
           </div>
-          <RatingSummary makerId={maker.id} />
+          {!unclaimed && <RatingSummary makerId={maker.id} />}
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
             <span className="inline-flex items-center gap-1"><MapPin size={14} aria-hidden="true" /> {t('maker.areaLine', { area: tr(maker.area) })}</span>
-            <span className="inline-flex items-center gap-1"><User size={14} aria-hidden="true" /> {tr(maker.owner)}</span>
+            {maker.owner && <span className="inline-flex items-center gap-1"><User size={14} aria-hidden="true" /> {tr(maker.owner)}</span>}
           </p>
           <h2 className="pt-2 text-sm font-bold uppercase tracking-wide text-terra-700">{t('maker.origin')}</h2>
           {maker.tagline.en && maker.story.length === 0 && <p className="text-ink">{tr(maker.tagline)}</p>}
@@ -143,6 +145,7 @@ export default function MakerPage() {
               {saved ? <BookmarkCheck size={18} aria-hidden="true" /> : <Bookmark size={18} aria-hidden="true" />}
               {saved ? t('maker.saved') : t('maker.save')}
             </button>
+            {!unclaimed && (
             <button
               type="button"
               onClick={() => setQrOpen(true)}
@@ -150,8 +153,9 @@ export default function MakerPage() {
             >
               <QrCode size={18} aria-hidden="true" /> {t('maker.qr')}
             </button>
+            )}
           </div>
-          <p className="pt-1 text-xs text-ink-soft">{t('photo.note')}</p>
+          {!unclaimed && <p className="pt-1 text-xs text-ink-soft">{t('photo.note')}</p>}
         </div>
       </article>
 
@@ -162,6 +166,30 @@ export default function MakerPage() {
       </section>
       )}
 
+      {unclaimed ? (
+        <>
+          <section aria-labelledby="products-h" className="space-y-3">
+            <h2 id="products-h" className="font-display text-2xl font-bold">{t('maker.products')}</h2>
+            <p className="rounded-2xl border border-dashed border-ctrl p-5 text-sm text-ink-soft">{t('listing.noProducts')}</p>
+          </section>
+          <LocationCard maker={maker} isOwner={false} />
+          <section aria-labelledby="claim-h" className="space-y-2 rounded-3xl border-2 border-palm-600 bg-palm-50 p-5">
+            <h2 id="claim-h" className="flex items-center gap-2 font-display text-xl font-bold"><Store size={20} aria-hidden="true" /> {t('listing.claim.title')}</h2>
+            <p className="text-sm">{t('listing.claim.text')}</p>
+            <Link to="/register?role=maker" className="inline-flex min-h-11 items-center rounded-xl bg-palm-700 px-4 text-sm font-semibold text-white hover:bg-palm-800">{t('listing.claim.button')}</Link>
+          </section>
+          <section aria-labelledby="reviews-h" className="space-y-2">
+            <h2 id="reviews-h" className="font-display text-2xl font-bold">{t('rev.title')}</h2>
+            <p className="rounded-2xl bg-soft p-4 text-sm">{t('listing.reviewsNote')}</p>
+            {googleLink && (
+              <a href={googleLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-palm-700 px-4 text-sm font-semibold text-palm-700 hover:bg-soft">
+                <ExternalLink size={18} aria-hidden="true" /> {t('listing.viewGoogle')}
+              </a>
+            )}
+          </section>
+        </>
+      ) : (
+        <>
       <section aria-labelledby="products-h" className="space-y-3">
         <h2 id="products-h" className="font-display text-2xl font-bold">{t('maker.products')}</h2>
         <p className="text-sm text-ink-soft">{t('maker.productsNote')}</p>
@@ -172,9 +200,11 @@ export default function MakerPage() {
         </ul>
       </section>
 
-      <LocationCard maker={maker} isOwner={canEditMaker(user, maker)} />
+          <LocationCard maker={maker} isOwner={canEditMaker(user, maker)} />
 
-      <ReviewsSection maker={maker} />
+          <ReviewsSection maker={maker} />
+        </>
+      )}
 
       {onTrails.length > 0 && (
         <section aria-labelledby="visit-h" className="rounded-2xl bg-soft p-4">

@@ -20,7 +20,7 @@ export default function MakerAvatar({ maker, className = 'size-14 text-2xl', des
     return (
       <img
         src={makerPhotoUrl(maker.portrait)}
-        alt={describe ? t('photo.portraitAlt', { owner: tr(maker.owner) }) : ''}
+        alt={describe ? t('photo.portraitAlt', { owner: tr(maker.owner ?? maker.name) }) : ''}
         width={640}
         height={640}
         loading="lazy"

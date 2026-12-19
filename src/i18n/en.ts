@@ -26,7 +26,7 @@ export const en = {
   'lang.enName': 'English',
   'lang.arName': 'العربية (Arabic)',
 
-  'footer.proto': 'Athari is a hackathon prototype. All makers, prices and routes are fictional sample data.',
+  'footer.proto': 'Athari is a hackathon prototype. Sample makers, prices and routes are fictional; Rouie and Redel Cafe are real places listed from their public Google Maps links.',
   'photo.note': 'Illustrative AI-generated portraits. Sample makers are fictional.',
   'photo.coverAlt': '{name}, {area} (illustrative photo)',
   'photo.portraitAlt': 'Illustrative portrait of {owner}',
@@ -233,16 +233,21 @@ export const en = {
   'dash.maker.loc.errPair': 'Enter both latitude and longitude, or leave both empty.',
   'dash.maker.loc.errLink': 'Use an https link from Google Maps (google.com/maps, maps.app.goo.gl or g.page).',
 
-  'outlets.title': 'Local outlets on Google Maps',
-  'outlets.disclaimer': 'Listed from public Google Maps links. These places are not Athari partners. Photos, ratings and reviews live on Google.',
-  'outlets.view': 'View photos and reviews on Google',
-  'outlets.own': 'Own this place? Join Athari as a maker',
-  'outlets.address': 'Address on Google Maps',
 
   'rev.editedAfterReply': 'The review was edited after this reply.',
   'rev.hiddenByMod': 'This review is hidden by moderation. Only you and the admins can see it.',
   'rev.err.hiddenDelete': 'This review was hidden by moderation, so you cannot delete it. Please contact an admin.',
-  'outlets.opens': 'Opens Google Maps',
+
+  'listing.unclaimed': 'Unclaimed listing',
+  'listing.viewGoogle': 'View photos and reviews on Google',
+  'listing.opens': 'Opens Google Maps',
+  'listing.claim.title': 'Own this place?',
+  'listing.claim.text': 'Register as a maker to claim this listing. You can then add your products, photos and your own opening hours. An admin approves the profile before it goes live.',
+  'listing.claim.button': 'Claim this listing',
+  'listing.noProducts': 'No products listed yet',
+  'listing.reviewsNote': 'Reviews on Athari open once the owner joins. See current reviews on Google.',
+  'listing.address': 'Address on Google Maps',
+  'err.unclaimed': 'This is an unclaimed listing, so orders and reviews are not available yet.',
 
   'pass.title': 'My Pass',
   'pass.lead': 'The makers you met at the festival, and the re-order requests you want to send them.',

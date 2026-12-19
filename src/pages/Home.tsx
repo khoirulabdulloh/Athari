@@ -62,7 +62,9 @@ function TrendingCard({ maker, featured }: { maker: Maker; featured: boolean }) 
 export default function Home() {
   usePageTitle()
   const { t, tr } = useI18n()
-  const { approved: makers } = useMakers()
+  const { approved } = useMakers()
+  // Unclaimed listings are real places without an Athari owner: never featured or picked for the demo scan.
+  const makers = approved.filter((m) => m.listing !== 'unclaimed')
   const [scanning, setScanning] = useState(false)
   const navigate = useNavigate()
   const timer = useRef<number | undefined>(undefined)
@@ -137,7 +139,7 @@ export default function Home() {
           </p>
         </div>
         <ul className="grid gap-4 md:grid-cols-3">
-          {categories.map((c) => {
+          {categories.filter((c): c is typeof c & { id: keyof typeof categoryArt } => c.id in categoryArt).map((c) => {
             const m = seedMakers.find((x) => x.id === categoryArt[c.id])
             return (
               <li key={c.id}>

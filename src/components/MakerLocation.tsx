@@ -9,7 +9,14 @@ import { btnOutline, btnPrimary } from './forms'
 export function makerMapLink(m: Maker): string | null {
   const listing = m.googleMapsUrl ? safeGoogleMapsUrl(m.googleMapsUrl) : null
   if (listing) return listing
-  return m.location ? mapsSearchUrl(m.location) : null
+  const pt = coordsOf(m)
+  return pt ? mapsSearchUrl(pt) : null
+}
+
+/** Coordinates, only when both are set (listings that only have a Google Maps link have none). */
+export function coordsOf(m: Maker): { lat: number; lng: number } | null {
+  const l = m.location
+  return l && typeof l.lat === 'number' && typeof l.lng === 'number' ? { lat: l.lat, lng: l.lng } : null
 }
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
@@ -19,7 +26,9 @@ export function LocationCard({ maker, isOwner }: { maker: Maker; isOwner: boolea
   const { t, tr } = useI18n()
   const [show, setShow] = useState(false)
   const loc = maker.location
+  const pt = coordsOf(maker)
   const link = makerMapLink(maker)
+  const unclaimed = maker.listing === 'unclaimed'
   if (!loc && !link) {
     if (!isOwner) return null
     return (
@@ -36,38 +45,39 @@ export function LocationCard({ maker, isOwner }: { maker: Maker; isOwner: boolea
         <MapPin size={18} className="mt-0.5 shrink-0 text-terra-600" aria-hidden="true" />
         <span>{loc && tr(loc.address) ? tr(loc.address) : tr(maker.area)}</span>
       </p>
-      {loc?.approximate && <p className="text-sm text-ink-soft">{t('map.approx')}</p>}
+      {loc?.approximate && pt && <p className="text-sm text-ink-soft">{t('map.approx')}</p>}
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         {link && (
           <a href={link} {...ext} className={btnPrimary}>
-            <ExternalLink size={18} aria-hidden="true" /> {t('map.open')}
+            <ExternalLink size={18} aria-hidden="true" /> {unclaimed ? t('listing.viewGoogle') : t('map.open')}
           </a>
         )}
-        {loc && (
-          <a href={mapsDirectionsUrl(loc)} {...ext} className={btnOutline}>
+        {pt && (
+          <a href={mapsDirectionsUrl(pt)} {...ext} className={btnOutline}>
             <Navigation size={18} aria-hidden="true" /> {t('map.directions')}
           </a>
         )}
-        {loc && (
+        {pt && (
           <button type="button" className={btnOutline} aria-expanded={show} onClick={() => setShow((v) => !v)}>
             {show ? t('map.hide') : t('map.show')}
           </button>
         )}
       </div>
-      {loc && !show && <p className="text-xs text-ink-soft">{t('map.privacy')}</p>}
-      {loc && show && (
+      {unclaimed && <p className="text-xs text-ink-soft">{t('listing.opens')}</p>}
+      {pt && !show && <p className="text-xs text-ink-soft">{t('map.privacy')}</p>}
+      {pt && show && (
         <div className="space-y-2">
           <div className="overflow-hidden rounded-2xl border border-line bg-soft" style={{ aspectRatio: '16 / 10' }}>
             <iframe
               title={t('map.iframeTitle', { name: tr(maker.name) })}
-              src={mapsEmbedUrl(loc)}
+              src={mapsEmbedUrl(pt)}
               loading="lazy"
               referrerPolicy="no-referrer"
               sandbox="allow-scripts allow-same-origin allow-popups"
               className="size-full border-0"
             />
           </div>
-          <a href={link ?? mapsSearchUrl(loc)} {...ext} className="inline-flex min-h-11 items-center text-sm font-semibold text-terra-700 underline">
+          <a href={link ?? mapsSearchUrl(pt)} {...ext} className="inline-flex min-h-11 items-center text-sm font-semibold text-terra-700 underline">
             {t('map.fallback')}
           </a>
         </div>

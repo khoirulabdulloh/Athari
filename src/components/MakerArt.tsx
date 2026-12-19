@@ -51,6 +51,13 @@ export default function MakerArt({ accent, category, seed, initial, className = 
             <path d="M30 40 q-8 -14 0 -26 M55 40 q-8 -14 0 -26 M80 40 q-8 -14 0 -26" fill="none" strokeLinecap="round" />
           </>
         )}
+        {category === 'local-business' && (
+          <>
+            <path d="M6 44 H104 V104 H6Z" />
+            <path d="M0 44 L12 18 H98 L110 44Z" fill={accent} />
+            <path d="M37 104 V68 H73 V104" fill="none" strokeLinecap="round" />
+          </>
+        )}
       </g>
       {initial && (
         <>

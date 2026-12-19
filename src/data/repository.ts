@@ -19,7 +19,7 @@ export interface Actor {
   role: Role
 }
 
-export type RepoError = 'forbidden' | 'notFound' | 'invalid' | 'duplicate' | 'storage'
+export type RepoError = 'forbidden' | 'notFound' | 'invalid' | 'duplicate' | 'storage' | 'unclaimed'
 export type RepoResult<T = void> = { ok: true; value: T } | { ok: false; error: RepoError }
 
 export const ok = <T,>(value: T): RepoResult<T> => ({ ok: true, value })
@@ -33,7 +33,7 @@ export const subscribe = (fn: () => void) => {
 }
 
 const isLocalized = (v: unknown): v is LocalizedText => isObject(v) && typeof v.en === 'string' && typeof v.ar === 'string'
-const CATEGORIES: Category[] = ['honey-dates', 'handicrafts', 'heritage-food']
+const CATEGORIES: Category[] = ['honey-dates', 'handicrafts', 'heritage-food', 'local-business']
 const MAKER_STATUSES: MakerStatus[] = ['approved', 'pending', 'rejected', 'suspended']
 const optionalString = (v: unknown) => v === undefined || typeof v === 'string'
 
@@ -43,7 +43,10 @@ const isProduct = (v: unknown): v is Product =>
 const isLocalizedMax = (v: unknown, max: number): v is LocalizedText => isLocalized(v) && v.en.length <= max && v.ar.length <= max
 
 const isLocation = (v: unknown): v is MakerLocation =>
-  isObject(v) && isLat(v.lat) && isLng(v.lng) && isLocalizedMax(v.address, LIMITS.short * 2) && typeof v.approximate === 'boolean'
+  isObject(v) &&
+  ((v.lat === undefined && v.lng === undefined) || (isLat(v.lat) && isLng(v.lng))) &&
+  isLocalizedMax(v.address, LIMITS.short * 2) &&
+  typeof v.approximate === 'boolean'
 
 /** Strict shape check for one stored maker. Anything that does not match is dropped, so the seed data is used instead. */
 function isMaker(v: unknown): v is Maker {
@@ -51,7 +54,8 @@ function isMaker(v: unknown): v is Maker {
     isObject(v) &&
     typeof v.id === 'string' &&
     isLocalizedMax(v.name, LIMITS.name * 2) &&
-    isLocalizedMax(v.owner, LIMITS.name * 2) &&
+    (v.owner === undefined || isLocalizedMax(v.owner, LIMITS.name * 2)) &&
+    (v.listing === undefined || v.listing === 'claimed' || v.listing === 'unclaimed') &&
     isLocalizedMax(v.area, LIMITS.name * 2) &&
     isLocalizedMax(v.tagline, LIMITS.short * 2) &&
     CATEGORIES.includes(v.category as Category) &&
@@ -99,8 +103,11 @@ export const getMakerById = (id: string | undefined): Maker | undefined => maker
 export const isPublic = (m: Maker | undefined): m is Maker => !!m && m.status === 'approved'
 export const makerOf = (userId: string): Maker | undefined => makersState.find((m) => m.ownerUserId === userId)
 
+export const isUnclaimed = (m: Maker | undefined): boolean => m?.listing === 'unclaimed'
+
+/** Unclaimed listings have no owner account: only admins edit them. */
 export function canEditMaker(actor: Actor | null, maker: Maker | undefined): boolean {
-  return !!actor && !!maker && (actor.role === 'admin' || (actor.role === 'maker' && maker.ownerUserId === actor.id))
+  return !!actor && !!maker && (actor.role === 'admin' || (actor.role === 'maker' && !isUnclaimed(maker) && maker.ownerUserId === actor.id))
 }
 /** Approved makers are public. Others are visible only to their owner and to admins. */
 export function canViewMaker(actor: Actor | null, maker: Maker | undefined): boolean {
@@ -194,14 +201,13 @@ export function updateMakerLocation(actor: Actor | null, makerId: string, patch:
   const safeLink = link === '' ? undefined : safeGoogleMapsUrl(link)
   if (link !== '' && !safeLink) return fail('invalid')
   let location: MakerLocation | undefined
+  const address = fillBoth(patch.address, LIMITS.short)
   if (patch.lat !== null || patch.lng !== null) {
     if (!isLat(patch.lat) || !isLng(patch.lng)) return fail('invalid')
-    location = {
-      lat: Math.round(patch.lat * 1e6) / 1e6,
-      lng: Math.round(patch.lng * 1e6) / 1e6,
-      address: fillBoth(patch.address, LIMITS.short),
-      approximate: patch.approximate,
-    }
+    location = { lat: Math.round(patch.lat * 1e6) / 1e6, lng: Math.round(patch.lng * 1e6) / 1e6, address, approximate: patch.approximate }
+  } else if (address.en || address.ar) {
+    // No coordinates: an address (with the Google Maps link) is still shown on the location card.
+    location = { address, approximate: false }
   }
   return update(makerId, (m) => ({ ...m, location, googleMapsUrl: safeLink ?? undefined }))
 }
@@ -324,6 +330,7 @@ export function placeOrder(actor: Actor | null, input: OrderInput): RepoResult<P
   for (const l of input.lines) {
     const maker = getMakerById(l.makerId)
     const product = maker?.products.find((p) => p.id === l.productId)
+    if (isUnclaimed(maker)) return fail('unclaimed')
     const qty = Math.floor(l.qty)
     if (!maker || !isPublic(maker) || !product || qty < 1 || qty > 99) continue
     lines.push({ makerId: maker.id, productId: product.id, makerName: maker.name, productName: product.name, unit: product.unit, qty, priceAed: product.priceAed })

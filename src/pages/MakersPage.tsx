@@ -7,7 +7,6 @@ import type { Category, LocalizedText, Maker } from '../types'
 import { useI18n, usePageTitle } from '../i18n'
 import CategoryFilter from '../components/CategoryFilter'
 import { ratingStats, useReviews } from '../data/reviews'
-import OutletsSection from '../components/Outlets'
 import MakerCard from '../components/MakerCard'
 
 type Sort = 'az' | 'area' | 'top'
@@ -16,7 +15,7 @@ const both = (x: LocalizedText) => `${x.en} ${x.ar}`.toLowerCase()
 
 // Searchable text covers both languages, so an English query also finds a maker while the interface is in Arabic.
 function haystack(m: Maker): string {
-  return [m.name, m.owner, m.area, m.tagline, ...m.products.map((p) => p.name)].map(both).join(' ')
+  return [m.name, m.owner ?? m.name, m.area, m.tagline, ...m.products.map((p) => p.name)].map(both).join(' ')
 }
 
 const isCategory = (v: string | null): v is Category => categories.some((c) => c.id === v)
@@ -123,8 +122,6 @@ export default function MakersPage() {
           ))}
         </ul>
       )}
-
-      <OutletsSection />
     </div>
   )
 }
