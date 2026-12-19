@@ -8,7 +8,7 @@ import { ar } from '../i18n/ar'
 import { QR_COLORS } from '../lib/brandColors'
 import AthariQr from './AthariQr'
 
-type Props = { url: string } & ({ kind: 'maker'; maker: Maker } | { kind: 'landing'; maker?: undefined })
+type Props = { url: string; /** What the QR encodes, when different from the printed link. */ qrValue?: string } & ({ kind: 'maker'; maker: Maker } | { kind: 'landing'; maker?: undefined })
 
 /** Portrait booth card (about 5:7). All sizes use container units so it scales on screen and in print. */
 export default function BoothQrCard(props: Props) {
@@ -48,7 +48,7 @@ export default function BoothQrCard(props: Props) {
         </div>
 
         <div dir="ltr" style={{ width: '56cqw' }}>
-          <AthariQr value={url} title={title} className="block w-full" />
+          <AthariQr value={props.qrValue ?? url} title={title} className="block w-full" />
         </div>
 
         {maker && (

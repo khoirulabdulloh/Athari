@@ -73,7 +73,7 @@ export default function MakerPage() {
 
   useEffect(() => setQrOpen(false), [id])
 
-  const fromBooth = params.get('src') === 'booth'
+  const fromBooth = params.get('src') === 'booth' || params.get('s') === 'b'
   useEffect(() => {
     if (!maker || !fromBooth || handledScan.current === maker.id) return
     handledScan.current = maker.id

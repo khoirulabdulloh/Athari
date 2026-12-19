@@ -45,7 +45,7 @@ The people behind these products are often micro-makers: beekeepers, date farmer
 
 ## Try it in 3 steps
 
-1. Open the [live demo](https://khoirulabdulloh.github.io/Athari/) and press **Scan Booth QR (demo)**. A random sample maker opens and is saved to My Pass.
+1. Open the [live demo](https://khoirulabdulloh.github.io/Athari/) and press **Scan Booth QR**, allow the camera and point it at a booth QR code (open a maker's **Booth QR Code** on another screen), or press **Use the demo scan instead**. The maker opens and is saved to My Pass.
 2. On the maker page press **Re-Order / Request Batch** (it adds the product to your bag), open **My Pass**, press **Review and request order**, and log in as the demo buyer (accounts are on the login page). Fill in the form and send the request.
 3. Open **Trail** for four off-peak routes, **Makers** to browse by category (including cafés), and **Join as a Maker** to see the onboarding checklist.
 
@@ -90,6 +90,7 @@ Athari is a hackathon **prototype**. What is real and what is not:
 - **Orders and payments are simulated.** Nothing is charged or sent to anyone.
 - **No server.** Everything is saved in the visitor's own browser, so reviews and orders are not shared between visitors.
 - **Accounts are a demo.** Roles and passwords live in browser storage and can be edited with developer tools. Do not enter a real password.
+- **Camera scanning is built** (native `BarcodeDetector` where available, jsQR otherwise) and was tested in headless Chromium with a fake camera feed only (`scripts/scan-test`), not on a real phone or with the native detector.
 - **Not tested on real phone cameras.** QR codes were checked with software decoders only, and some sizes failed (see `JUDGES.md`, section 6). Test a printed card with Android and iOS before the event.
 - **Checked on emulated phones**, not on a physical device: no horizontal overflow, no broken images and no console errors on 12 pages in English and Arabic.
 

@@ -6,7 +6,7 @@ import BoothQrCard from './BoothQrCard'
 import { useStore } from '../store'
 import { useI18n } from '../i18n'
 import { downloadQrPng, downloadQrSvg } from '../lib/qrExport'
-import { landingUrl, makerUrl } from '../lib/urls'
+import { boothQrUrl, landingUrl, makerUrl } from '../lib/urls'
 
 const act = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold'
 const primary = `${act} bg-palm-700 text-white hover:bg-palm-800`
@@ -44,7 +44,7 @@ export default function QrModal({ maker, onClose }: { maker?: Maker; onClose: ()
 
   return (
     <Dialog title={maker ? t('qr.title') : t('qr.landingTitle')} onClose={onClose}>
-      <div ref={box}>{maker ? <BoothQrCard kind="maker" maker={maker} url={url} /> : <BoothQrCard kind="landing" url={url} />}</div>
+      <div ref={box}>{maker ? <BoothQrCard kind="maker" maker={maker} url={url} qrValue={boothQrUrl(maker.id)} /> : <BoothQrCard kind="landing" url={url} />}</div>
       <div className="no-print grid grid-cols-2 gap-2 border-t border-line p-4">
         <button type="button" onClick={() => window.print()} className={`${primary} col-span-2`}>
           <Printer size={16} aria-hidden="true" /> {t('qr.print')}

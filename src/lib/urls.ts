@@ -7,3 +7,8 @@ export function makerUrl(id: string): string {
 export function landingUrl(): string {
   return `${window.location.origin}${window.location.pathname}#/`
 }
+
+/** Value encoded in a maker's booth QR code: the profile link plus `?s=b`, so a scan with any phone camera saves the maker to My Pass. */
+export function boothQrUrl(id: string): string {
+  return `${makerUrl(id)}?s=b`
+}
