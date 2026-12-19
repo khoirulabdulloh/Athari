@@ -35,7 +35,7 @@ export default function TrailPage() {
                     <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-palm-700 text-xs font-bold text-white">{i + 1}</span>
                     <div className="text-sm">
                       {maker ? (
-                        <Link to={`/maker/${maker.id}`} className="inline-flex items-center gap-1 py-1 font-semibold text-terra-700 underline">
+                        <Link to={`/maker/${maker.id}`} className="inline-flex min-h-11 items-center gap-1 font-semibold text-terra-700 underline">
                           <Store size={14} aria-hidden="true" /> {tr(maker.name)}
                         </Link>
                       ) : (

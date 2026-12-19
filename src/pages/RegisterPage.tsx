@@ -127,7 +127,7 @@ export default function RegisterPage() {
         </button>
         <p className="text-center text-sm">
           {t('auth.haveAccount')}{' '}
-          <Link to="/login" className="font-semibold text-terra-700 underline">{t('auth.login')}</Link>
+          <Link to="/login" className="-my-3 inline-block py-3 font-semibold text-terra-700 underline">{t('auth.login')}</Link>
         </p>
       </form>
       <p className="text-xs text-ink-soft">{t('auth.honesty')}</p>

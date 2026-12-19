@@ -213,7 +213,7 @@ export default function MakerPage() {
           <ul className="mt-2 list-inside list-disc text-sm">
             {onTrails.map((tl) => (
               <li key={tl.id}>
-                <Link to="/trail" className="font-medium text-terra-700 underline">{tr(tl.title)}</Link> ({tr(tl.driveTime)})
+                <Link to="/trail" className="-my-3 inline-block py-3 font-medium text-terra-700 underline">{tr(tl.title)}</Link> ({tr(tl.driveTime)})
               </li>
             ))}
           </ul>

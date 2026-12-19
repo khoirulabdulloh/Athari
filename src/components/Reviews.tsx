@@ -234,7 +234,7 @@ export function ReviewsSection({ maker }: { maker: Maker }) {
             {user ? t('rev.notBuyer') : (
               <>
                 {t('rev.guest')}{' '}
-                <Link to={`/login?next=${encodeURIComponent(`/maker/${maker.id}`)}`} className="font-semibold text-terra-700 underline">{t('rev.guest.link')}</Link>
+                <Link to={`/login?next=${encodeURIComponent(`/maker/${maker.id}`)}`} className="-my-3 inline-block py-3 font-semibold text-terra-700 underline">{t('rev.guest.link')}</Link>
               </>
             )}
           </p>

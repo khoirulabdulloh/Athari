@@ -263,7 +263,7 @@ export const seedMakers: Maker[] = [
     cover: 'rouie-madinat-zayed-cover.jpg',
     photoCredit: { en: 'Photos courtesy of the owner of this place.', ar: 'الصور من مالك المكان.' },
     products: [],
-    location: { address: { en: '206 Saif Bin Musa Al Hameli St, Madinat Zayed, Commercial Area, Abu Dhabi', ar: '206 Saif Bin Musa Al Hameli St, Madinat Zayed, Commercial Area, Abu Dhabi' }, approximate: false },
+    location: { address: { en: '206 Saif Bin Musa Al Hameli St, Madinat Zayed, Commercial Area, Abu Dhabi', ar: '206 شارع Saif Bin Musa Al Hameli، مدينة زايد، المنطقة التجارية، أبوظبي' }, approximate: false },
     googleMapsUrl: 'https://maps.app.goo.gl/B1sSaupcxJ3SCDfz6',
   },
   {
