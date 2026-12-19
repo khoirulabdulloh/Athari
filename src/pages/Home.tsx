@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpenText, Globe2, Handshake, QrCode, Sprout, Truck } from 'lucide-react'
 import { categories, getCategory, seedMakers } from '../data/makers'
 import { useMakers } from '../data/repository'
+import { assetUrl } from '../config'
 import type { Maker } from '../types'
 import { useStore } from '../store'
 import { useI18n, usePageTitle } from '../i18n'
@@ -19,6 +20,25 @@ const reasons = [
   { icon: Truck, key: 'why.r3' },
   { icon: Globe2, key: 'why.r4' },
 ] as const
+
+// Illustrative AI-generated category photo; falls back to the SVG illustration if it fails to load.
+function CategoryImage({ id, fallback }: { id: string; fallback: ReactNode }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return <>{fallback}</>
+  return (
+    <img
+      src={assetUrl(`images/categories/${id}.jpg`)}
+      alt=""
+      aria-hidden="true"
+      width={720}
+      height={720}
+      loading="lazy"
+      decoding="async"
+      className="h-28 w-full object-cover object-[50%_55%] md:h-36"
+      onError={() => setFailed(true)}
+    />
+  )
+}
 
 // Which sample maker lends its illustration to each category card.
 const categoryArt = { 'honey-dates': 'sidr-honey-liwa', handicrafts: 'sadu-weaving-madinat-zayed', 'heritage-food': 'regag-bread-sila', cafes: 'rouie-madinat-zayed' } as const
@@ -147,7 +167,7 @@ export default function Home() {
                   to={`/makers?category=${c.id}`}
                   className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white text-start shadow-sm hover:shadow-md"
                 >
-                  {m && <MakerArt accent={m.accent} category={c.id} seed={`cat-${c.id}`} className="h-28 w-full" />}
+                  <CategoryImage id={c.id} fallback={m && <MakerArt accent={m.accent} category={c.id} seed={`cat-${c.id}`} className="h-28 w-full" />} />
                   <span className="flex flex-1 flex-col justify-between gap-2 p-4">
                     <span>
                       <span className="block font-display text-lg font-bold leading-snug">{tr(c.label)}</span>
