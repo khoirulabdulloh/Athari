@@ -247,7 +247,7 @@ export const seedMakers: Maker[] = [
     name: { en: 'Rouie', ar: 'Rouie' },
     area: { en: 'Madinat Zayed', ar: 'مدينة زايد' },
     category: 'cafes',
-    tagline: { en: 'Specialty coffee in Madinat Zayed', ar: 'قهوة مختصة في مدينة زايد' },
+    tagline: { en: 'Café in Madinat Zayed', ar: 'مقهى في مدينة زايد' },
     story: [
       {
         en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products and hours are not shown yet. Photos are shared by the owner.',
@@ -272,7 +272,7 @@ export const seedMakers: Maker[] = [
     name: { en: 'Redel Cafe', ar: 'Redel Cafe' },
     area: { en: 'Abu Dhabi', ar: 'أبوظبي' },
     category: 'cafes',
-    tagline: { en: 'Specialty coffee in Abu Dhabi', ar: 'قهوة مختصة في أبوظبي' },
+    tagline: { en: 'Café in Abu Dhabi', ar: 'مقهى في أبوظبي' },
     story: [
       {
         en: 'Listed from a public Google Maps link. The owner has not joined Athari, so products and hours are not shown yet. Photos are shared by the owner.',

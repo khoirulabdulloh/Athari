@@ -242,7 +242,7 @@ export const en = {
   'listing.viewGoogle': 'View photos and reviews on Google',
   'listing.opens': 'Opens Google Maps',
   'listing.claim.title': 'Own this place?',
-  'listing.claim.text': 'Register as a maker to claim this listing. You can then add your products, photos and your own opening hours. An admin approves the profile before it goes live.',
+  'listing.claim.text': 'Register as a maker and an admin will match your profile to this listing. You can then add your products, photos and your own opening hours. Ownership is checked by an admin before anything goes live.',
   'listing.claim.button': 'Claim this listing',
   'listing.noProducts': 'No products listed yet',
   'listing.reviewsNote': 'Reviews on Athari open once the owner joins. See current reviews on Google.',

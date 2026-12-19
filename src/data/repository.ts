@@ -55,6 +55,7 @@ function isMaker(v: unknown): v is Maker {
     typeof v.id === 'string' &&
     isLocalizedMax(v.name, LIMITS.name * 2) &&
     (v.owner === undefined || isLocalizedMax(v.owner, LIMITS.name * 2)) &&
+    (v.photoCredit === undefined || isLocalizedMax(v.photoCredit, LIMITS.short * 2)) &&
     (v.listing === undefined || v.listing === 'claimed' || v.listing === 'unclaimed') &&
     isLocalizedMax(v.area, LIMITS.name * 2) &&
     isLocalizedMax(v.tagline, LIMITS.short * 2) &&
@@ -79,7 +80,11 @@ function isMaker(v: unknown): v is Maker {
 
 function loadMakers(): Maker[] {
   try {
-    const stored = loadJson<unknown[]>(KEYS.makers, [], isArray).filter(isMaker)
+    // Migrate the old category id before validation so saved makers are kept.
+    const raw = loadJson<unknown[]>(KEYS.makers, [], isArray).map((m) =>
+      m && typeof m === 'object' && (m as { category?: unknown }).category === 'local-business' ? { ...m, category: 'cafes' } : m,
+    )
+    const stored = raw.filter(isMaker)
     const byId = new Map(stored.map((m) => [m.id, m]))
     const merged = seedMakers.map((m) => byId.get(m.id) ?? m)
     return [...merged, ...stored.filter((m) => !seedMakers.some((s) => s.id === m.id))]

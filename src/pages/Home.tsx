@@ -158,7 +158,7 @@ export default function Home() {
             <QrCode size={18} aria-hidden="true" /> {t('cat.strip')}
           </p>
         </div>
-        <ul className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+        <ul className="relative -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
           {categories.filter((c): c is typeof c & { id: keyof typeof categoryArt } => c.id in categoryArt).map((c) => {
             const m = seedMakers.find((x) => x.id === categoryArt[c.id])
             return (
