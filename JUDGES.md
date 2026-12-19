@@ -9,17 +9,18 @@ Everything below can be checked in this repository or on the live demo. Where so
 | **Live demo** | https://khoirulabdulloh.github.io/Athari/ (open on a phone; no install; no sign-up needed to browse, a demo login is needed to send an order request) |
 | **Demo logins** | Shown on the [login page](https://khoirulabdulloh.github.io/Athari/#/login): buyer, maker and admin |
 | **Source** | `src/`, built with Vite, React and TypeScript |
-| **History** | More than 20 commits over two days (18-19 December 2026): [commit list](https://github.com/khoirulabdulloh/Athari/commits/main). Commits are grouped by feature (MVP, brand, languages and roles, QR, reviews and maps, hardening, docs). |
+| **History** | More than 40 commits over two days (18-19 December 2026): [commit list](https://github.com/khoirulabdulloh/Athari/commits/main). Commits are grouped by feature (MVP, brand, languages and roles, QR, reviews and maps, hardening, docs). |
 | **Hardware** | None. This is a software-only MVP. |
 
 ## 1. What to try (3 minutes)
 
-1. Open the demo and press **Scan Booth QR**. Allow the camera and point it at a booth QR (open a maker's **Booth QR Code** on a second screen and press **Show large QR**: the small card on a laptop screen is hard for a phone camera to read, as we found when testing by phone), or press **Use the demo scan instead**. The maker opens and is saved to **My Pass**.
+1. Open the demo and press **Scan QR** (header on a laptop, the round button in the middle of the bottom bar on a phone; **Scan Booth QR** on Home does the same). Allow the camera and point it at a booth QR (open a maker's **Booth QR Code** on a second screen and press **Show large QR**: the small card on a laptop screen is hard for a phone camera to read, as we found when testing by phone), or press **Use the demo scan instead**. The maker opens and is saved to **My Pass**.
 2. Open a maker and press **Re-Order / Request Batch** (adds to your bag), open **My Pass**, press **Review and request order**, and log in as the demo buyer (see the login page). Fill in the form and send the request.
 3. Switch to **العربية** (header). The whole layout flips to right-to-left.
 4. Open **Makers**, then the **Cafés & Coffee Shops** filter: two real places, shown as *unclaimed listings*. Press **View menu** or **Menu QR Code** on one: the menu is an **invented sample, labelled as not the real menu**.
-5. Log in as the **maker** or **admin** (see the login page) to see the dashboards and the approval flow.
-6. On a maker page, press **Booth QR Code** for the printable card. Scanning it with a phone camera should open that maker's page (self-reported: one phone's built-in camera app read the large QR view from a laptop screen on 19 December 2026, while the small card on the same screen did not read; other phones and printed cards are untested).
+5. Open **Trail** and build **My Trail**: add two makers and a place (for example the LIWA sign), move them up or down, and press **Open in Google Maps**. Or press **Use this trail** on one of the four suggested routes. (Google Maps opens in a new tab and is not part of this project.)
+6. Log in as the **maker** or **admin** (see the login page) to see the dashboards and the approval flow.
+7. On a maker page, press **QR Code** for the printable card. Scanning it with a phone camera should open that maker's page (self-reported: one phone's built-in camera app read the large QR view from a laptop screen on 19 December 2026, while the small card on the same screen did not read; other phones and printed cards are untested).
 
 ## 2. How it works
 
@@ -53,7 +54,7 @@ npm run build     # type-check and production build into dist/
 npm run preview   # serve the production build
 ```
 
-Node.js 22 or newer. The quick start was run from a fresh clone and the build passes. There is no automated test suite; checks were done with headless-browser scripts (see section 6).
+Node.js 22 or newer. The quick start was run from a fresh clone and the build passes. There is no CI test suite; checks were done with headless-browser scripts in `scripts/scan-test` (scanner, menus, My Trail) and `scripts/qr-check` (QR decoding), see section 6.
 
 | Topic | Where |
 | --- | --- |
@@ -62,7 +63,10 @@ Node.js 22 or newer. The quick start was run from a fresh clone and the build pa
 | Demo accounts, roles, login throttle | `src/auth` |
 | English and Arabic | `src/i18n/en.ts`, `src/i18n/ar.ts` (a missing Arabic key is a TypeScript error) |
 | QR drawing and export | `src/lib/qrPath.ts`, `src/lib/qrExport.ts`, `src/components/AthariQr.tsx` |
-| Safe Google Maps links | `src/lib/maps.ts` |
+| Safe Google Maps links and the My Trail route link | `src/lib/maps.ts` |
+| Camera scanner and scan-result validation | `src/components/ScannerDialog.tsx`, `src/components/ScanHost.tsx`, `src/lib/scanTarget.ts` |
+| Menus | `src/pages/MenuPage.tsx`, `src/data/makers.ts` (`menu`) |
+| My Trail and places | `src/pages/TrailPage.tsx`, `src/lib/myTrail.ts`, `src/data/places.ts` |
 | Deploy | `.github/workflows/deploy.yml` (every push to `main`) |
 
 More detail: [`docs/signature-qr.md`](docs/signature-qr.md), [`docs/reviews-and-maps.md`](docs/reviews-and-maps.md), [`docs/accounts-and-security.md`](docs/accounts-and-security.md).
@@ -71,6 +75,7 @@ More detail: [`docs/signature-qr.md`](docs/signature-qr.md), [`docs/reviews-and-
 
 | Idea | Where to see it |
 | --- | --- |
+| **My Trail: the visit does not end with the festival.** A visitor turns the makers they met and local places (forts, the LIWA sign) into their own route and opens it in Google Maps, or starts from an Athari trail. It links makers to the places visitors already go to. | **Trail** page, **My Trail** |
 | **The booth QR is the start of a relationship, not a menu.** A scan saves the maker to a personal pass for later re-orders and off-peak visits, so value continues after the festival. | Demo scan on Home; **My Pass**; **Trail** |
 | **Athari Signature QR.** A branded QR drawn by our own SVG renderer over a real QR symbol: dots for isolated modules, joined rounded shapes for neighbours, rounded finder frames, logo plate in the centre, error correction level H. Not a decorative pattern: it decodes. | `src/lib/qrPath.ts`; booth card in any maker dashboard; sample `docs/brand/signature-qr-sample.svg` |
 | **Unclaimed listings for real businesses.** Real places can appear with only public facts (name, address, Maps link) and cannot take orders or reviews until the owner joins. The rules are enforced in the data layer. | **Makers**, filter *Cafés & Coffee Shops*; `canEditMaker`, `placeOrder`, `postReview` in `src/data` |

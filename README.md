@@ -41,7 +41,7 @@ The people behind these products are often micro-makers: beekeepers, date farmer
 | --- | --- |
 | **At the festival** | Scan a booth QR code, meet the maker, save them to **My Pass**. |
 | **After the festival** | Re-order a batch from anywhere in the UAE. |
-| **Off-peak** | Follow short **trails** back to apiaries, farms and workshops. |
+| **Off-peak** | Follow short **trails** back to apiaries, farms and workshops, or plan your own with **My Trail**. |
 
 ## Try it in 3 steps
 
@@ -68,16 +68,17 @@ Demo logins are on the [login page](https://khoirulabdulloh.github.io/Athari/#/l
 - **Not a delivery app.** Delivery and marketplace apps suit city restaurants and shops, and Athari does not replace them. It fills the gap for small, remote makers and for repeat purchases after an event. This is a general, qualitative comparison and names no brand.
 - **Bilingual.** English and Arabic with a real right-to-left layout, not a mirrored afterthought.
 - **Licensing guidance.** A friendly checklist points makers toward Tajer Abu Dhabi / Mobdea through TAMM and ADAFSA food-safety awareness. It is guidance only; makers must confirm current rules on the official portals.
-- **My Trail.** The Trail page lets a visitor plan their own route from makers and six places (LIWA sign, Al Dhafra Fort, Mezaira'a Fort and three others) and open it in Google Maps. It is stored only in the browser, up to 10 stops. Place photos were supplied by the project team and the original photographers were not recorded; places have no coordinates, the map link searches by name, and sample makers only have town-level points.
-- **Menu QR.** Every maker and café has a menu page (`#/menu/<id>`) and a menu QR card. The menus of the two real cafés are **invented samples written for the demo, with no prices**, and every menu page and card says so (the downloaded PNG and SVG files contain only the QR code, without that text). Replace them with the real menus only with the owners' approval.
 - **Careful with real businesses.** Real places appear only with a name, address and Google Maps link, labelled as unclaimed, and photos only with the owner's permission.
 
 ## What works today
 
 | Area | Highlights |
 | --- | --- |
-| **Discover** | Home, a makers directory with search, category filter (honey and dates, handicrafts, heritage food, cafés) and sort, and four off-peak trails. |
-| **QR** | Branded booth QR per maker, printable A5 card, PNG and SVG export. Decoding depends on render size (internal tests, scripts not in the repo). See [`docs/signature-qr.md`](docs/signature-qr.md). |
+| **Discover** | Home, a makers directory with search, category filter (honey and dates, handicrafts, heritage food, cafés) and sort. |
+| **Trails** | Four suggested off-peak trails, and **My Trail**: add makers and six places (LIWA sign, Al Dhafra Fort, Mezaira'a Fort and three more), reorder them, and open the stops in Google Maps (up to 10 stops, kept only in your browser). Any suggested trail can be copied with **Use this trail**. |
+| **Scan** | **Scan QR** in the header and in the middle of the phone bottom bar opens the camera and reads booth and menu QR codes. Only Athari links are opened; without a camera there is a demo scan. |
+| **Menus** | A menu page and a menu QR card for every maker and café. The menus of the two real cafés are **invented samples with no prices**, labelled as not the real menu on the page and on the card (the downloaded PNG and SVG contain only the QR code). |
+| **QR** | Branded booth QR per maker, printable A5 card, **Show large QR** for scanning from a screen, PNG and SVG export. Decoding depends on render size and decoder (measured with `scripts/qr-check`). See [`docs/signature-qr.md`](docs/signature-qr.md). |
 | **Buying** | Order bag, order request with emirate choice, My Pass, order status per maker. Orders are simulated. |
 | **Accounts** | Buyer, Maker and Admin roles with dashboards and an admin approval flow. Demo only. See [`docs/accounts-and-security.md`](docs/accounts-and-security.md). |
 | **Reviews and maps** | Star ratings, written reviews, one maker reply, admin moderation, click-to-load Google map and directions. See [`docs/reviews-and-maps.md`](docs/reviews-and-maps.md). |
@@ -88,13 +89,15 @@ Demo logins are on the [login page](https://khoirulabdulloh.github.io/Athari/#/l
 Athari is a hackathon **prototype**. What is real and what is not:
 
 - **Sample data is fictional.** The sample makers, products, prices, routes, drive times and seeded reviews are invented. Portraits and covers of four sample makers, the home hero photos and the category photos are AI-generated illustrations.
+- **Invented menus and place details.** The menus of Rouie and Redel Cafe were written for the demo and are not their real menus. The three place photos on the Trail page were supplied by the maintainer; the photographer and licence are unknown (see `public/images/README.md`). Places have no coordinates and map links search by name; sample makers only have town-level points, so their pins are approximate.
 - **Two real places.** **Rouie** (Madinat Zayed) and **Redel Cafe** (Abu Dhabi) are listed as *unclaimed* with name, address, Google Maps link and photos supplied by their owner. No Google reviews, ratings or hours are copied.
 - **Orders and payments are simulated.** Nothing is charged or sent to anyone.
 - **No server.** Everything is saved in the visitor's own browser, so reviews and orders are not shared between visitors.
 - **Accounts are a demo.** Roles and passwords live in browser storage and can be edited with developer tools. Do not enter a real password.
 - **Camera scanning is built** (native `BarcodeDetector` where available, jsQR otherwise) and was tested automatically in headless Chromium with a fake camera feed (`scripts/scan-test`). One manual test on a real phone worked (see below); the native detector path was not tested separately.
 - **Real phone test (self-reported, one phone):** on 19 December 2026 the maintainer scanned the **Show large QR** view on a laptop screen with the phone's built-in camera app and it worked. The maintainer also tried the in-app **Scan** button on the same phone and it worked (self-reported; which detector it used was not recorded). Scanning the small card in the dialog from the same laptop screen did not work, which is why the large view exists. Device and browser were not recorded. Other phones, printed cards and the in-app scanner on a real device are not tested; software decoders failed on some sizes (see `JUDGES.md`, section 6).
-- **Checked on emulated phones**, not on a physical device: no horizontal overflow, no broken images and no console errors on 12 pages in English and Arabic.
+- **Checked on emulated phones**, not on a physical device: no horizontal overflow, no broken images and no console errors on 12 pages in English and Arabic (earlier in the build), and on the menu and Trail pages at 320, 390 and 1280 px in both languages (automated, see below).
+- **Automated checks** live in `scripts/scan-test` (scanner, menus, My Trail; Playwright against a local build) and `scripts/qr-check` (QR decoding); there is no CI test suite. Independent reviews were done by AI agents after each step (not a third-party audit).
 
 ## Quick start
 
@@ -109,6 +112,8 @@ npm run build     # type-check and production build into dist/
 npm run preview   # serve the production build
 ```
 
+Browser checks (optional, need Playwright): see `scripts/scan-test/README.md` and `scripts/qr-check/README.md`.
+
 Print booth QR codes from the deployed address, never from `localhost`: each code encodes the current site address.
 
 ## Architecture
@@ -119,7 +124,9 @@ Print booth QR codes from the deployed address, never from `localhost`: each cod
 | Data and rules | `src/data` (`repository.ts`, `reviews.ts`) | Makers, orders and reviews, with all permission checks |
 | Auth (demo) | `src/auth` | Accounts, roles, login throttle, route guards |
 | i18n | `src/i18n` | English and Arabic dictionaries (a missing Arabic key fails the build) |
-| QR | `src/lib` | Branded SVG renderer over the `qrcode` matrix, URL builders |
+| QR | `src/lib` | Branded SVG renderer over the `qrcode` matrix, URL builders, scan-result validation (`scanTarget.ts`) |
+| Scanner | `src/components/ScannerDialog.tsx`, `ScanHost.tsx` | Camera dialog (native `BarcodeDetector` or jsQR), opened from the layout |
+| Trails | `src/pages/TrailPage.tsx`, `src/lib/myTrail.ts`, `src/data/places.ts`, `src/data/trails.ts` | My Trail (browser storage), places, suggested trails |
 
 Stack: Vite, React, TypeScript, Tailwind CSS v4, React Router (hash routing), lucide-react. Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
