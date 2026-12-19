@@ -91,7 +91,7 @@ Athari is a hackathon **prototype**. What is real and what is not:
 - **No server.** Everything is saved in the visitor's own browser, so reviews and orders are not shared between visitors.
 - **Accounts are a demo.** Roles and passwords live in browser storage and can be edited with developer tools. Do not enter a real password.
 - **Camera scanning is built** (native `BarcodeDetector` where available, jsQR otherwise) and was tested in headless Chromium with a fake camera feed only (`scripts/scan-test`), not on a real phone or with the native detector.
-- **Not tested on real phone cameras.** QR codes were checked with software decoders only, and some sizes failed (see `JUDGES.md`, section 6). Test a printed card with Android and iOS before the event.
+- **Real phone test (self-reported, one phone):** on 19 December 2026 the maintainer scanned the **Show large QR** view on a laptop screen with a phone and it worked. Scanning the small card in the dialog from the same laptop screen did not work, which is why the large view exists. Device and browser were not recorded. Other phones, printed cards and the in-app scanner on a real device are not tested; software decoders failed on some sizes (see `JUDGES.md`, section 6).
 - **Checked on emulated phones**, not on a physical device: no horizontal overflow, no broken images and no console errors on 12 pages in English and Arabic.
 
 ## Quick start

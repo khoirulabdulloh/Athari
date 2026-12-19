@@ -19,7 +19,7 @@ Everything below can be checked in this repository or on the live demo. Where so
 3. Switch to **العربية** (header). The whole layout flips to right-to-left.
 4. Open **Makers**, then the **Cafés & Coffee Shops** filter: two real places, shown as *unclaimed listings*.
 5. Log in as the **maker** or **admin** (see the login page) to see the dashboards and the approval flow.
-6. On a maker page, press **Booth QR Code** for the printable card. Scanning it with a phone camera should open that maker's page (we tested decoding in software only, not with physical cameras).
+6. On a maker page, press **Booth QR Code** for the printable card. Scanning it with a phone camera should open that maker's page (self-reported: one phone read the large QR view from a laptop screen on 19 December 2026, while the small card on the same screen did not read; other phones and printed cards are untested).
 
 ## 2. How it works
 
@@ -99,6 +99,6 @@ More detail: [`docs/signature-qr.md`](docs/signature-qr.md), [`docs/reviews-and-
 
 - **QR decoding:** decoding depends on render size and on the decoder. Measured on 19 December 2026 on the built app with `scripts/qr-check` (6 sample makers, 21 sizes from 110 to 330 px, device pixel ratio 1 and 2, 252 renders of the codes as printed, with `?s=b`): ZXing-C++ read 251 of 252, jsQR about 185 to 190, OpenCV about 153 to 154 and OpenCV-Aruco about 160 to 163 (two runs, with a local address; codes with the longer public address were not measured). Before the geometry change of 19 December (logo plate 9 instead of 7 modules, finder corner radius 1.2 instead of 0.8) the same check gave 252, 233, 39 and 74: the change trades some jsQR reads for many more OpenCV reads. The in-app scanner tries three scales per frame, which helps jsQR (see `scripts/scan-test`). Rounding module sizes to whole device pixels was tried and did not help. Earlier internal tests with ZXing-C++ and jsQR passed, but those scripts were not kept. Print the codes at 4 cm or larger and test a printed card with real phones before relying on it. Details: [`docs/signature-qr.md`](docs/signature-qr.md).
 - **Review rounds (self-reported, not reproducible from the repo):** after each major step, an automated review by AI agents (functional QC and a security review; not a third-party audit) checked the code and the live site. The last round found one layout bug on phones, which was fixed and re-measured, and reported no critical or high security findings.
-- **Phones (self-reported):** checked on emulated Pixel 7 and iPhone 13 profiles in English and Arabic over 12 pages: no horizontal overflow, no broken images, no console errors, no requests to other hosts on load. **Not checked on a physical phone.**
+- **Phones (self-reported):** checked on emulated Pixel 7 and iPhone 13 profiles in English and Arabic over 12 pages: no horizontal overflow, no broken images, no console errors, no requests to other hosts on load. **The page layout was not checked on a physical phone** (see the QR phone test in section 6).
 - **Dependencies:** `npm audit --omit=dev` reported 0 vulnerabilities on 19 December 2026 (re-run it to check today).
 - **Licence:** MIT.
