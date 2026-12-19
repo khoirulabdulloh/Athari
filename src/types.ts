@@ -113,7 +113,7 @@ export interface Review {
 
 export type TrailStop =
   | { kind: 'maker'; makerId: string; note: LocalizedText }
-  | { kind: 'place'; name: LocalizedText; note: LocalizedText }
+  | { kind: 'place'; name: LocalizedText; note: LocalizedText; /** Id in src/data/places.ts, so the stop can be copied into My Trail. */ placeId?: string }
 
 export interface Trail {
   id: string

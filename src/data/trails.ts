@@ -14,7 +14,8 @@ export const trails: Trail[] = [
     },
     stops: [
       { kind: 'maker', makerId: 'sidr-honey-liwa', note: { en: 'Apiary visit and honey tasting', ar: 'زيارة المنحل وتذوّق العسل' } },
-      { kind: 'place', name: { en: 'Liwa oasis viewpoint', ar: 'إطلالة واحة ليوا' }, note: { en: 'Sunset over the Empty Quarter dunes', ar: 'غروب الشمس فوق كثبان الربع الخالي' } },
+      { kind: 'place', placeId: 'liwa-oasis-viewpoint', name: { en: 'Liwa oasis viewpoint', ar: 'إطلالة واحة ليوا' }, note: { en: 'Sunset over the Empty Quarter dunes', ar: 'غروب الشمس فوق كثبان الربع الخالي' } },
+      { kind: 'place', placeId: 'liwa-sign', name: { en: 'LIWA sign', ar: 'لوحة ليوا' }, note: { en: 'Photo stop', ar: 'محطة تصوير' } },
       { kind: 'maker', makerId: 'khalas-dates-mezaira', note: { en: 'Date grove stop on the way back', ar: 'محطة في بستان التمر في طريق العودة' } },
     ],
   },
@@ -29,7 +30,7 @@ export const trails: Trail[] = [
     },
     stops: [
       { kind: 'maker', makerId: 'khalas-dates-mezaira', note: { en: 'Pick and taste rutab dates', ar: 'اقطف الرطب وتذوّقه' } },
-      { kind: 'place', name: { en: 'Mezaira\u2019a heritage fort', ar: 'حصن مزيرع التراثي' }, note: { en: 'Short cultural stop', ar: 'محطة ثقافية قصيرة' } },
+      { kind: 'place', placeId: 'mezairaa-fort', name: { en: 'Mezaira\u2019a heritage fort', ar: 'حصن مزيرع التراثي' }, note: { en: 'Short cultural stop', ar: 'محطة ثقافية قصيرة' } },
       { kind: 'maker', makerId: 'palm-craft-ghayathi', note: { en: 'Palm-frond weaving demo', ar: 'عرض لنسج سعف النخيل' } },
     ],
   },
@@ -44,7 +45,7 @@ export const trails: Trail[] = [
     },
     stops: [
       { kind: 'maker', makerId: 'sadu-weaving-madinat-zayed', note: { en: 'Watch sadu weaving', ar: 'شاهد نسج السدو' } },
-      { kind: 'place', name: { en: 'Madinat Zayed souq', ar: 'سوق مدينة زايد' }, note: { en: 'Coffee and local shops', ar: 'قهوة ومحلات محلية' } },
+      { kind: 'place', placeId: 'madinat-zayed-souq', name: { en: 'Madinat Zayed souq', ar: 'سوق مدينة زايد' }, note: { en: 'Coffee and local shops', ar: 'قهوة ومحلات محلية' } },
       { kind: 'maker', makerId: 'rouie-madinat-zayed', note: { en: 'Local stop in Madinat Zayed, listed from Google Maps', ar: 'محطة محلية في مدينة زايد، مدرجة من خرائط Google' } },
       { kind: 'maker', makerId: 'regag-bread-sila', note: { en: 'Regag cooking and spice stop', ar: 'محطة لطهي الرقاق والبهارات' } },
     ],
@@ -61,7 +62,7 @@ export const trails: Trail[] = [
     stops: [
       { kind: 'maker', makerId: 'palm-craft-ghayathi', note: { en: 'Morning basket-weaving stop', ar: 'محطة صباحية لنسج السلال' } },
       { kind: 'maker', makerId: 'ruwais-fish-pickle', note: { en: 'Pantry visit and pickle tasting', ar: 'زيارة المؤونة وتذوّق المخللات' } },
-      { kind: 'place', name: { en: 'Ruwais corniche', ar: 'كورنيش الرويس' }, note: { en: 'Lunch and a seaside walk', ar: 'غداء ونزهة على البحر' } },
+      { kind: 'place', placeId: 'ruwais-corniche', name: { en: 'Ruwais corniche', ar: 'كورنيش الرويس' }, note: { en: 'Lunch and a seaside walk', ar: 'غداء ونزهة على البحر' } },
     ],
   },
 ]

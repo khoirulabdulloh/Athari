@@ -63,3 +63,21 @@ export function safeGoogleMapsUrl(raw: string): string | null {
   const qs = keep.toString()
   return `https://${host}${path}${qs ? `?${qs}` : ''}`
 }
+
+/**
+ * Google Maps directions link for a list of stop queries (text or "lat,lng"): the first is the origin, the last the
+ * destination, the rest waypoints. One stop gives a search link. Queries are encoded, never inserted raw.
+ */
+export function mapsRouteUrl(queries: string[]): string | null {
+  const q = queries.map((s) => s.trim()).filter(Boolean)
+  if (q.length === 0) return null
+  const p = new URLSearchParams({ api: '1' })
+  if (q.length === 1) {
+    p.set('query', q[0])
+    return `https://www.google.com/maps/search/?${p.toString()}`
+  }
+  p.set('origin', q[0])
+  p.set('destination', q[q.length - 1])
+  if (q.length > 2) p.set('waypoints', q.slice(1, -1).join('|'))
+  return `https://www.google.com/maps/dir/?${p.toString()}`
+}

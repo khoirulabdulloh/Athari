@@ -47,7 +47,7 @@ The people behind these products are often micro-makers: beekeepers, date farmer
 
 1. Open the [live demo](https://khoirulabdulloh.github.io/Athari/) and press **Scan Booth QR**, allow the camera and point it at a booth QR code (open a maker's **Booth QR Code** on another screen and press **Show large QR**; a small QR on a laptop screen is hard for phone cameras to read), or press **Use the demo scan instead**. The maker opens and is saved to My Pass.
 2. On the maker page press **Re-Order / Request Batch** (it adds the product to your bag), open **My Pass**, press **Review and request order**, and log in as the demo buyer (accounts are on the login page). Fill in the form and send the request.
-3. Open **Trail** for four off-peak routes, **Makers** to browse by category (including cafés), and **Join as a Maker** to see the onboarding checklist.
+3. Open **Trail**: build **My Trail** (add makers and places, reorder, open the stops in Google Maps) or copy one of four suggested off-peak routes with **Use this trail**. Also open **Makers** to browse by category (including cafés), and **Join as a Maker** to see the onboarding checklist.
 
 Demo logins are on the [login page](https://khoirulabdulloh.github.io/Athari/#/login) (buyer, maker and admin).
 
@@ -68,6 +68,7 @@ Demo logins are on the [login page](https://khoirulabdulloh.github.io/Athari/#/l
 - **Not a delivery app.** Delivery and marketplace apps suit city restaurants and shops, and Athari does not replace them. It fills the gap for small, remote makers and for repeat purchases after an event. This is a general, qualitative comparison and names no brand.
 - **Bilingual.** English and Arabic with a real right-to-left layout, not a mirrored afterthought.
 - **Licensing guidance.** A friendly checklist points makers toward Tajer Abu Dhabi / Mobdea through TAMM and ADAFSA food-safety awareness. It is guidance only; makers must confirm current rules on the official portals.
+- **My Trail.** The Trail page lets a visitor plan their own route from makers and six places (LIWA sign, Al Dhafra Fort, Mezaira'a Fort and three others) and open it in Google Maps. It is stored only in the browser, up to 10 stops. Place photos were supplied by the project team and the original photographers were not recorded; places have no coordinates, the map link searches by name, and sample makers only have town-level points.
 - **Menu QR.** Every maker and café has a menu page (`#/menu/<id>`) and a menu QR card. The menus of the two real cafés are **invented samples written for the demo, with no prices**, and every menu page and card says so (the downloaded PNG and SVG files contain only the QR code, without that text). Replace them with the real menus only with the owners' approval.
 - **Careful with real businesses.** Real places appear only with a name, address and Google Maps link, labelled as unclaimed, and photos only with the owner's permission.
 

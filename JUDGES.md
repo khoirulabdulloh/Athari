@@ -29,9 +29,9 @@ flowchart LR
   Phone --> Pass["My Pass<br/>saved makers"]
   Phone --> Bag["Order bag"]
   Bag --> Order["Order request<br/>(simulated)"]
-  Phone --> Trail["Off-peak trails"]
+  Phone --> Trail["Trail page<br/>My Trail + suggested trails"]
   Phone --> Maps["Google Maps link<br/>(loads only after a click)"]
-  Pass & Bag & Order --> LS[("Browser localStorage<br/>athari.* keys")]
+  Pass & Bag & Order & Trail --> LS[("Browser localStorage<br/>athari.* keys")]
   Maker["Maker dashboard"] --> Repo["Data layer<br/>src/data/repository.ts<br/>permission checks"]
   Admin["Admin dashboard"] --> Repo
   Phone --> Repo
@@ -85,6 +85,7 @@ More detail: [`docs/signature-qr.md`](docs/signature-qr.md), [`docs/reviews-and-
 | Live website, routing, English/Arabic, RTL layout | **Real** and deployed |
 | In-app camera scanner | **Real code**, tested only with a fake camera feed in headless Chromium (`scripts/scan-test`): valid codes open the right maker; foreign, home-page and unknown codes are refused and never opened; the camera is switched off on close. Self-reported: the in-app Scan button worked once on a real phone on 19 December 2026 (device and browser not recorded; which detector it used was not recorded). Other phones are untested. |
 | QR codes and the printable booth card (PNG, SVG, print) | **Real**: they encode the real page address and decode in most of our software tests (see section 6) |
+| My Trail (plan a route from makers and places) | **Real** feature, stored in the browser. Place names and the three place photos are real; photos were supplied by the project team and the original photographers were not recorded. Places have no coordinates: map links search by name. The route opens in Google Maps, which is not part of this project. |
 | Google Maps buttons and the click-to-load map | **Real** links to Google Maps |
 | Menus of Rouie and Redel Cafe | **Invented sample content**, written for the demo at the maintainer's request, no prices, labelled "not the real menu" on the page and on the QR card. Not the cafés' real menus. |
 | Rouie and Redel Cafe listings | **Real places**: name, address, Maps link; photos supplied by their owner. No Google reviews, ratings or hours copied. |
