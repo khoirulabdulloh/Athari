@@ -19,7 +19,7 @@ Everything below can be checked in this repository or on the live demo. Where so
 3. Switch to **العربية** (header). The whole layout flips to right-to-left.
 4. Open **Makers**, then the **Cafés & Coffee Shops** filter: two real places, shown as *unclaimed listings*.
 5. Log in as the **maker** or **admin** (see the login page) to see the dashboards and the approval flow.
-6. On a maker page, press **Booth QR Code** for the printable card. Scanning it with a phone camera should open that maker's page (self-reported: one phone read the large QR view from a laptop screen on 19 December 2026, while the small card on the same screen did not read; other phones and printed cards are untested).
+6. On a maker page, press **Booth QR Code** for the printable card. Scanning it with a phone camera should open that maker's page (self-reported: one phone's built-in camera app read the large QR view from a laptop screen on 19 December 2026, while the small card on the same screen did not read; other phones and printed cards are untested).
 
 ## 2. How it works
 
