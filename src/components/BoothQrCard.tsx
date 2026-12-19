@@ -47,7 +47,7 @@ export default function BoothQrCard(props: Props) {
           </p>
         </div>
 
-        <div dir="ltr" style={{ width: '56cqw' }}>
+        <div dir="ltr" style={{ width: '62cqw' }}>
           <AthariQr value={props.qrValue ?? url} title={title} className="block w-full" />
         </div>
 

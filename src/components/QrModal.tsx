@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react'
-import { Copy, Download, FileImage, Printer } from 'lucide-react'
+import { ArrowLeft, Copy, Download, FileImage, Maximize2, Printer } from 'lucide-react'
 import type { Maker } from '../types'
 import Dialog from './Dialog'
 import BoothQrCard from './BoothQrCard'
 import { useStore } from '../store'
 import { useI18n } from '../i18n'
+import AthariQr from './AthariQr'
 import { downloadQrPng, downloadQrSvg } from '../lib/qrExport'
 import { boothQrUrl, landingUrl, makerUrl } from '../lib/urls'
 
@@ -17,7 +18,8 @@ export default function QrModal({ maker, onClose }: { maker?: Maker; onClose: ()
   const url = maker ? makerUrl(maker.id) : landingUrl()
   const fileName = maker ? `athari-${maker.id}` : 'athari-landing'
   const { notify } = useStore()
-  const { t } = useI18n()
+  const { t, tr } = useI18n()
+  const [big, setBig] = useState(false)
   const [copied, setCopied] = useState(false)
   const box = useRef<HTMLDivElement>(null)
 
@@ -43,10 +45,25 @@ export default function QrModal({ maker, onClose }: { maker?: Maker; onClose: ()
   }
 
   return (
-    <Dialog title={maker ? t('qr.title') : t('qr.landingTitle')} onClose={onClose}>
-      <div ref={box}>{maker ? <BoothQrCard kind="maker" maker={maker} url={url} qrValue={boothQrUrl(maker.id)} /> : <BoothQrCard kind="landing" url={url} />}</div>
+    <Dialog title={maker ? t('qr.title') : t('qr.landingTitle')} onClose={onClose} wide={big}>
+      {big ? (
+        <div className="no-print flex flex-col items-center gap-3 p-2 text-center">
+          <div dir="ltr" className="w-full rounded-2xl bg-ivory p-1" style={{ maxWidth: 'min(100%, calc(100vh - 17rem))' }}>
+            <AthariQr value={maker ? boothQrUrl(maker.id) : url} title={maker ? t('qr.alt', { name: tr(maker.name) }) : t('qr.landingAlt')} className="block w-full" />
+          </div>
+          <p className="text-sm text-ink/80">{t('qr.largeHint')}</p>
+          <button type="button" onClick={() => setBig(false)} className={outline}>
+            <ArrowLeft size={16} aria-hidden="true" className="rtl:rotate-180" /> {t('qr.back')}
+          </button>
+        </div>
+      ) : null}
+      <div ref={box} hidden={big}>{maker ? <BoothQrCard kind="maker" maker={maker} url={url} qrValue={boothQrUrl(maker.id)} /> : <BoothQrCard kind="landing" url={url} />}</div>
+      {!big && (
       <div className="no-print grid grid-cols-2 gap-2 border-t border-line p-4">
-        <button type="button" onClick={() => window.print()} className={`${primary} col-span-2`}>
+        <button type="button" onClick={() => setBig(true)} className={`${primary} col-span-2`}>
+          <Maximize2 size={16} aria-hidden="true" /> {t('qr.large')}
+        </button>
+        <button type="button" onClick={() => window.print()} className={`${outline} col-span-2`}>
           <Printer size={16} aria-hidden="true" /> {t('qr.print')}
         </button>
         <button type="button" onClick={() => save('png')} className={outline}>
@@ -59,6 +76,7 @@ export default function QrModal({ maker, onClose }: { maker?: Maker; onClose: ()
           <Copy size={16} aria-hidden="true" /> {copied ? t('qr.copied') : t('qr.copy')}
         </button>
       </div>
+      )}
     </Dialog>
   )
 }

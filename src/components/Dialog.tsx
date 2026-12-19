@@ -7,13 +7,15 @@ interface Props {
   title: string
   onClose: () => void
   variant?: 'modal' | 'drawer'
+  /** Wider panel (up to the viewport height), for content such as a large QR code. */
+  wide?: boolean
   children: ReactNode
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 // Accessible dialog: Escape closes, focus is trapped and restored, backdrop click closes.
-export default function Dialog({ title, onClose, variant = 'modal', children }: Props) {
+export default function Dialog({ title, onClose, variant = 'modal', wide = false, children }: Props) {
   const { t } = useI18n()
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
@@ -69,7 +71,7 @@ export default function Dialog({ title, onClose, variant = 'modal', children }: 
         className={
           isDrawer
             ? 'animate-slide-in-right flex h-full w-full max-w-md flex-col bg-ivory shadow-xl'
-            : 'animate-slide-up max-h-full w-full max-w-sm overflow-y-auto rounded-2xl bg-ivory shadow-xl'
+            : `animate-slide-up max-h-full w-full overflow-y-auto rounded-2xl bg-ivory shadow-xl ${wide ? 'max-w-[min(94vw,40rem)]' : 'max-w-sm'}`
         }
       >
         <div className="no-print flex items-center justify-between border-b border-line px-4 py-2">

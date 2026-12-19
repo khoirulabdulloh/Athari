@@ -45,7 +45,7 @@ The people behind these products are often micro-makers: beekeepers, date farmer
 
 ## Try it in 3 steps
 
-1. Open the [live demo](https://khoirulabdulloh.github.io/Athari/) and press **Scan Booth QR**, allow the camera and point it at a booth QR code (open a maker's **Booth QR Code** on another screen), or press **Use the demo scan instead**. The maker opens and is saved to My Pass.
+1. Open the [live demo](https://khoirulabdulloh.github.io/Athari/) and press **Scan Booth QR**, allow the camera and point it at a booth QR code (open a maker's **Booth QR Code** on another screen and press **Show large QR**; a small QR on a laptop screen is hard for phone cameras to read), or press **Use the demo scan instead**. The maker opens and is saved to My Pass.
 2. On the maker page press **Re-Order / Request Batch** (it adds the product to your bag), open **My Pass**, press **Review and request order**, and log in as the demo buyer (accounts are on the login page). Fill in the form and send the request.
 3. Open **Trail** for four off-peak routes, **Makers** to browse by category (including cafés), and **Join as a Maker** to see the onboarding checklist.
 

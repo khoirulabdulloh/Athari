@@ -14,7 +14,7 @@ Everything below can be checked in this repository or on the live demo. Where so
 
 ## 1. What to try (3 minutes)
 
-1. Open the demo and press **Scan Booth QR**. Allow the camera and point it at a booth QR (open a maker's **Booth QR Code** on a second screen), or press **Use the demo scan instead**. The maker opens and is saved to **My Pass**.
+1. Open the demo and press **Scan Booth QR**. Allow the camera and point it at a booth QR (open a maker's **Booth QR Code** on a second screen and press **Show large QR**: the small card on a laptop screen is hard for a phone camera to read, as we found when testing by phone), or press **Use the demo scan instead**. The maker opens and is saved to **My Pass**.
 2. Open a maker and press **Re-Order / Request Batch** (adds to your bag), open **My Pass**, press **Review and request order**, and log in as the demo buyer (see the login page). Fill in the form and send the request.
 3. Switch to **العربية** (header). The whole layout flips to right-to-left.
 4. Open **Makers**, then the **Cafés & Coffee Shops** filter: two real places, shown as *unclaimed listings*.
