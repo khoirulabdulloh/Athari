@@ -66,5 +66,5 @@ async function run(video,fn,lang='en',init){
   await p.waitForURL(/#\/maker\/sadu/,{timeout:15000}).catch(()=>{});
   ok('H Arabic UI scan works',/maker\/sadu-weaving/.test(p.url()),p.url());
  },'ar');
- console.log(fails?`\n${fails} FAILED`:'\nALL PASSED');await 0;
+ console.log(fails?`\n${fails} FAILED`:'\nALL PASSED');process.exit(fails?1:0);
 })();

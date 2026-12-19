@@ -50,6 +50,29 @@ const ok = (n, c, extra = '') => { res.push(c); console.log((c ? 'PASS ' : 'FAIL
     await p.getByRole('dialog').locator('svg[data-athari-qr]').first().screenshot({ path: 'maker-menu-card.png' })
     await c.close()
   }
+  // 2b. stale or broken saved data
+  {
+    const c = await b.newContext({ viewport: { width: 390, height: 800 } }); const p = await c.newPage(); const errs = []
+    p.on('pageerror', e => errs.push(e.message))
+    await p.goto(B + '#/makers'); await p.waitForTimeout(300)
+    // saved copy of Rouie without a menu (as saved by an older version): the menu must come back from the seed
+    await p.evaluate(() => {
+      const make = () => ({ id: 'rouie-madinat-zayed', name: { en: 'Rouie', ar: 'Rouie' }, area: { en: 'Madinat Zayed', ar: 'مدينة زايد' }, category: 'cafes', tagline: { en: 'x', ar: 'x' }, story: [], timeline: [], verified: false, status: 'approved', listing: 'unclaimed', accent: '#8e4a2b', products: [] })
+      localStorage.setItem('athari.makers.v1', JSON.stringify([make()]))
+    })
+    await p.reload(); await p.goto(B + '#/menu/rouie-madinat-zayed'); await p.reload(); await p.waitForTimeout(500)
+    const t1 = await p.locator('main').innerText()
+    ok('old saved copy without menu still shows the sample menu and its label', /Flat white/.test(t1) && /NOT the real menu/.test(t1))
+    // broken menu data is ignored (saved copy dropped), no crash
+    await p.evaluate(() => {
+      const bad = { id: 'rouie-madinat-zayed', name: { en: 'Rouie', ar: 'Rouie' }, area: { en: 'a', ar: 'a' }, category: 'cafes', tagline: { en: 'x', ar: 'x' }, story: [], timeline: [], verified: false, status: 'approved', listing: 'unclaimed', accent: '#000', products: [], menu: [{ title: null }, null] }
+      localStorage.setItem('athari.makers.v1', JSON.stringify([bad]))
+    })
+    await p.reload(); await p.waitForTimeout(500)
+    const t2 = await p.locator('main').innerText()
+    ok('garbage menu in storage does not crash the page', !/Something went wrong/i.test(t2) && /Flat white/.test(t2) && errs.length === 0, errs.join('|'))
+    await c.close()
+  }
   await b.close()
   const dec = execSync(`python3 -I -c "import cv2,zxingcpp;[print(f,[x.text for x in zxingcpp.read_barcodes(cv2.imread(f))]) for f in ('cafe-menu-card.png','maker-menu-card.png')]"`).toString()
   console.log(dec)
@@ -65,6 +88,19 @@ const ok = (n, c, extra = '') => { res.push(c); console.log((c ? 'PASS ' : 'FAIL
     ok(label, expect.test(p.url()), p.url())
     if (video === 'menu-unknown') ok('refusal keeps dialog open', (await p.getByRole('dialog').count()) === 1)
     ok(video + ' did not save to My Pass', !(await p.evaluate(() => localStorage.getItem('athari.saved') || '')).includes('rouie'))
+    await sb.close()
+  }
+  // 4. the scanner (camera) closes when the page changes, e.g. with the Back button
+  {
+    const sb = await chromium.launch({ args: fake('menu-unknown') })
+    const c = await sb.newContext({ viewport: { width: 390, height: 800 }, permissions: ['camera'] }); const p = await c.newPage()
+    await p.goto(B + '#/pass'); await p.waitForTimeout(300); await p.goto(B + '#/makers'); await p.waitForTimeout(500)
+    await p.getByRole('button', { name: /^Scan$/ }).click(); await p.waitForTimeout(1500)
+    const live = () => p.evaluate(() => [...document.querySelectorAll('video')].flatMap(v => v.srcObject ? v.srcObject.getTracks() : []).filter(t => t.readyState === 'live').length)
+    ok('camera live while scanner is open', (await live()) === 1)
+    await p.goBack(); await p.waitForTimeout(800)
+    ok('Back closes the scanner dialog', (await p.getByRole('dialog').count()) === 0, p.url())
+    ok('Back leaves no live camera track', (await live()) === 0)
     await sb.close()
   }
   console.log(res.every(Boolean) ? '\nALL PASSED' : '\nSOME FAILED')

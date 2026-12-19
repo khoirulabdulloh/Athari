@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Copy, Download, FileImage, Maximize2, Printer } from 'lucide-react'
 import type { Maker } from '../types'
 import Dialog from './Dialog'
@@ -26,6 +26,15 @@ export default function QrModal({ maker, onClose, startOn }: { maker?: Maker; on
   const [big, setBig] = useState(false)
   const [copied, setCopied] = useState(false)
   const box = useRef<HTMLDivElement>(null)
+  // The "Copied" state is for one link only: reset it when the card changes and after a few seconds.
+  useEffect(() => {
+    setCopied(false)
+  }, [tab])
+  useEffect(() => {
+    if (!copied) return
+    const id = window.setTimeout(() => setCopied(false), 2500)
+    return () => window.clearTimeout(id)
+  }, [copied])
 
   async function copy() {
     try {

@@ -31,13 +31,13 @@ export default function MenuPage() {
 
       <header className="flex items-center gap-3">
         <MakerAvatar maker={maker} className="size-14 text-2xl" />
-        <div>
-          <h1 className="font-display text-3xl font-bold leading-tight">{tr(maker.name)}</h1>
+        <div className="min-w-0">
+          <h1 className="break-words font-display text-3xl font-bold leading-tight">{tr(maker.name)}</h1>
           <p className="text-sm text-ink-soft">{t('maker.viewMenu')}</p>
         </div>
       </header>
 
-      {maker.menuSample && (
+      {(maker.menuSample || (unclaimed && sections.length > 0)) && (
         <div role="note" className="rounded-2xl border-2 border-sand-300 bg-sand-100 p-4 text-sm">
           <p className="font-bold">{t('menu.sampleTitle')}</p>
           <p className="mt-1">{t('menu.sampleText', { name: tr(maker.name) })}</p>
@@ -54,7 +54,7 @@ export default function MenuPage() {
               <ul className="divide-y divide-line rounded-2xl border border-line bg-white">
                 {s.items.map((it, j) => (
                   <li key={j} className="p-4">
-                    <h3 className="font-semibold">{tr(it.name)}</h3>
+                    <h3 className="break-words font-semibold">{tr(it.name)}</h3>
                     <p className="text-sm text-ink-soft">{tr(it.description)}</p>
                   </li>
                 ))}
@@ -64,7 +64,8 @@ export default function MenuPage() {
         )
       ) : (
         <section aria-label={t('maker.products')} className="space-y-2">
-          <p className="text-sm text-ink-soft">{t('menu.pricesNote')}</p>
+          <h2 className="sr-only">{t('maker.products')}</h2>
+          <p className="text-sm text-ink-soft">{t('menu.pricesNote')} {t('maker.productsNote')}</p>
           {maker.products.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-ctrl p-5 text-sm text-ink-soft">{t('menu.empty')}</p>
           ) : (
@@ -72,7 +73,7 @@ export default function MenuPage() {
               {maker.products.map((p) => (
                 <li key={p.id} className="flex justify-between gap-3 p-4">
                   <div>
-                    <h3 className="font-semibold">{tr(p.name)}</h3>
+                    <h3 className="break-words font-semibold">{tr(p.name)}</h3>
                     <p className="text-xs text-ink-soft">{tr(p.unit)}</p>
                     <p className="mt-1 text-sm text-ink-soft">{tr(p.description)}</p>
                   </div>

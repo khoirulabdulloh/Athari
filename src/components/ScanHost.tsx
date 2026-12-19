@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useMakers } from '../data/repository'
 import ScanOverlay from './ScanOverlay'
 import ScannerDialog from './ScannerDialog'
@@ -20,9 +20,12 @@ export default function ScanHost({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const [scanning, setScanning] = useState(false)
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const timer = useRef<number | undefined>(undefined)
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
+  // The dialog now lives in the layout: close it (and so the camera) whenever the page changes, e.g. with the Back button.
+  useEffect(() => setOpen(false), [pathname])
 
   const openScanner = useCallback(() => setOpen(true), [])
   const value = useMemo(() => ({ openScanner }), [openScanner])

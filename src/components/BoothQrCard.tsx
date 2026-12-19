@@ -62,7 +62,13 @@ export default function BoothQrCard(props: Props) {
           </div>
         )}
 
-        <div style={{ fontSize: '3cqw' }} className="leading-snug">
+        <div
+          style={{
+            fontSize: props.sample && menu ? '3.4cqw' : '3cqw',
+            ...(props.sample && menu ? { border: `max(1px, 0.4cqw) solid ${QR_COLORS.finderCenter}`, borderRadius: '2cqw', padding: '1.2cqw 2.4cqw', fontWeight: 700 } : {}),
+          }}
+          className="leading-snug"
+        >
           <p>{t(saveKey)}</p>
           <p lang={otherLang} dir={otherLang === 'ar' ? 'rtl' : 'ltr'}>{other[saveKey]}</p>
         </div>

@@ -68,7 +68,7 @@ Demo logins are on the [login page](https://khoirulabdulloh.github.io/Athari/#/l
 - **Not a delivery app.** Delivery and marketplace apps suit city restaurants and shops, and Athari does not replace them. It fills the gap for small, remote makers and for repeat purchases after an event. This is a general, qualitative comparison and names no brand.
 - **Bilingual.** English and Arabic with a real right-to-left layout, not a mirrored afterthought.
 - **Licensing guidance.** A friendly checklist points makers toward Tajer Abu Dhabi / Mobdea through TAMM and ADAFSA food-safety awareness. It is guidance only; makers must confirm current rules on the official portals.
-- **Menu QR.** Every maker and café has a menu page (`#/menu/<id>`) and a menu QR card. The menus of the two real cafés are **invented samples written for the demo, with no prices**, and every menu page and card says so. Replace them with the real menus only with the owners' approval.
+- **Menu QR.** Every maker and café has a menu page (`#/menu/<id>`) and a menu QR card. The menus of the two real cafés are **invented samples written for the demo, with no prices**, and every menu page and card says so (the downloaded PNG and SVG files contain only the QR code, without that text). Replace them with the real menus only with the owners' approval.
 - **Careful with real businesses.** Real places appear only with a name, address and Google Maps link, labelled as unclaimed, and photos only with the owner's permission.
 
 ## What works today

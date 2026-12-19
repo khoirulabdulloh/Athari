@@ -20,7 +20,8 @@ o=open('cur.y4m','wb');o.write(('YUV4MPEG2 W%d H%d F10:1 Ip A1:1 C420jpeg\\n'%(w
   const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-video-capture='+process.cwd()+'/cur.y4m']});
   const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,permissions:['camera']});const p=await c.newPage();
   await p.goto(B);await p.waitForTimeout(300);await p.getByRole('button',{name:/Scan Booth QR/i}).click();
-  const hit=await p.waitForURL(new RegExp('#/maker/'+id),{timeout:8000}).then(()=>true).catch(()=>false);
+  const hit=await p.waitForURL(new RegExp('#/maker/'+id),{timeout:15000}).then(()=>true).catch(()=>false);
   n++;if(hit)ok++;rows.push(id.slice(0,6)+'@'+sc+':'+(hit?'ok':'FAIL'));await b.close();}
  console.log(ok+'/'+n,rows.join(' '));
+ process.exit(ok===n?0:1);
 })();

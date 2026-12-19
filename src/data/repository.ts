@@ -48,6 +48,9 @@ const isLocation = (v: unknown): v is MakerLocation =>
   isLocalizedMax(v.address, LIMITS.short * 2) &&
   typeof v.approximate === 'boolean'
 
+const isMenuItem = (v: unknown) => isObject(v) && isLocalizedMax(v.name, LIMITS.short * 2) && isLocalizedMax(v.description, LIMITS.short * 4)
+const isMenuSection = (v: unknown) => isObject(v) && isLocalizedMax(v.title, LIMITS.short * 2) && isArray(v.items) && v.items.length <= 60 && v.items.every(isMenuItem)
+
 /** Strict shape check for one stored maker. Anything that does not match is dropped, so the seed data is used instead. */
 function isMaker(v: unknown): v is Maker {
   return (
@@ -74,7 +77,9 @@ function isMaker(v: unknown): v is Maker {
     isArray(v.timeline) &&
     v.timeline.every((e) => isObject(e) && isFiniteNumber(e.year) && isLocalized(e.text)) &&
     isArray(v.products) &&
-    v.products.every(isProduct)
+    v.products.every(isProduct) &&
+    (v.menu === undefined || (isArray(v.menu) && v.menu.length <= 20 && v.menu.every(isMenuSection))) &&
+    (v.menuSample === undefined || typeof v.menuSample === 'boolean')
   )
 }
 
@@ -86,7 +91,11 @@ function loadMakers(): Maker[] {
     )
     const stored = raw.filter(isMaker)
     const byId = new Map(stored.map((m) => [m.id, m]))
-    const merged = seedMakers.map((m) => byId.get(m.id) ?? m)
+    // A saved copy overrides its seed maker, but fields added to the seed later (the sample menus) are filled in from the seed.
+    const merged = seedMakers.map((s) => {
+      const st = byId.get(s.id)
+      return st ? { ...st, menu: st.menu ?? s.menu, menuSample: st.menuSample ?? s.menuSample } : s
+    })
     return [...merged, ...stored.filter((m) => !seedMakers.some((s) => s.id === m.id))]
   } catch {
     return seedMakers
